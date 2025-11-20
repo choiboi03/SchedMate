@@ -4,6 +4,16 @@
 
 StudyFlow is a React Native mobile application built with Expo that helps students manage and distribute study tasks across their schedule. The app uses a rule-based task distribution algorithm to automatically break down study goals into daily subtasks, considering user preferences like available study days and fixed schedules. It provides a comprehensive planning interface with daily, weekly, monthly, and yearly views, along with analytics to track study progress across different subjects.
 
+## Recent Changes
+
+**November 20, 2025 - Timezone Normalization & Reactive Navigation**
+- Fixed critical timezone issues by introducing `formatDateToISO` helper function across all date-handling modules
+- Replaced all `toISOString()` uses in task distribution, analytics, and planner screens with local-time formatting
+- Implemented `navigateToDate` function that normalizes dates to local midnight, preventing UTC drift
+- Made all planner views fully reactive - clicking days in weekly/monthly/yearly views navigates to that day's daily view
+- Updated daily section UI with improved proportions (2:3 timer-to-timetable ratio), larger headings, and subject aggregation
+- All date storage, filtering, and comparison now use consistent local time to prevent date misrouting
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.

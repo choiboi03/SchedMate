@@ -1,0 +1,105 @@
+{
+  "id": "9bce505f-213c-4b43-bccf-8c1fff0f764d",
+  "createdAt": "2025-11-20T12:15:44.409Z",
+  "runtimeVersion": "exposdk:54.0.0",
+  "launchAsset": {
+    "key": "bundle-1763640944409-5271",
+    "contentType": "application/javascript",
+    "url": "https://986d82cb-de26-464a-b78d-65552851ffb0-00-2etfnrfu58zrj.riker.replit.dev/1763640944409-5271/_expo/static/js/ios/bundle.js"
+  },
+  "assets": [],
+  "metadata": {},
+  "extra": {
+    "eas": {},
+    "expoClient": {
+      "name": "StudyFlow",
+      "slug": "studyflow",
+      "version": "1.0.0",
+      "orientation": "portrait",
+      "icon": "./assets/images/icon.png",
+      "scheme": "studyflow",
+      "userInterfaceStyle": "automatic",
+      "newArchEnabled": true,
+      "ios": {
+        "supportsTablet": true,
+        "bundleIdentifier": "com.studyflow.app"
+      },
+      "android": {
+        "adaptiveIcon": {
+          "backgroundColor": "#B3D9FF",
+          "foregroundImage": "./assets/images/android-icon-foreground.png",
+          "backgroundImage": "./assets/images/android-icon-background.png",
+          "monochromeImage": "./assets/images/android-icon-monochrome.png",
+          "foregroundImageUrl": "https://986d82cb-de26-464a-b78d-65552851ffb0-00-2etfnrfu58zrj.riker.replit.dev/assets/./assets/images/android-icon-foreground.png",
+          "monochromeImageUrl": "https://986d82cb-de26-464a-b78d-65552851ffb0-00-2etfnrfu58zrj.riker.replit.dev/assets/./assets/images/android-icon-monochrome.png",
+          "backgroundImageUrl": "https://986d82cb-de26-464a-b78d-65552851ffb0-00-2etfnrfu58zrj.riker.replit.dev/assets/./assets/images/android-icon-background.png"
+        },
+        "edgeToEdgeEnabled": true,
+        "predictiveBackGestureEnabled": false,
+        "package": "com.studyflow.app"
+      },
+      "web": {
+        "output": "single",
+        "favicon": "./assets/images/favicon.png"
+      },
+      "plugins": [
+        [
+          "expo-splash-screen",
+          {
+            "image": "./assets/images/splash-icon.png",
+            "imageWidth": 200,
+            "resizeMode": "contain",
+            "backgroundColor": "#ffffff",
+            "dark": {
+              "backgroundColor": "#000000"
+            }
+          }
+        ],
+        "expo-web-browser"
+      ],
+      "experiments": {
+        "reactCompiler": true
+      },
+      "_internal": {
+        "isDebug": false,
+        "projectRoot": "/home/runner/workspace",
+        "dynamicConfigPath": {},
+        "staticConfigPath": "/home/runner/workspace/app.json",
+        "packageJsonPath": "/home/runner/workspace/package.json",
+        "pluginHistory": {
+          "expo-splash-screen": {
+            "name": "expo-splash-screen",
+            "version": "31.0.10"
+          },
+          "expo-web-browser": {
+            "name": "expo-web-browser",
+            "version": "15.0.9"
+          }
+        }
+      },
+      "sdkVersion": "54.0.0",
+      "platforms": [
+        "ios",
+        "android",
+        "web"
+      ],
+      "androidStatusBar": {
+        "backgroundColor": "#ffffff"
+      },
+      "iconUrl": "https://986d82cb-de26-464a-b78d-65552851ffb0-00-2etfnrfu58zrj.riker.replit.dev/assets/./assets/images/icon.png",
+      "hostUri": "986d82cb-de26-464a-b78d-65552851ffb0-00-2etfnrfu58zrj.riker.replit.dev/ios"
+    },
+    "expoGo": {
+      "debuggerHost": "986d82cb-de26-464a-b78d-65552851ffb0-00-2etfnrfu58zrj.riker.replit.dev/ios",
+      "developer": {
+        "tool": "expo-cli",
+        "projectRoot": "/home/runner/workspace"
+      },
+      "packagerOpts": {
+        "dev": false
+      },
+      "mainModuleName": "index"
+    },
+    "scopeKey": "@anonymous/studyflow-d4830a86-4105-49c1-a0e6-0b783d04a49a"
+  }
+}
