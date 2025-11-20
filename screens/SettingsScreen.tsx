@@ -44,7 +44,7 @@ export default function SettingsScreen() {
   const [newSubjectName, setNewSubjectName] = useState("");
   const [selectedColor, setSelectedColor] = useState(SUBJECT_COLORS[0]);
   const [scheduleLabel, setScheduleLabel] = useState("");
-  const [selectedDay, setSelectedDay] = useState(0);
+  const [selectedDays, setSelectedDays] = useState<number[]>([]);
   const [startTime, setStartTime] = useState("09:00");
   const [endTime, setEndTime] = useState("17:00");
 
@@ -157,6 +157,11 @@ export default function SettingsScreen() {
       return;
     }
 
+    if (selectedDays.length === 0) {
+      Alert.alert("Validation Error", "Please select at least one day.");
+      return;
+    }
+
     if (!validateTimeFormat(startTime)) {
       Alert.alert("Invalid Time", "Start time must be in HH:MM format (e.g., 09:00).");
       return;
@@ -175,33 +180,48 @@ export default function SettingsScreen() {
       return;
     }
 
-    const hasDuplicate = schedules.some(
-      (s) =>
-        s.dayOfWeek === selectedDay &&
-        s.startTime === startTime &&
-        s.endTime === endTime
-    );
-
-    if (hasDuplicate) {
-      Alert.alert("Duplicate Schedule", "This schedule already exists.");
-      return;
-    }
-
-    const newSchedule: FixedSchedule = {
-      id: `schedule-${Date.now()}`,
-      dayOfWeek: selectedDay,
+    const newSchedules: FixedSchedule[] = selectedDays.map((day) => ({
+      id: `schedule-${Date.now()}-${day}`,
+      dayOfWeek: day,
       startTime,
       endTime,
       label: scheduleLabel.trim(),
-    };
+    }));
 
-    const updatedSchedules = [...schedules, newSchedule];
+    const duplicates = newSchedules.filter((newSched) =>
+      schedules.some(
+        (s) =>
+          s.dayOfWeek === newSched.dayOfWeek &&
+          s.startTime === newSched.startTime &&
+          s.endTime === newSched.endTime
+      )
+    );
+
+    if (duplicates.length > 0) {
+      Alert.alert("Duplicate Schedule", "Some of these schedules already exist and will be skipped.");
+    }
+
+    const uniqueSchedules = newSchedules.filter(
+      (newSched) =>
+        !schedules.some(
+          (s) =>
+            s.dayOfWeek === newSched.dayOfWeek &&
+            s.startTime === newSched.startTime &&
+            s.endTime === newSched.endTime
+        )
+    );
+
+    if (uniqueSchedules.length === 0) {
+      return;
+    }
+
+    const updatedSchedules = [...schedules, ...uniqueSchedules];
     
     try {
       await saveFixedSchedules(updatedSchedules);
       setSchedules(updatedSchedules);
       setScheduleLabel("");
-      setSelectedDay(0);
+      setSelectedDays([]);
       setStartTime("09:00");
       setEndTime("17:00");
       setScheduleModalVisible(false);
@@ -506,31 +526,40 @@ export default function SettingsScreen() {
                 />
 
                 <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
-                  Day of Week
+                  Days of Week (select multiple)
                 </ThemedText>
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: Spacing.lg }}>
                   <View style={{ flexDirection: "row", gap: Spacing.sm }}>
-                    {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day, index) => (
-                      <Pressable
-                        key={index}
-                        style={[
-                          styles.dayChip,
-                          {
-                            backgroundColor: selectedDay === index ? theme.primary : theme.backgroundSecondary,
-                          },
-                        ]}
-                        onPress={() => setSelectedDay(index)}
-                      >
-                        <ThemedText
+                    {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day, index) => {
+                      const isSelected = selectedDays.includes(index);
+                      return (
+                        <Pressable
+                          key={index}
                           style={[
-                            Typography.body,
-                            { color: selectedDay === index ? "#FFFFFF" : theme.text },
+                            styles.dayChip,
+                            {
+                              backgroundColor: isSelected ? theme.primary : theme.backgroundSecondary,
+                            },
                           ]}
+                          onPress={() => {
+                            if (isSelected) {
+                              setSelectedDays(selectedDays.filter((d) => d !== index));
+                            } else {
+                              setSelectedDays([...selectedDays, index].sort());
+                            }
+                          }}
                         >
-                          {day}
-                        </ThemedText>
-                      </Pressable>
-                    ))}
+                          <ThemedText
+                            style={[
+                              Typography.body,
+                              { color: isSelected ? "#FFFFFF" : theme.text },
+                            ]}
+                          >
+                            {day}
+                          </ThemedText>
+                        </Pressable>
+                      );
+                    })}
                   </View>
                 </ScrollView>
 

@@ -15,6 +15,7 @@ StudyFlow is a React Native mobile application built with Expo that helps studen
 - Fixed timezone issues with `formatDateToISO` helper ensuring consistent local-time formatting
 - Made all planner views fully reactive with intelligent view-mode switching based on user intent
 - Updated daily section UI with 2:3 timer-to-timetable ratio, larger headings, and subject aggregation
+- Enhanced Fixed Schedule creation: now supports multi-select for days of week, creating one schedule per selected day automatically
 
 ## User Preferences
 
