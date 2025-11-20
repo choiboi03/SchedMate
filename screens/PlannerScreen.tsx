@@ -82,6 +82,11 @@ export default function PlannerScreen() {
     return `${hours}H ${mins}M`;
   };
 
+  const navigateToDate = (date: Date) => {
+    setSelectedDate(date);
+    setViewMode("Daily");
+  };
+
   const renderDaily = () => {
     const todayStr = selectedDate.toISOString().split("T")[0];
     let dailySubtasks = subtasks.filter((s) => s.date === todayStr);
@@ -101,22 +106,32 @@ export default function PlannerScreen() {
       );
     }
 
+    const subjectGroups = dailySubtasks.reduce((acc, subtask) => {
+      const subject = getSubjectById(subtask.subjectId);
+      const subjectName = subject?.name || "Unknown";
+      if (!acc[subjectName]) {
+        acc[subjectName] = { color: subject?.color, totalMinutes: 0 };
+      }
+      acc[subjectName].totalMinutes += subtask.assignedMinutes;
+      return acc;
+    }, {} as Record<string, { color?: string; totalMinutes: number }>);
+
     return (
       <View style={styles.dailyContainer}>
         <View style={styles.dailyHeader}>
-          <View>
-            <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
+          <View style={{ flex: 1 }}>
+            <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs, fontSize: 10 }]}>
               YEAR/MONTH/DAY
             </ThemedText>
-            <ThemedText style={[Typography.largeTitle, { color: theme.text }]}>
+            <ThemedText style={[Typography.largeTitle, { color: theme.text, fontSize: 28, fontWeight: "600" }]}>
               {formatDate(selectedDate)}
             </ThemedText>
           </View>
           <View style={{ alignItems: "flex-end" }}>
-            <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
+            <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs, fontSize: 10 }]}>
               TOTAL TIME
             </ThemedText>
-            <ThemedText style={[Typography.largeTitle, { color: theme.text }]}>
+            <ThemedText style={[Typography.largeTitle, { color: theme.primary, fontSize: 28, fontWeight: "600" }]}>
               {formatTotalTime(totalMinutes)}
             </ThemedText>
           </View>
@@ -124,31 +139,26 @@ export default function PlannerScreen() {
 
         <View style={styles.dailyContent}>
           <View style={styles.timersSection}>
-            <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.md }]}>
+            <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.lg, fontSize: 11, fontWeight: "600", letterSpacing: 0.5 }]}>
               TIMERS
             </ThemedText>
-            <ScrollView>
-              {dailySubtasks.map((subtask) => {
-                const subject = getSubjectById(subtask.subjectId);
-                return (
-                  <View key={subtask.id} style={styles.timerItem}>
-                    <View style={[styles.colorBar, { backgroundColor: subject?.color }]} />
-                    <View style={styles.timerContent}>
-                      <ThemedText style={[Typography.body, { color: theme.text }]}>
-                        {subject?.name || "Unknown"}
-                      </ThemedText>
-                      <ThemedText style={[Typography.body, { color: theme.textSecondary }]}>
-                        {formatTimeHMS(subtask.assignedMinutes)}
-                      </ThemedText>
-                    </View>
-                  </View>
-                );
-              })}
-            </ScrollView>
+            {Object.entries(subjectGroups).map(([name, data]) => (
+              <View key={name} style={styles.timerItem}>
+                <View style={[styles.colorBar, { backgroundColor: data.color }]} />
+                <View style={styles.timerContent}>
+                  <ThemedText style={[Typography.body, { color: theme.text, fontSize: 15, fontWeight: "500" }]}>
+                    {name}
+                  </ThemedText>
+                  <ThemedText style={[Typography.body, { color: theme.textSecondary, fontSize: 14, fontFamily: "monospace" }]}>
+                    {formatTimeHMS(data.totalMinutes)}
+                  </ThemedText>
+                </View>
+              </View>
+            ))}
           </View>
 
           <View style={styles.timetableSection}>
-            <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.md }]}>
+            <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.lg, fontSize: 11, fontWeight: "600", letterSpacing: 0.5 }]}>
               TIMETABLE
             </ThemedText>
             <TimelineView subtasks={dailySubtasks} subjects={subjects} />
@@ -171,13 +181,21 @@ export default function PlannerScreen() {
         {weekDays.map((day, index) => {
           const dayStr = day.toISOString().split("T")[0];
           const daySubtasks = subtasks.filter((s) => s.date === dayStr);
+          const isSelected = day.toDateString() === selectedDate.toDateString();
 
           return (
-            <View key={index} style={styles.weekColumn}>
+            <Pressable
+              key={index}
+              style={[
+                styles.weekColumn,
+                isSelected && { backgroundColor: theme.backgroundSecondary, borderRadius: BorderRadius.md }
+              ]}
+              onPress={() => navigateToDate(day)}
+            >
               <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
                 {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][index]}
               </ThemedText>
-              <ThemedText style={[Typography.small, { color: theme.text, marginBottom: Spacing.sm }]}>
+              <ThemedText style={[Typography.small, { color: theme.text, marginBottom: Spacing.sm, fontWeight: isSelected ? "600" : "400" }]}>
                 {day.getDate()}
               </ThemedText>
               {daySubtasks.map((subtask, idx) => {
@@ -192,7 +210,7 @@ export default function PlannerScreen() {
                   />
                 );
               })}
-            </View>
+            </Pressable>
           );
         })}
       </View>
@@ -231,12 +249,21 @@ export default function PlannerScreen() {
               return <View key={index} style={styles.calendarCell} />;
             }
 
+            const date = new Date(year, month, day);
             const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
             const daySubtasks = subtasks.filter((s) => s.date === dateStr);
+            const isSelected = date.toDateString() === selectedDate.toDateString();
 
             return (
-              <View key={index} style={styles.calendarCell}>
-                <ThemedText style={[Typography.small, { color: theme.text }]}>{day}</ThemedText>
+              <Pressable
+                key={index}
+                style={[
+                  styles.calendarCell,
+                  isSelected && { backgroundColor: theme.backgroundSecondary, borderRadius: BorderRadius.sm }
+                ]}
+                onPress={() => navigateToDate(date)}
+              >
+                <ThemedText style={[Typography.small, { color: theme.text, fontWeight: isSelected ? "600" : "400" }]}>{day}</ThemedText>
                 {daySubtasks.length > 0 && (
                   <View style={styles.dotRow}>
                     {daySubtasks.slice(0, 3).map((subtask, idx) => {
@@ -250,7 +277,7 @@ export default function PlannerScreen() {
                     })}
                   </View>
                 )}
-              </View>
+              </Pressable>
             );
           })}
         </View>
@@ -274,10 +301,18 @@ export default function PlannerScreen() {
             const monthSubtasks = getSubtasksForDateRange(subtasks, startOfMonth, endOfMonth);
             const completedCount = monthSubtasks.filter((s) => s.isCompleted).length;
             const intensity = monthSubtasks.length > 0 ? completedCount / monthSubtasks.length : 0;
+            const isSelected = selectedDate.getMonth() === month && selectedDate.getFullYear() === year;
 
             return (
-              <View key={month} style={styles.yearlyMonth}>
-                <ThemedText style={[Typography.caption, { color: theme.textSecondary }]}>
+              <Pressable
+                key={month}
+                style={[
+                  styles.yearlyMonth,
+                  isSelected && { backgroundColor: theme.backgroundSecondary, borderRadius: BorderRadius.md, padding: Spacing.sm }
+                ]}
+                onPress={() => navigateToDate(startOfMonth)}
+              >
+                <ThemedText style={[Typography.caption, { color: theme.textSecondary, fontWeight: isSelected ? "600" : "400" }]}>
                   {getMonthName(month).slice(0, 3)}
                 </ThemedText>
                 <View
@@ -290,7 +325,7 @@ export default function PlannerScreen() {
                     },
                   ]}
                 />
-              </View>
+              </Pressable>
             );
           })}
         </View>
@@ -339,28 +374,31 @@ const styles = StyleSheet.create({
   dailyHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
-    paddingHorizontal: Spacing.lg,
-    paddingVertical: Spacing.xl,
+    paddingHorizontal: Spacing.xl,
+    paddingTop: Spacing.xl,
+    paddingBottom: Spacing.lg,
+    marginBottom: Spacing.md,
   },
   dailyContent: {
     flexDirection: "row",
     flex: 1,
-    paddingHorizontal: Spacing.lg,
+    paddingHorizontal: Spacing.xl,
+    gap: Spacing.xl,
   },
   timersSection: {
-    flex: 1,
-    paddingRight: Spacing.lg,
+    flex: 2,
   },
   timerItem: {
     flexDirection: "row",
     alignItems: "center",
-    marginBottom: Spacing.md,
+    marginBottom: Spacing.lg,
+    paddingVertical: Spacing.xs,
   },
   colorBar: {
-    width: 4,
-    height: 40,
-    borderRadius: 2,
-    marginRight: Spacing.md,
+    width: 5,
+    height: 48,
+    borderRadius: 2.5,
+    marginRight: Spacing.lg,
   },
   timerContent: {
     flex: 1,
@@ -369,7 +407,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   timetableSection: {
-    flex: 1.5,
+    flex: 3,
   },
   taskCard: {
     borderRadius: BorderRadius.md,
