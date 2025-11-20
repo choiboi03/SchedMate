@@ -49,14 +49,14 @@ export function TimelineView({ subtasks, subjects, fixedSchedules = [], selected
 
             return (
               <View
-                key={schedule.id}
+                key={`fixed-${schedule.id}`}
                 style={[
                   styles.timeBlock,
                   {
-                    backgroundColor: theme.textSecondary,
+                    backgroundColor: "#E0E0E0",
                     top: startHour * 60,
                     height: duration * 60,
-                    opacity: 0.3,
+                    zIndex: 1,
                   },
                 ]}
               />
@@ -75,7 +75,7 @@ export function TimelineView({ subtasks, subjects, fixedSchedules = [], selected
 
               return (
                 <View
-                  key={subtask.id}
+                  key={`task-${subtask.id}`}
                   style={[
                     styles.timeBlock,
                     {
@@ -85,6 +85,7 @@ export function TimelineView({ subtasks, subjects, fixedSchedules = [], selected
                       top: startHour * 60,
                       height: duration * 60,
                       opacity: 0.8,
+                      zIndex: 2,
                     },
                   ]}
                 />

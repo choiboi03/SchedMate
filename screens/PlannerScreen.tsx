@@ -118,7 +118,11 @@ export default function PlannerScreen() {
     
     const totalMinutes = dailySubtasks.reduce((sum, st) => sum + st.assignedMinutes, 0);
 
-    if (dailySubtasks.length === 0) {
+    const dayOfWeek = selectedDate.getDay();
+    const dayFixedSchedules = fixedSchedules.filter((s) => s.dayOfWeek === dayOfWeek);
+    const hasContent = dailySubtasks.length > 0 || dayFixedSchedules.length > 0;
+
+    if (!hasContent) {
       return (
         <View style={styles.emptyState}>
           <ThemedText style={[Typography.body, { color: theme.textSecondary }]}>

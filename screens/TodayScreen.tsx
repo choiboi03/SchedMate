@@ -120,6 +120,11 @@ export default function TodayScreen() {
     }
   };
 
+  const selectedTask = selectedSubtask ? tasks.find((t) => t.id === selectedSubtask.taskId) : null;
+  const isQuantityTask = selectedTask?.amountType === "quantity";
+  const maxAmountValue = isQuantityTask && selectedSubtask ? (selectedSubtask.assignedAmount || 0) : 100;
+  const amountLabel = isQuantityTask ? "Amount Done (problems/pages)" : "Amount Done (%)";
+
   const handleSaveCompletion = async () => {
     if (!selectedSubtask) return;
 
@@ -132,14 +137,13 @@ export default function TodayScreen() {
     const actualStartTime = `${String(startTime.getHours()).padStart(2, "0")}:${String(startTime.getMinutes()).padStart(2, "0")}`;
     const actualEndTime = `${String(endTime.getHours()).padStart(2, "0")}:${String(endTime.getMinutes()).padStart(2, "0")}`;
 
-    const task = tasks.find((t) => t.id === selectedSubtask.taskId);
     let amountDoneNum = 0;
     
-    if (task?.amountType === "quantity") {
+    if (isQuantityTask) {
       amountDoneNum = Math.round(amountDone);
     } else {
       const percentComplete = amountDone / 100;
-      amountDoneNum = Math.round((selectedSubtask.assignedMinutes * percentComplete) / (task?.totalMinutes || 1) * (task?.totalAmount || 1));
+      amountDoneNum = Math.round((selectedSubtask.assignedMinutes * percentComplete) / (selectedTask?.totalMinutes || 1) * (selectedTask?.totalAmount || 1));
     }
 
     const allSubtasks = await getSubtasks();
@@ -436,61 +440,50 @@ export default function TodayScreen() {
                 </View>
               </View>
 
-              {selectedSubtask && (() => {
-                const task = tasks.find((t) => t.id === selectedSubtask.taskId);
-                const isQuantity = task?.amountType === "quantity";
-                const maxValue = isQuantity ? (selectedSubtask.assignedAmount || 0) : 100;
-                const label = isQuantity ? "Amount Done (problems/pages)" : "Amount Done (%)";
-
-                return (
-                  <>
-                    <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
-                      {label}: {Math.round(amountDone)}{isQuantity ? "" : "%"}
-                    </ThemedText>
-                    {Platform.OS === "web" ? (
-                      <input
-                        type="range"
-                        min="0"
-                        max={maxValue}
-                        value={amountDone}
-                        onChange={(e) => setAmountDone(Number(e.target.value))}
-                        style={{
-                          width: '100%',
-                          marginBottom: Spacing.lg,
-                        }}
-                      />
-                    ) : (
-                      <View style={styles.sliderContainer}>
-                        <Pressable
-                          style={[styles.sliderButton, { backgroundColor: theme.backgroundSecondary }]}
-                          onPress={() => setAmountDone(Math.max(0, amountDone - 1))}
-                        >
-                          <Feather name="minus" size={16} color={theme.text} />
-                        </Pressable>
-                        <View style={{ flex: 1, marginHorizontal: Spacing.md }}>
-                          <TextInput
-                            style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.text, textAlign: "center", marginBottom: 0 }]}
-                            value={String(Math.round(amountDone))}
-                            onChangeText={(text) => {
-                              const num = Number(text);
-                              if (!isNaN(num) && num >= 0 && num <= maxValue) {
-                                setAmountDone(num);
-                              }
-                            }}
-                            keyboardType="numeric"
-                          />
-                        </View>
-                        <Pressable
-                          style={[styles.sliderButton, { backgroundColor: theme.backgroundSecondary }]}
-                          onPress={() => setAmountDone(Math.min(maxValue, amountDone + 1))}
-                        >
-                          <Feather name="plus" size={16} color={theme.text} />
-                        </Pressable>
-                      </View>
-                    )}
-                  </>
-                );
-              })()}
+              <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
+                {amountLabel}: {Math.round(amountDone)}{isQuantityTask ? "" : "%"}
+              </ThemedText>
+              {Platform.OS === "web" ? (
+                <input
+                  type="range"
+                  min="0"
+                  max={maxAmountValue}
+                  value={amountDone}
+                  onChange={(e) => setAmountDone(Number(e.target.value))}
+                  style={{
+                    width: '100%',
+                    marginBottom: Spacing.lg,
+                  }}
+                />
+              ) : (
+                <View style={styles.sliderContainer}>
+                  <Pressable
+                    style={[styles.sliderButton, { backgroundColor: theme.backgroundSecondary }]}
+                    onPress={() => setAmountDone(Math.max(0, amountDone - 1))}
+                  >
+                    <Feather name="minus" size={16} color={theme.text} />
+                  </Pressable>
+                  <View style={{ flex: 1, marginHorizontal: Spacing.md }}>
+                    <TextInput
+                      style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.text, textAlign: "center", marginBottom: 0 }]}
+                      value={String(Math.round(amountDone))}
+                      onChangeText={(text) => {
+                        const num = Number(text);
+                        if (!isNaN(num) && num >= 0 && num <= maxAmountValue) {
+                          setAmountDone(num);
+                        }
+                      }}
+                      keyboardType="numeric"
+                    />
+                  </View>
+                  <Pressable
+                    style={[styles.sliderButton, { backgroundColor: theme.backgroundSecondary }]}
+                    onPress={() => setAmountDone(Math.min(maxAmountValue, amountDone + 1))}
+                  >
+                    <Feather name="plus" size={16} color={theme.text} />
+                  </Pressable>
+                </View>
+              )}
 
               <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
                 Notes (Optional)
