@@ -95,6 +95,8 @@ export default function AddTaskScreen() {
         id: `task-${Date.now()}`,
         subjectId: selectedSubjectId,
         totalMinutes,
+        amountType,
+        totalAmount: amountType === "quantity" ? amountNum : undefined,
         startDate: startDate.toISOString().split("T")[0],
         endDate: endDate.toISOString().split("T")[0],
         selectedWeekdays,

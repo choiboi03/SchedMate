@@ -183,7 +183,7 @@ export default function PlannerScreen() {
             <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.lg, fontSize: 11, fontWeight: "600", letterSpacing: 0.5 }]}>
               TIMETABLE
             </ThemedText>
-            <TimelineView subtasks={dailySubtasks} subjects={subjects} />
+            <TimelineView subtasks={dailySubtasks} subjects={subjects} fixedSchedules={fixedSchedules} selectedDate={selectedDate} />
           </View>
         </View>
       </View>

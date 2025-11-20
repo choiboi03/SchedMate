@@ -8,6 +8,8 @@ export interface Task {
   id: string;
   subjectId: string;
   totalMinutes: number;
+  amountType: "time" | "quantity";
+  totalAmount?: number;
   startDate: string;
   endDate: string;
   selectedWeekdays: number[];
@@ -20,12 +22,15 @@ export interface DailySubtask {
   subjectId: string;
   date: string;
   assignedMinutes: number;
+  assignedAmount?: number;
   completedMinutes: number;
   isCompleted: boolean;
   completionNotes?: string;
   actualAmount?: number;
   startTime?: string;
   endTime?: string;
+  actualStartTime?: string;
+  actualEndTime?: string;
 }
 
 export interface CompletionRecord {
@@ -34,6 +39,8 @@ export interface CompletionRecord {
   subjectId: string;
   date: string;
   timeSpent: number;
+  startTime: string;
+  endTime: string;
   amountDone: number;
   notes: string;
   createdAt: string;

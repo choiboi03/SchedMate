@@ -7,10 +7,13 @@ import {
   Modal,
   TextInput,
   Alert,
+  Platform,
+  ScrollView,
 } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
 import { Feather } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
+import DateTimePicker from "@react-native-community/datetimepicker";
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
@@ -25,9 +28,10 @@ import {
   saveUserProfile,
   getCompletionRecords,
   saveCompletionRecords,
+  getTasks,
 } from "@/utils/storage";
 import { getTodaysSubtasks } from "@/utils/taskDistribution";
-import { DailySubtask, Subject, CompletionRecord } from "@/types";
+import { DailySubtask, Subject, CompletionRecord, Task } from "@/types";
 import { getGreeting, formatTime } from "@/utils/dateUtils";
 import { updateAverageMinutesPerUnit } from "@/utils/taskDistribution";
 
@@ -35,11 +39,15 @@ export default function TodayScreen() {
   const { theme } = useTheme();
   const [subtasks, setSubtasks] = useState<DailySubtask[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
+  const [tasks, setTasks] = useState<Task[]>([]);
   const [userName, setUserName] = useState("Student");
   const [completionModalVisible, setCompletionModalVisible] = useState(false);
   const [selectedSubtask, setSelectedSubtask] = useState<DailySubtask | null>(null);
-  const [timeSpent, setTimeSpent] = useState("");
-  const [amountDone, setAmountDone] = useState("");
+  const [startTime, setStartTime] = useState(new Date());
+  const [endTime, setEndTime] = useState(new Date());
+  const [showStartPicker, setShowStartPicker] = useState(false);
+  const [showEndPicker, setShowEndPicker] = useState(false);
+  const [amountDone, setAmountDone] = useState(0);
   const [notes, setNotes] = useState("");
   const [loading, setLoading] = useState(true);
 
@@ -51,6 +59,9 @@ export default function TodayScreen() {
 
     const loadedSubjects = await getSubjects();
     setSubjects(loadedSubjects);
+
+    const loadedTasks = await getTasks();
+    setTasks(loadedTasks);
 
     const profile = await getUserProfile();
     setUserName(profile.name);
@@ -69,8 +80,17 @@ export default function TodayScreen() {
 
   const handleCompletePress = (subtask: DailySubtask) => {
     setSelectedSubtask(subtask);
-    setTimeSpent("");
-    setAmountDone("");
+    const now = new Date();
+    setStartTime(now);
+    setEndTime(new Date(now.getTime() + subtask.assignedMinutes * 60000));
+    
+    const task = tasks.find((t) => t.id === subtask.taskId);
+    if (task?.amountType === "quantity" && subtask.assignedAmount) {
+      setAmountDone(subtask.assignedAmount);
+    } else {
+      setAmountDone(100);
+    }
+    
     setNotes("");
     setCompletionModalVisible(true);
   };
@@ -103,8 +123,24 @@ export default function TodayScreen() {
   const handleSaveCompletion = async () => {
     if (!selectedSubtask) return;
 
-    const timeSpentNum = parseInt(timeSpent, 10) || 0;
-    const amountDoneNum = parseInt(amountDone, 10) || 0;
+    if (endTime <= startTime) {
+      Alert.alert("Invalid Time", "End time must be after start time.");
+      return;
+    }
+
+    const timeSpentNum = Math.round((endTime.getTime() - startTime.getTime()) / 60000);
+    const actualStartTime = `${String(startTime.getHours()).padStart(2, "0")}:${String(startTime.getMinutes()).padStart(2, "0")}`;
+    const actualEndTime = `${String(endTime.getHours()).padStart(2, "0")}:${String(endTime.getMinutes()).padStart(2, "0")}`;
+
+    const task = tasks.find((t) => t.id === selectedSubtask.taskId);
+    let amountDoneNum = 0;
+    
+    if (task?.amountType === "quantity") {
+      amountDoneNum = Math.round(amountDone);
+    } else {
+      const percentComplete = amountDone / 100;
+      amountDoneNum = Math.round((selectedSubtask.assignedMinutes * percentComplete) / (task?.totalMinutes || 1) * (task?.totalAmount || 1));
+    }
 
     const allSubtasks = await getSubtasks();
     const updatedSubtasks = allSubtasks.map((s) =>
@@ -115,6 +151,8 @@ export default function TodayScreen() {
             isCompleted: true,
             completionNotes: notes,
             actualAmount: amountDoneNum,
+            actualStartTime,
+            actualEndTime,
           }
         : s
     );
@@ -127,6 +165,8 @@ export default function TodayScreen() {
       subjectId: selectedSubtask.subjectId,
       date: selectedSubtask.date,
       timeSpent: timeSpentNum,
+      startTime: actualStartTime,
+      endTime: actualEndTime,
       amountDone: amountDoneNum,
       notes,
       createdAt: new Date().toISOString(),
@@ -286,64 +326,203 @@ export default function TodayScreen() {
       >
         <View style={styles.modalOverlay}>
           <ThemedView style={[styles.modalContent, { backgroundColor: theme.backgroundDefault }]}>
-            <ThemedText style={[Typography.title, { color: theme.text, marginBottom: Spacing.lg }]}>
-              Log Completion
-            </ThemedText>
+            <ScrollView showsVerticalScrollIndicator={false}>
+              <ThemedText style={[Typography.title, { color: theme.text, marginBottom: Spacing.lg }]}>
+                Log Completion
+              </ThemedText>
 
-            <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
-              Time Spent (minutes)
-            </ThemedText>
-            <TextInput
-              style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.text }]}
-              value={timeSpent}
-              onChangeText={setTimeSpent}
-              keyboardType="numeric"
-              placeholder="e.g., 45"
-              placeholderTextColor={theme.textSecondary}
-            />
+              <View style={{ flexDirection: "row", gap: Spacing.md, marginBottom: Spacing.lg }}>
+                <View style={{ flex: 1 }}>
+                  <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
+                    Start Time
+                  </ThemedText>
+                  {Platform.OS === "web" ? (
+                    <input
+                      type="time"
+                      value={`${String(startTime.getHours()).padStart(2, "0")}:${String(startTime.getMinutes()).padStart(2, "0")}`}
+                      onChange={(e) => {
+                        const [hours, minutes] = e.target.value.split(":").map(Number);
+                        const newDate = new Date(startTime);
+                        newDate.setHours(hours, minutes);
+                        setStartTime(newDate);
+                      }}
+                      style={{
+                        height: Spacing.inputHeight,
+                        borderRadius: BorderRadius.sm,
+                        paddingLeft: Spacing.md,
+                        paddingRight: Spacing.md,
+                        fontSize: 16,
+                        border: 'none',
+                        outline: 'none',
+                        backgroundColor: theme.inputBackground,
+                        color: theme.text,
+                        width: '100%',
+                      }}
+                    />
+                  ) : (
+                    <>
+                      <Pressable
+                        style={[styles.input, { backgroundColor: theme.inputBackground, justifyContent: "center", marginBottom: 0 }]}
+                        onPress={() => setShowStartPicker(true)}
+                      >
+                        <ThemedText style={[Typography.body, { color: theme.text }]}>
+                          {`${String(startTime.getHours()).padStart(2, "0")}:${String(startTime.getMinutes()).padStart(2, "0")}`}
+                        </ThemedText>
+                      </Pressable>
+                      {showStartPicker && (
+                        <DateTimePicker
+                          value={startTime}
+                          mode="time"
+                          display="default"
+                          onChange={(event: any, date?: Date) => {
+                            setShowStartPicker(Platform.OS === "ios");
+                            if (date) setStartTime(date);
+                          }}
+                        />
+                      )}
+                    </>
+                  )}
+                </View>
+                <View style={{ flex: 1 }}>
+                  <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
+                    End Time
+                  </ThemedText>
+                  {Platform.OS === "web" ? (
+                    <input
+                      type="time"
+                      value={`${String(endTime.getHours()).padStart(2, "0")}:${String(endTime.getMinutes()).padStart(2, "0")}`}
+                      onChange={(e) => {
+                        const [hours, minutes] = e.target.value.split(":").map(Number);
+                        const newDate = new Date(endTime);
+                        newDate.setHours(hours, minutes);
+                        setEndTime(newDate);
+                      }}
+                      style={{
+                        height: Spacing.inputHeight,
+                        borderRadius: BorderRadius.sm,
+                        paddingLeft: Spacing.md,
+                        paddingRight: Spacing.md,
+                        fontSize: 16,
+                        border: 'none',
+                        outline: 'none',
+                        backgroundColor: theme.inputBackground,
+                        color: theme.text,
+                        width: '100%',
+                      }}
+                    />
+                  ) : (
+                    <>
+                      <Pressable
+                        style={[styles.input, { backgroundColor: theme.inputBackground, justifyContent: "center", marginBottom: 0 }]}
+                        onPress={() => setShowEndPicker(true)}
+                      >
+                        <ThemedText style={[Typography.body, { color: theme.text }]}>
+                          {`${String(endTime.getHours()).padStart(2, "0")}:${String(endTime.getMinutes()).padStart(2, "0")}`}
+                        </ThemedText>
+                      </Pressable>
+                      {showEndPicker && (
+                        <DateTimePicker
+                          value={endTime}
+                          mode="time"
+                          display="default"
+                          onChange={(event: any, date?: Date) => {
+                            setShowEndPicker(Platform.OS === "ios");
+                            if (date) setEndTime(date);
+                          }}
+                        />
+                      )}
+                    </>
+                  )}
+                </View>
+              </View>
 
-            <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
-              Amount Done
-            </ThemedText>
-            <TextInput
-              style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.text }]}
-              value={amountDone}
-              onChangeText={setAmountDone}
-              keyboardType="numeric"
-              placeholder="e.g., 10"
-              placeholderTextColor={theme.textSecondary}
-            />
+              {selectedSubtask && (() => {
+                const task = tasks.find((t) => t.id === selectedSubtask.taskId);
+                const isQuantity = task?.amountType === "quantity";
+                const maxValue = isQuantity ? (selectedSubtask.assignedAmount || 0) : 100;
+                const label = isQuantity ? "Amount Done (problems/pages)" : "Amount Done (%)";
 
-            <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
-              Notes (Optional)
-            </ThemedText>
-            <TextInput
-              style={[
-                styles.input,
-                styles.notesInput,
-                { backgroundColor: theme.inputBackground, color: theme.text },
-              ]}
-              value={notes}
-              onChangeText={setNotes}
-              multiline
-              placeholder="Any reflections or notes..."
-              placeholderTextColor={theme.textSecondary}
-            />
+                return (
+                  <>
+                    <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
+                      {label}: {Math.round(amountDone)}{isQuantity ? "" : "%"}
+                    </ThemedText>
+                    {Platform.OS === "web" ? (
+                      <input
+                        type="range"
+                        min="0"
+                        max={maxValue}
+                        value={amountDone}
+                        onChange={(e) => setAmountDone(Number(e.target.value))}
+                        style={{
+                          width: '100%',
+                          marginBottom: Spacing.lg,
+                        }}
+                      />
+                    ) : (
+                      <View style={styles.sliderContainer}>
+                        <Pressable
+                          style={[styles.sliderButton, { backgroundColor: theme.backgroundSecondary }]}
+                          onPress={() => setAmountDone(Math.max(0, amountDone - 1))}
+                        >
+                          <Feather name="minus" size={16} color={theme.text} />
+                        </Pressable>
+                        <View style={{ flex: 1, marginHorizontal: Spacing.md }}>
+                          <TextInput
+                            style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.text, textAlign: "center", marginBottom: 0 }]}
+                            value={String(Math.round(amountDone))}
+                            onChangeText={(text) => {
+                              const num = Number(text);
+                              if (!isNaN(num) && num >= 0 && num <= maxValue) {
+                                setAmountDone(num);
+                              }
+                            }}
+                            keyboardType="numeric"
+                          />
+                        </View>
+                        <Pressable
+                          style={[styles.sliderButton, { backgroundColor: theme.backgroundSecondary }]}
+                          onPress={() => setAmountDone(Math.min(maxValue, amountDone + 1))}
+                        >
+                          <Feather name="plus" size={16} color={theme.text} />
+                        </Pressable>
+                      </View>
+                    )}
+                  </>
+                );
+              })()}
 
-            <View style={styles.modalButtons}>
-              <Pressable
-                style={[styles.modalButton, { backgroundColor: theme.backgroundSecondary }]}
-                onPress={() => setCompletionModalVisible(false)}
-              >
-                <ThemedText style={[Typography.body, { color: theme.text }]}>Cancel</ThemedText>
-              </Pressable>
-              <Pressable
-                style={[styles.modalButton, { backgroundColor: theme.primary }]}
-                onPress={handleSaveCompletion}
-              >
-                <ThemedText style={[Typography.body, { color: "#FFFFFF" }]}>Save</ThemedText>
-              </Pressable>
-            </View>
+              <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
+                Notes (Optional)
+              </ThemedText>
+              <TextInput
+                style={[
+                  styles.input,
+                  styles.notesInput,
+                  { backgroundColor: theme.inputBackground, color: theme.text },
+                ]}
+                value={notes}
+                onChangeText={setNotes}
+                multiline
+                placeholder="Any reflections or notes..."
+                placeholderTextColor={theme.textSecondary}
+              />
+
+              <View style={styles.modalButtons}>
+                <Pressable
+                  style={[styles.modalButton, { backgroundColor: theme.backgroundSecondary }]}
+                  onPress={() => setCompletionModalVisible(false)}
+                >
+                  <ThemedText style={[Typography.body, { color: theme.text }]}>Cancel</ThemedText>
+                </Pressable>
+                <Pressable
+                  style={[styles.modalButton, { backgroundColor: theme.primary }]}
+                  onPress={handleSaveCompletion}
+                >
+                  <ThemedText style={[Typography.body, { color: "#FFFFFF" }]}>Save</ThemedText>
+                </Pressable>
+              </View>
+            </ScrollView>
           </ThemedView>
         </View>
       </Modal>
@@ -444,6 +623,18 @@ const styles = StyleSheet.create({
   modalButton: {
     flex: 1,
     height: Spacing.buttonHeight,
+    borderRadius: BorderRadius.sm,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  sliderContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: Spacing.lg,
+  },
+  sliderButton: {
+    width: 40,
+    height: 40,
     borderRadius: BorderRadius.sm,
     justifyContent: "center",
     alignItems: "center",

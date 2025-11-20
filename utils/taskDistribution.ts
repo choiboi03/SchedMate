@@ -142,6 +142,10 @@ export function distributeTask(
     const weight = dailyFreeTime.get(dateStr) || 0;
     const rawAssigned = (effectiveTotalMinutes * weight) / totalWeight;
     const assignedMinutes = Math.min(rawAssigned, weight);
+    
+    const assignedAmount = task.amountType === "quantity" && task.totalAmount
+      ? (task.totalAmount * assignedMinutes) / task.totalMinutes
+      : undefined;
 
     return {
       id: `${task.id}-${dateStr}`,
@@ -149,6 +153,7 @@ export function distributeTask(
       subjectId: task.subjectId,
       date: dateStr,
       assignedMinutes,
+      assignedAmount,
       completedMinutes: 0,
       isCompleted: false,
     };

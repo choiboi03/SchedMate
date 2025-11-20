@@ -3,14 +3,16 @@ import { View, StyleSheet, ScrollView } from "react-native";
 import { ThemedText } from "./ThemedText";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, Typography } from "@/constants/theme";
-import { DailySubtask, Subject } from "@/types";
+import { DailySubtask, Subject, FixedSchedule } from "@/types";
 
 interface TimelineViewProps {
   subtasks: DailySubtask[];
   subjects: Subject[];
+  fixedSchedules?: FixedSchedule[];
+  selectedDate?: Date;
 }
 
-export function TimelineView({ subtasks, subjects }: TimelineViewProps) {
+export function TimelineView({ subtasks, subjects, fixedSchedules = [], selectedDate }: TimelineViewProps) {
   const { theme } = useTheme();
 
   const getSubjectById = (id: string) => subjects.find((s) => s.id === id);
@@ -21,6 +23,9 @@ export function TimelineView({ subtasks, subjects }: TimelineViewProps) {
     const [hours, minutes] = timeStr.split(":").map(Number);
     return hours + minutes / 60;
   };
+
+  const dayOfWeek = selectedDate ? selectedDate.getDay() : new Date().getDay();
+  const dayFixedSchedules = fixedSchedules.filter((s) => s.dayOfWeek === dayOfWeek);
 
   return (
     <View style={styles.container}>
@@ -37,6 +42,27 @@ export function TimelineView({ subtasks, subjects }: TimelineViewProps) {
             </View>
           ))}
 
+          {dayFixedSchedules.map((schedule) => {
+            const startHour = parseTime(schedule.startTime);
+            const endHour = parseTime(schedule.endTime);
+            const duration = endHour - startHour;
+
+            return (
+              <View
+                key={schedule.id}
+                style={[
+                  styles.timeBlock,
+                  {
+                    backgroundColor: theme.textSecondary,
+                    top: startHour * 60,
+                    height: duration * 60,
+                    opacity: 0.3,
+                  },
+                ]}
+              />
+            );
+          })}
+
           {subtasks
             .filter((st) => st.startTime && st.endTime)
             .map((subtask) => {
@@ -44,6 +70,8 @@ export function TimelineView({ subtasks, subjects }: TimelineViewProps) {
               const startHour = parseTime(subtask.startTime!);
               const endHour = parseTime(subtask.endTime!);
               const duration = endHour - startHour;
+              
+              const isCompleted = subtask.isCompleted && subtask.actualStartTime && subtask.actualEndTime;
 
               return (
                 <View
@@ -51,10 +79,12 @@ export function TimelineView({ subtasks, subjects }: TimelineViewProps) {
                   style={[
                     styles.timeBlock,
                     {
-                      backgroundColor: subject?.color || theme.primary,
+                      backgroundColor: isCompleted ? (subject?.color || theme.primary) : "transparent",
+                      borderWidth: isCompleted ? 0 : 1,
+                      borderColor: isCompleted ? "transparent" : (subject?.color || theme.primary),
                       top: startHour * 60,
                       height: duration * 60,
-                      opacity: subtask.isCompleted ? 0.6 : 0.9,
+                      opacity: 0.8,
                     },
                   ]}
                 />
