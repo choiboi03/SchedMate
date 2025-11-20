@@ -135,14 +135,12 @@ export function distributeTask(
     0
   );
 
-  if (totalWeight < task.totalMinutes) {
-    return [];
-  }
+  const effectiveTotalMinutes = Math.min(task.totalMinutes, totalWeight);
 
   const subtasks: DailySubtask[] = eligibleDays.map((date) => {
     const dateStr = formatDateToISO(date);
     const weight = dailyFreeTime.get(dateStr) || 0;
-    const rawAssigned = (task.totalMinutes * weight) / totalWeight;
+    const rawAssigned = (effectiveTotalMinutes * weight) / totalWeight;
     const assignedMinutes = Math.min(rawAssigned, weight);
 
     return {
@@ -163,7 +161,7 @@ export function distributeTask(
   });
 
   let totalAssigned = subtasks.reduce((sum, st) => sum + st.assignedMinutes, 0);
-  let difference = task.totalMinutes - totalAssigned;
+  let difference = effectiveTotalMinutes - totalAssigned;
 
   subtasks.sort((a, b) => {
     const weightA = dailyFreeTime.get(a.date) || 0;
@@ -200,10 +198,6 @@ export function distributeTask(
     if (!adjusted) {
       break;
     }
-  }
-
-  if (difference !== 0) {
-    return [];
   }
 
   return subtasks;

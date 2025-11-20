@@ -6,6 +6,7 @@ import {
   Pressable,
   ScrollView,
   Platform,
+  Alert,
 } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import DateTimePicker from "@react-native-community/datetimepicker";
@@ -81,6 +82,7 @@ export default function AddTaskScreen() {
       const profile = await getUserProfile();
       if (!profile) {
         alert("프로필을 불러올 수 없습니다. 다시 시도해 주세요.");
+        setIsSubmitting(false);
         return;
       }
       
@@ -104,17 +106,51 @@ export default function AddTaskScreen() {
       const newSubtasks = distributeTask(newTask, profile, fixedSchedules, existingSubtasks);
 
       if (newSubtasks.length === 0) {
-        alert("이 마감일 내에 과제를 완료할 수 없습니다. 스케줄 또는 마감일을 조정해 주세요.");
+        alert("선택한 기간에 가용 시간이 없습니다. 스케줄 또는 마감일을 조정해 주세요.");
+        setIsSubmitting(false);
         return;
       }
 
-      const tasks = await getTasks();
-      await saveTasks([...tasks, newTask]);
-      await saveSubtasks([...existingSubtasks, ...newSubtasks]);
+      const totalAssigned = newSubtasks.reduce((sum, st) => sum + st.assignedMinutes, 0);
+      const isPartial = totalAssigned < totalMinutes;
 
-      navigation.goBack();
-    } finally {
+      if (isPartial) {
+        const unassignedMinutes = totalMinutes - totalAssigned;
+        const hours = Math.floor(unassignedMinutes / 60);
+        const minutes = unassignedMinutes % 60;
+        const timeStr = hours > 0 ? `${hours}시간 ${minutes}분` : `${minutes}분`;
+        
+        setIsSubmitting(false);
+        
+        Alert.alert(
+          "부분 배정 알림",
+          `가용 시간이 부족하여 ${timeStr}만큼 배정되지 않았습니다. 그래도 저장하시겠습니까?`,
+          [
+            {
+              text: "취소",
+              style: "cancel",
+            },
+            {
+              text: "저장",
+              onPress: async () => {
+                const tasks = await getTasks();
+                await saveTasks([...tasks, newTask]);
+                await saveSubtasks([...existingSubtasks, ...newSubtasks]);
+                navigation.goBack();
+              },
+            },
+          ]
+        );
+      } else {
+        const tasks = await getTasks();
+        await saveTasks([...tasks, newTask]);
+        await saveSubtasks([...existingSubtasks, ...newSubtasks]);
+        setIsSubmitting(false);
+        navigation.goBack();
+      }
+    } catch (error) {
       setIsSubmitting(false);
+      throw error;
     }
   };
 
