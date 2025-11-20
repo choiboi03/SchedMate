@@ -1,0 +1,181 @@
+I want to build a mobile web app called StudyFlow, a smart study-planner that distributes study tasks automatically.
+Please generate code and workflows for the full MVP based on the following requirements:
+
+1) App Structure
+
+The app has 5 tabs:
+
+Home – Shows today’s assigned tasks
+
+Planner – Monthly/Weekly/Daily planner view
+
+Add Task – Create a new study task
+
+Reports – Weekly/monthly analytics
+
+Settings – Profile, fixed schedule, subject manager
+
+Use a clean, minimal UI with planner-like components (rounded cards, pastel colors, gentle shadows, logical spacing).
+
+2) Core Logic: Rule-Based Study Distribution
+
+Implement a rule-based (non-AI) task distribution engine.
+
+A task includes:
+
+subject
+
+total amount (either “time in minutes” or “quantity”)
+
+start date
+
+end date
+
+selected study days (e.g., Mon/Wed/Fri only)
+
+Distribution Algorithm
+
+When a user adds a task:
+
+Convert amount to time
+
+If user provides "quantity", convert to "minutes" using
+minutes = quantity × user_average_minutes_per_unit
+
+user_average_minutes_per_unit is updated over time based on completed tasks.
+
+Determine available days
+
+All days from start → end
+
+Filter by selected weekdays
+
+Filter out user’s fixed unavailable times (from Settings)
+
+Compute daily load
+
+Daily minutes = total_minutes / number_of_available_days
+
+Round to nearest 5 minutes
+
+Create daily subtasks
+
+Assign each daily minutes to the corresponding date
+
+Save each day’s subtask to storage (Supabase or local state; you choose best practice)
+
+If user completes more/fewer minutes than assigned
+
+Adjust user_average_minutes_per_unit
+
+Optionally re-balance remaining days (optional but implement basic recalculation)
+
+This is NOT AI-driven. It is deterministic and rule-based.
+
+3) Home Screen Behaviors
+
+Today’s subtasks appear as cards with:
+
+subject
+
+time assigned today
+
+progress bar
+
+“Complete” button
+
+When user clicks Complete:
+
+Show modal:
+
+time_spent (minutes)
+
+amount_done
+
+notes
+
+Save record and update progress.
+
+Also include:
+
+“Upload Planner Photo” button
+
+Accepts image → OCR → extract {time_spent, amount_done, notes}
+
+Auto-fill completion modal fields.
+
+4) Planner Screen
+
+Planner has 4 modes:
+
+Daily
+
+Weekly
+
+Monthly
+
+Yearly
+
+Daily: list of subtasks
+Weekly: 7-column grid with subtasks summarized
+Monthly: calendar with dots
+Yearly: heatmap view of completion
+
+Selecting a date:
+
+shows subtasks
+
+allow editing or uploading photo
+
+update that day’s entries
+
+5) Add Task Screen
+
+Form includes:
+
+Subject
+
+Amount (time or quantity)
+
+Start date / End date
+
+Selected weekdays
+On submit → run the distribution algorithm and update planner + home.
+
+6) Reports Screen
+
+Generate weekly and monthly analytics:
+
+completion rate (%)
+
+total time per subject
+
+average minutes per problem/unit
+
+simple text feedback (“Your best subject this week: English”)
+
+Use simple charts (bar, donut, line).
+
+7) Settings
+
+Profile
+
+Fixed schedule (unavailable time ranges)
+
+Subject manager
+
+Notification preferences
+
+8) Technical Requirements
+
+Use frameworks and structure Replit recommends for a production-like MVP
+
+Should be able to deploy
+
+Use clean component-based structure
+
+Use local or Supabase backend depending on best practice
+
+Ensure the distribution algorithm is fully implemented in code
+
+Create the full MVP structure, screens, workflows, and logic.
