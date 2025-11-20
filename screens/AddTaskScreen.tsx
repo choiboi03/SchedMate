@@ -43,6 +43,7 @@ export default function AddTaskScreen() {
   const [selectedWeekdays, setSelectedWeekdays] = useState<number[]>([1, 2, 3, 4, 5]);
   const [showStartPicker, setShowStartPicker] = useState(false);
   const [showEndPicker, setShowEndPicker] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     loadSubjects();
@@ -65,7 +66,7 @@ export default function AddTaskScreen() {
   };
 
   const handleAddTask = async () => {
-    if (!selectedSubjectId || !amount || selectedWeekdays.length === 0) {
+    if (!selectedSubjectId || !amount || selectedWeekdays.length === 0 || isSubmitting) {
       return;
     }
 
@@ -74,37 +75,51 @@ export default function AddTaskScreen() {
       return;
     }
 
-    let totalMinutes = amountNum;
+    setIsSubmitting(true);
 
-    if (amountType === "quantity") {
+    try {
       const profile = await getUserProfile();
-      totalMinutes = amountNum * profile.averageMinutesPerUnit;
+      if (!profile) {
+        alert("프로필을 불러올 수 없습니다. 다시 시도해 주세요.");
+        return;
+      }
+      
+      let totalMinutes = amountNum;
+      if (amountType === "quantity") {
+        totalMinutes = amountNum * profile.averageMinutesPerUnit;
+      }
+
+      const newTask: Task = {
+        id: `task-${Date.now()}`,
+        subjectId: selectedSubjectId,
+        totalMinutes,
+        startDate: startDate.toISOString().split("T")[0],
+        endDate: endDate.toISOString().split("T")[0],
+        selectedWeekdays,
+        createdAt: new Date().toISOString(),
+      };
+
+      const fixedSchedules = await getFixedSchedules();
+      const existingSubtasks = await getSubtasks();
+      const newSubtasks = distributeTask(newTask, profile, fixedSchedules, existingSubtasks);
+
+      if (newSubtasks.length === 0) {
+        alert("이 마감일 내에 과제를 완료할 수 없습니다. 스케줄 또는 마감일을 조정해 주세요.");
+        return;
+      }
+
+      const tasks = await getTasks();
+      await saveTasks([...tasks, newTask]);
+      await saveSubtasks([...existingSubtasks, ...newSubtasks]);
+
+      navigation.goBack();
+    } finally {
+      setIsSubmitting(false);
     }
-
-    const newTask: Task = {
-      id: `task-${Date.now()}`,
-      subjectId: selectedSubjectId,
-      totalMinutes,
-      startDate: startDate.toISOString().split("T")[0],
-      endDate: endDate.toISOString().split("T")[0],
-      selectedWeekdays,
-      createdAt: new Date().toISOString(),
-    };
-
-    const tasks = await getTasks();
-    await saveTasks([...tasks, newTask]);
-
-    const fixedSchedules = await getFixedSchedules();
-    const newSubtasks = distributeTask(newTask, fixedSchedules);
-
-    const existingSubtasks = await getSubtasks();
-    await saveSubtasks([...existingSubtasks, ...newSubtasks]);
-
-    navigation.goBack();
   };
 
   const canAdd =
-    selectedSubjectId && amount && selectedWeekdays.length > 0 && parseInt(amount, 10) > 0;
+    selectedSubjectId && amount && selectedWeekdays.length > 0 && parseInt(amount, 10) > 0 && !isSubmitting;
 
   return (
     <ThemedView style={{ flex: 1, backgroundColor: theme.backgroundRoot }}>

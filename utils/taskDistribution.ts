@@ -1,7 +1,25 @@
-import { Task, DailySubtask, FixedSchedule } from "@/types";
+import { Task, DailySubtask, FixedSchedule, UserProfile } from "@/types";
 
 function roundToNearest5(num: number): number {
   return Math.round(num / 5) * 5;
+}
+
+function calculateDailyFreeTime(
+  date: Date,
+  wakeUpTime: string,
+  sleepTime: string,
+  fixedSchedules: FixedSchedule[]
+): number {
+  const dayOfWeek = date.getDay();
+  const daySchedules = fixedSchedules.filter((s) => s.dayOfWeek === dayOfWeek);
+  
+  const totalAwakeMinutes = timeToMinutes(sleepTime) - timeToMinutes(wakeUpTime);
+  
+  const fixedMinutes = daySchedules.reduce((sum, schedule) => {
+    return sum + (timeToMinutes(schedule.endTime) - timeToMinutes(schedule.startTime));
+  }, 0);
+  
+  return totalAwakeMinutes - fixedMinutes;
 }
 
 function isDateInRange(date: Date, startDate: Date, endDate: Date): boolean {
@@ -34,13 +52,15 @@ function getAvailableDays(
 
 function getAvailableTimeSlots(
   date: Date,
+  wakeUpTime: string,
+  sleepTime: string,
   fixedSchedules: FixedSchedule[]
 ): { start: string; end: string }[] {
   const dayOfWeek = date.getDay();
   const daySchedules = fixedSchedules.filter((s) => s.dayOfWeek === dayOfWeek);
 
   const slots: { start: string; end: string }[] = [];
-  let currentTime = "09:00";
+  let currentTime = wakeUpTime;
 
   daySchedules.sort((a, b) => a.startTime.localeCompare(b.startTime));
 
@@ -51,8 +71,8 @@ function getAvailableTimeSlots(
     currentTime = schedule.endTime;
   }
 
-  if (currentTime < "22:00") {
-    slots.push({ start: currentTime, end: "22:00" });
+  if (currentTime < sleepTime) {
+    slots.push({ start: currentTime, end: sleepTime });
   }
 
   return slots;
@@ -71,68 +91,143 @@ function minutesToTime(minutes: number): string {
 
 export function distributeTask(
   task: Task,
-  fixedSchedules: FixedSchedule[] = []
+  userProfile: UserProfile,
+  fixedSchedules: FixedSchedule[] = [],
+  existingSubtasks: DailySubtask[] = []
 ): DailySubtask[] {
   const startDate = new Date(task.startDate);
   const endDate = new Date(task.endDate);
 
-  const availableDays = getAvailableDays(
-    startDate,
-    endDate,
-    task.selectedWeekdays,
-    fixedSchedules
-  );
+  const eligibleDays: Date[] = [];
+  const dailyFreeTime: Map<string, number> = new Map();
+  const currentDate = new Date(startDate);
 
-  if (availableDays.length === 0) {
+  while (currentDate <= endDate) {
+    if (isWeekdaySelected(currentDate, task.selectedWeekdays)) {
+      const dateStr = formatDateToISO(currentDate);
+      const freeTime = calculateDailyFreeTime(
+        currentDate,
+        userProfile.wakeUpTime,
+        userProfile.sleepTime,
+        fixedSchedules
+      );
+
+      const alreadyAssigned = existingSubtasks
+        .filter((st) => st.date === dateStr)
+        .reduce((sum, st) => sum + st.assignedMinutes, 0);
+
+      const remainingFreeTime = freeTime - alreadyAssigned;
+
+      if (remainingFreeTime > 0) {
+        eligibleDays.push(new Date(currentDate));
+        dailyFreeTime.set(dateStr, remainingFreeTime);
+      }
+    }
+    currentDate.setDate(currentDate.getDate() + 1);
+  }
+
+  if (eligibleDays.length === 0) {
     return [];
   }
 
-  const dailyMinutes = roundToNearest5(task.totalMinutes / availableDays.length);
+  const totalWeight = Array.from(dailyFreeTime.values()).reduce(
+    (sum, weight) => sum + weight,
+    0
+  );
 
-  const subtasks: DailySubtask[] = availableDays.map((date, index) => {
+  if (totalWeight < task.totalMinutes) {
+    return [];
+  }
+
+  const subtasks: DailySubtask[] = eligibleDays.map((date) => {
+    const dateStr = formatDateToISO(date);
+    const weight = dailyFreeTime.get(dateStr) || 0;
+    const rawAssigned = (task.totalMinutes * weight) / totalWeight;
+    const assignedMinutes = Math.min(rawAssigned, weight);
+
     return {
-      id: `${task.id}-${formatDateToISO(date)}`,
+      id: `${task.id}-${dateStr}`,
       taskId: task.id,
       subjectId: task.subjectId,
-      date: formatDateToISO(date),
-      assignedMinutes: dailyMinutes,
+      date: dateStr,
+      assignedMinutes,
       completedMinutes: 0,
       isCompleted: false,
     };
   });
 
-  const totalAssigned = dailyMinutes * availableDays.length;
-  const remainder = task.totalMinutes - totalAssigned;
+  subtasks.forEach((st) => {
+    st.assignedMinutes = roundToNearest5(st.assignedMinutes);
+    const maxFreeTime = dailyFreeTime.get(st.date) || 0;
+    st.assignedMinutes = Math.min(st.assignedMinutes, maxFreeTime);
+  });
 
-  if (remainder !== 0 && subtasks.length > 0) {
-    subtasks[subtasks.length - 1].assignedMinutes += remainder;
+  let totalAssigned = subtasks.reduce((sum, st) => sum + st.assignedMinutes, 0);
+  let difference = task.totalMinutes - totalAssigned;
+
+  subtasks.sort((a, b) => {
+    const weightA = dailyFreeTime.get(a.date) || 0;
+    const weightB = dailyFreeTime.get(b.date) || 0;
+    return weightB - weightA;
+  });
+
+  while (difference !== 0) {
+    let adjusted = false;
+
+    if (difference > 0) {
+      for (const subtask of subtasks) {
+        if (difference === 0) break;
+        const maxFreeTime = dailyFreeTime.get(subtask.date) || 0;
+        const availableSpace = maxFreeTime - subtask.assignedMinutes;
+        const increment = Math.min(difference, 5, availableSpace);
+        if (increment > 0) {
+          subtask.assignedMinutes += increment;
+          difference -= increment;
+          adjusted = true;
+        }
+      }
+    } else {
+      for (let i = subtasks.length - 1; i >= 0 && difference < 0; i--) {
+        const decrement = Math.min(Math.abs(difference), subtasks[i].assignedMinutes, 5);
+        if (decrement > 0) {
+          subtasks[i].assignedMinutes -= decrement;
+          difference += decrement;
+          adjusted = true;
+        }
+      }
+    }
+
+    if (!adjusted) {
+      break;
+    }
+  }
+
+  if (difference !== 0) {
+    return [];
   }
 
   return subtasks;
 }
 
 export function assignTimeSlotsToSubtasks(
-  subtasks: DailySubtask[],
+  daySubtasks: DailySubtask[],
   date: Date,
+  wakeUpTime: string,
+  sleepTime: string,
   fixedSchedules: FixedSchedule[]
 ): DailySubtask[] {
-  const dateStr = formatDateToISO(date);
-  const daySubtasks = subtasks.filter((st) => st.date === dateStr);
-  const otherSubtasks = subtasks.filter((st) => st.date !== dateStr);
-
   if (daySubtasks.length === 0) {
-    return subtasks;
+    return [];
   }
 
-  const availableSlots = getAvailableTimeSlots(date, fixedSchedules);
+  const availableSlots = getAvailableTimeSlots(date, wakeUpTime, sleepTime, fixedSchedules);
   
   if (availableSlots.length === 0) {
-    const unscheduledSubtasks = daySubtasks.map((st) => ({
+    return daySubtasks.map((st) => ({
       ...st,
       startTime: undefined,
       endTime: undefined,
     }));
-    return [...otherSubtasks, ...unscheduledSubtasks];
   }
 
   let currentSlotIndex = 0;
@@ -195,7 +290,7 @@ export function assignTimeSlotsToSubtasks(
     }
   }
 
-  return [...otherSubtasks, ...scheduledSubtasks];
+  return scheduledSubtasks;
 }
 
 function formatDateToISO(date: Date): string {

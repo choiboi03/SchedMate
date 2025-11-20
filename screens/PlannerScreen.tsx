@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useMemo } from "react";
 import {
   View,
   StyleSheet,
@@ -14,8 +14,8 @@ import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { TimelineView } from "@/components/TimelineView";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius, Typography } from "@/constants/theme";
-import { getSubtasks, getSubjects, getFixedSchedules } from "@/utils/storage";
-import { DailySubtask, Subject, FixedSchedule } from "@/types";
+import { getSubtasks, getSubjects, getFixedSchedules, getUserProfile } from "@/utils/storage";
+import { DailySubtask, Subject, FixedSchedule, UserProfile } from "@/types";
 import {
   getStartOfWeek,
   getEndOfWeek,
@@ -36,6 +36,7 @@ export default function PlannerScreen() {
   const [subtasks, setSubtasks] = useState<DailySubtask[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [fixedSchedules, setFixedSchedules] = useState<FixedSchedule[]>([]);
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
 
   const loadData = async () => {
     const allSubtasks = await getSubtasks();
@@ -44,6 +45,8 @@ export default function PlannerScreen() {
     setSubjects(loadedSubjects);
     const loadedSchedules = await getFixedSchedules();
     setFixedSchedules(loadedSchedules);
+    const loadedProfile = await getUserProfile();
+    setUserProfile(loadedProfile);
   };
 
   useFocusEffect(
@@ -95,12 +98,23 @@ export default function PlannerScreen() {
     setViewMode("Daily");
   };
 
-  const renderDaily = () => {
+  const dailyScheduledSubtasks = useMemo(() => {
     const todayStr = formatDateToISO(selectedDate);
-    let dailySubtasks = subtasks.filter((s) => s.date === todayStr);
+    const daySubtasksOnly = subtasks.filter((s) => s.date === todayStr);
+    const wakeUpTime = userProfile?.wakeUpTime || "09:00";
+    const sleepTime = userProfile?.sleepTime || "22:00";
     
-    dailySubtasks = assignTimeSlotsToSubtasks(subtasks, selectedDate, fixedSchedules)
-      .filter((s) => s.date === todayStr);
+    return assignTimeSlotsToSubtasks(
+      daySubtasksOnly,
+      selectedDate,
+      wakeUpTime,
+      sleepTime,
+      fixedSchedules
+    );
+  }, [selectedDate, subtasks, userProfile, fixedSchedules]);
+
+  const renderDaily = () => {
+    const dailySubtasks = dailyScheduledSubtasks;
     
     const totalMinutes = dailySubtasks.reduce((sum, st) => sum + st.assignedMinutes, 0);
 
