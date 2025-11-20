@@ -29,6 +29,15 @@ Preferred communication style: Simple, everyday language.
 - Reusable screen wrapper components (ScreenScrollView, ScreenKeyboardAwareScrollView, ScreenFlatList) handle safe area insets and keyboard avoidance
 - Animated interactions using Reanimated for smooth press states and gestures
 - Design follows minimalist planner aesthetic with pastel colors, rounded corners, and subtle shadows
+- TimelineView component renders 24-hour visual timetable with colored time blocks
+
+**Daily Planner View** (Redesigned November 2025)
+- Two-column layout inspired by reference design
+- Left column: TIMERS section with subject list, color-coded vertical bars, and time durations (HH:MM:SS format)
+- Right column: TIMETABLE section with visual timeline showing hourly blocks (0-23 hours)
+- Header displays date in Korean format (YYYY.MM.DD(요일)) and total daily study time
+- Timeline blocks positioned by actual start/end times, colored by subject
+- Supports task splitting visualization when tasks span multiple time slots
 
 **State Management**
 - Local component state with React hooks (useState, useEffect, useCallback)
@@ -55,6 +64,15 @@ Preferred communication style: Simple, everyday language.
 - Rounds allocated time to nearest 5-minute increments for cleaner scheduling
 - Avoids fixed schedule conflicts by filtering out blocked time slots
 - Creates DailySubtask records for each distribution
+
+**Time Slot Assignment** (November 2025)
+- `assignTimeSlotsToSubtasks` function assigns non-overlapping time slots to daily subtasks
+- Sequentially allocates tasks across available time slots (9:00 AM - 10:00 PM by default)
+- Properly splits tasks across multiple time slots when they don't fit in one slot
+- Creates segments with unique IDs for split tasks (`task-id-segment-N`)
+- Marks unscheduled portions with undefined start/end times when slots are exhausted
+- Respects fixed schedules to avoid conflicts with classes, meetings, etc.
+- Ensures timeline accuracy with no minute loss or overlapping blocks
 
 **Completion Tracking & Learning**
 - Users record actual time spent and amount completed for each subtask
