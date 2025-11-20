@@ -14,8 +14,8 @@ import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { TimelineView } from "@/components/TimelineView";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius, Typography } from "@/constants/theme";
-import { getSubtasks, getSubjects } from "@/utils/storage";
-import { DailySubtask, Subject } from "@/types";
+import { getSubtasks, getSubjects, getFixedSchedules } from "@/utils/storage";
+import { DailySubtask, Subject, FixedSchedule } from "@/types";
 import {
   getStartOfWeek,
   getEndOfWeek,
@@ -25,7 +25,7 @@ import {
   getDaysInMonth,
   formatTime,
 } from "@/utils/dateUtils";
-import { getSubtasksForDateRange } from "@/utils/taskDistribution";
+import { getSubtasksForDateRange, assignTimeSlotsToSubtasks } from "@/utils/taskDistribution";
 
 type ViewMode = "Daily" | "Weekly" | "Monthly" | "Yearly";
 
@@ -35,12 +35,15 @@ export default function PlannerScreen() {
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [subtasks, setSubtasks] = useState<DailySubtask[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
+  const [fixedSchedules, setFixedSchedules] = useState<FixedSchedule[]>([]);
 
   const loadData = async () => {
     const allSubtasks = await getSubtasks();
     setSubtasks(allSubtasks);
     const loadedSubjects = await getSubjects();
     setSubjects(loadedSubjects);
+    const loadedSchedules = await getFixedSchedules();
+    setFixedSchedules(loadedSchedules);
   };
 
   useFocusEffect(
@@ -81,7 +84,11 @@ export default function PlannerScreen() {
 
   const renderDaily = () => {
     const todayStr = selectedDate.toISOString().split("T")[0];
-    const dailySubtasks = subtasks.filter((s) => s.date === todayStr);
+    let dailySubtasks = subtasks.filter((s) => s.date === todayStr);
+    
+    dailySubtasks = assignTimeSlotsToSubtasks(subtasks, selectedDate, fixedSchedules)
+      .filter((s) => s.date === todayStr);
+    
     const totalMinutes = dailySubtasks.reduce((sum, st) => sum + st.assignedMinutes, 0);
 
     if (dailySubtasks.length === 0) {

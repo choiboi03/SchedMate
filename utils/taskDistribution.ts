@@ -90,26 +90,6 @@ export function distributeTask(
   const dailyMinutes = roundToNearest5(task.totalMinutes / availableDays.length);
 
   const subtasks: DailySubtask[] = availableDays.map((date, index) => {
-    const timeSlots = getAvailableTimeSlots(date, fixedSchedules);
-    
-    let startTime = "09:00";
-    let endTime = "09:00";
-
-    if (timeSlots.length > 0) {
-      const firstSlot = timeSlots[0];
-      const slotStart = timeToMinutes(firstSlot.start);
-      const slotEnd = timeToMinutes(firstSlot.end);
-      const slotDuration = slotEnd - slotStart;
-
-      if (slotDuration >= dailyMinutes) {
-        startTime = firstSlot.start;
-        endTime = minutesToTime(slotStart + dailyMinutes);
-      } else {
-        startTime = firstSlot.start;
-        endTime = firstSlot.end;
-      }
-    }
-
     return {
       id: `${task.id}-${date.toISOString().split("T")[0]}`,
       taskId: task.id,
@@ -118,8 +98,6 @@ export function distributeTask(
       assignedMinutes: dailyMinutes,
       completedMinutes: 0,
       isCompleted: false,
-      startTime,
-      endTime,
     };
   });
 
@@ -128,13 +106,96 @@ export function distributeTask(
 
   if (remainder !== 0 && subtasks.length > 0) {
     subtasks[subtasks.length - 1].assignedMinutes += remainder;
-    
-    const lastSubtask = subtasks[subtasks.length - 1];
-    const startMinutes = timeToMinutes(lastSubtask.startTime!);
-    lastSubtask.endTime = minutesToTime(startMinutes + lastSubtask.assignedMinutes);
   }
 
   return subtasks;
+}
+
+export function assignTimeSlotsToSubtasks(
+  subtasks: DailySubtask[],
+  date: Date,
+  fixedSchedules: FixedSchedule[]
+): DailySubtask[] {
+  const dateStr = date.toISOString().split("T")[0];
+  const daySubtasks = subtasks.filter((st) => st.date === dateStr);
+  const otherSubtasks = subtasks.filter((st) => st.date !== dateStr);
+
+  if (daySubtasks.length === 0) {
+    return subtasks;
+  }
+
+  const availableSlots = getAvailableTimeSlots(date, fixedSchedules);
+  
+  if (availableSlots.length === 0) {
+    const unscheduledSubtasks = daySubtasks.map((st) => ({
+      ...st,
+      startTime: undefined,
+      endTime: undefined,
+    }));
+    return [...otherSubtasks, ...unscheduledSubtasks];
+  }
+
+  let currentSlotIndex = 0;
+  let currentSlotTime = timeToMinutes(availableSlots[0].start);
+  const scheduledSubtasks: DailySubtask[] = [];
+
+  for (const subtask of daySubtasks) {
+    let remainingMinutes = subtask.assignedMinutes;
+    let segmentIndex = 0;
+
+    while (remainingMinutes > 0 && currentSlotIndex < availableSlots.length) {
+      const slot = availableSlots[currentSlotIndex];
+      const slotEnd = timeToMinutes(slot.end);
+      const availableInSlot = slotEnd - currentSlotTime;
+
+      if (availableInSlot <= 0) {
+        currentSlotIndex++;
+        if (currentSlotIndex < availableSlots.length) {
+          currentSlotTime = timeToMinutes(availableSlots[currentSlotIndex].start);
+        }
+        continue;
+      }
+
+      const minutesToSchedule = Math.min(remainingMinutes, availableInSlot);
+      const startTime = minutesToTime(currentSlotTime);
+      const endTime = minutesToTime(currentSlotTime + minutesToSchedule);
+
+      const segmentId = segmentIndex === 0 
+        ? subtask.id 
+        : `${subtask.id}-segment-${segmentIndex}`;
+
+      scheduledSubtasks.push({
+        ...subtask,
+        id: segmentId,
+        startTime,
+        endTime,
+        assignedMinutes: minutesToSchedule,
+      });
+
+      currentSlotTime += minutesToSchedule;
+      remainingMinutes -= minutesToSchedule;
+      segmentIndex++;
+
+      if (currentSlotTime >= slotEnd) {
+        currentSlotIndex++;
+        if (currentSlotIndex < availableSlots.length) {
+          currentSlotTime = timeToMinutes(availableSlots[currentSlotIndex].start);
+        }
+      }
+    }
+
+    if (remainingMinutes > 0) {
+      scheduledSubtasks.push({
+        ...subtask,
+        id: `${subtask.id}-unscheduled`,
+        startTime: undefined,
+        endTime: undefined,
+        assignedMinutes: remainingMinutes,
+      });
+    }
+  }
+
+  return [...otherSubtasks, ...scheduledSubtasks];
 }
 
 export function getTodaysSubtasks(
