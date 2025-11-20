@@ -1,0 +1,340 @@
+import React, { useState, useCallback } from "react";
+import {
+  View,
+  StyleSheet,
+  Pressable,
+  FlatList,
+} from "react-native";
+import { useFocusEffect } from "@react-navigation/native";
+import SegmentedControl from "@react-native-segmented-control/segmented-control";
+import { ThemedText } from "@/components/ThemedText";
+import { ThemedView } from "@/components/ThemedView";
+import { ScreenScrollView } from "@/components/ScreenScrollView";
+import { useTheme } from "@/hooks/useTheme";
+import { Spacing, BorderRadius, Typography } from "@/constants/theme";
+import { getSubtasks, getSubjects } from "@/utils/storage";
+import { DailySubtask, Subject } from "@/types";
+import {
+  getStartOfWeek,
+  getEndOfWeek,
+  getStartOfMonth,
+  getEndOfMonth,
+  getMonthName,
+  getDaysInMonth,
+  formatTime,
+} from "@/utils/dateUtils";
+import { getSubtasksForDateRange } from "@/utils/taskDistribution";
+
+type ViewMode = "Daily" | "Weekly" | "Monthly" | "Yearly";
+
+export default function PlannerScreen() {
+  const { theme } = useTheme();
+  const [viewMode, setViewMode] = useState<ViewMode>("Daily");
+  const [selectedDate, setSelectedDate] = useState(new Date());
+  const [subtasks, setSubtasks] = useState<DailySubtask[]>([]);
+  const [subjects, setSubjects] = useState<Subject[]>([]);
+
+  const loadData = async () => {
+    const allSubtasks = await getSubtasks();
+    setSubtasks(allSubtasks);
+    const loadedSubjects = await getSubjects();
+    setSubjects(loadedSubjects);
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      loadData();
+    }, [])
+  );
+
+  const getSubjectById = (id: string) => {
+    return subjects.find((s) => s.id === id);
+  };
+
+  const renderDaily = () => {
+    const todayStr = selectedDate.toISOString().split("T")[0];
+    const dailySubtasks = subtasks.filter((s) => s.date === todayStr);
+
+    if (dailySubtasks.length === 0) {
+      return (
+        <View style={styles.emptyState}>
+          <ThemedText style={[Typography.body, { color: theme.textSecondary }]}>
+            No tasks scheduled for this day
+          </ThemedText>
+        </View>
+      );
+    }
+
+    return (
+      <View>
+        {dailySubtasks.map((subtask) => {
+          const subject = getSubjectById(subtask.subjectId);
+          return (
+            <View
+              key={subtask.id}
+              style={[
+                styles.taskCard,
+                { backgroundColor: subject?.color + "33", borderColor: theme.border },
+              ]}
+            >
+              <View style={styles.taskRow}>
+                <View style={[styles.subjectDot, { backgroundColor: subject?.color }]} />
+                <ThemedText style={[Typography.body, { color: theme.text, flex: 1 }]}>
+                  {subject?.name || "Unknown"}
+                </ThemedText>
+                <ThemedText style={[Typography.body, { color: theme.textSecondary }]}>
+                  {formatTime(subtask.assignedMinutes)}
+                </ThemedText>
+              </View>
+              {subtask.isCompleted && (
+                <ThemedText style={[Typography.caption, { color: theme.success, marginTop: Spacing.xs }]}>
+                  ✓ Completed
+                </ThemedText>
+              )}
+            </View>
+          );
+        })}
+      </View>
+    );
+  };
+
+  const renderWeekly = () => {
+    const startOfWeek = getStartOfWeek(selectedDate);
+    const weekDays = Array.from({ length: 7 }, (_, i) => {
+      const date = new Date(startOfWeek);
+      date.setDate(date.getDate() + i);
+      return date;
+    });
+
+    return (
+      <View style={styles.weekGrid}>
+        {weekDays.map((day, index) => {
+          const dayStr = day.toISOString().split("T")[0];
+          const daySubtasks = subtasks.filter((s) => s.date === dayStr);
+
+          return (
+            <View key={index} style={styles.weekColumn}>
+              <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
+                {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][index]}
+              </ThemedText>
+              <ThemedText style={[Typography.small, { color: theme.text, marginBottom: Spacing.sm }]}>
+                {day.getDate()}
+              </ThemedText>
+              {daySubtasks.map((subtask, idx) => {
+                const subject = getSubjectById(subtask.subjectId);
+                return (
+                  <View
+                    key={idx}
+                    style={[
+                      styles.weekTask,
+                      { backgroundColor: subject?.color, marginBottom: Spacing.xs },
+                    ]}
+                  />
+                );
+              })}
+            </View>
+          );
+        })}
+      </View>
+    );
+  };
+
+  const renderMonthly = () => {
+    const year = selectedDate.getFullYear();
+    const month = selectedDate.getMonth();
+    const daysInMonth = getDaysInMonth(year, month);
+    const firstDay = new Date(year, month, 1).getDay();
+
+    const days = [];
+    for (let i = 0; i < firstDay; i++) {
+      days.push(null);
+    }
+    for (let i = 1; i <= daysInMonth; i++) {
+      days.push(i);
+    }
+
+    return (
+      <View>
+        <ThemedText style={[Typography.title, { color: theme.text, marginBottom: Spacing.lg }]}>
+          {getMonthName(month)} {year}
+        </ThemedText>
+        <View style={styles.calendarGrid}>
+          {["S", "M", "T", "W", "T", "F", "S"].map((day, index) => (
+            <View key={index} style={styles.calendarCell}>
+              <ThemedText style={[Typography.caption, { color: theme.textSecondary }]}>
+                {day}
+              </ThemedText>
+            </View>
+          ))}
+          {days.map((day, index) => {
+            if (day === null) {
+              return <View key={index} style={styles.calendarCell} />;
+            }
+
+            const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+            const daySubtasks = subtasks.filter((s) => s.date === dateStr);
+
+            return (
+              <View key={index} style={styles.calendarCell}>
+                <ThemedText style={[Typography.small, { color: theme.text }]}>{day}</ThemedText>
+                {daySubtasks.length > 0 && (
+                  <View style={styles.dotRow}>
+                    {daySubtasks.slice(0, 3).map((subtask, idx) => {
+                      const subject = getSubjectById(subtask.subjectId);
+                      return (
+                        <View
+                          key={idx}
+                          style={[styles.calendarDot, { backgroundColor: subject?.color }]}
+                        />
+                      );
+                    })}
+                  </View>
+                )}
+              </View>
+            );
+          })}
+        </View>
+      </View>
+    );
+  };
+
+  const renderYearly = () => {
+    const year = selectedDate.getFullYear();
+    const months = Array.from({ length: 12 }, (_, i) => i);
+
+    return (
+      <View>
+        <ThemedText style={[Typography.title, { color: theme.text, marginBottom: Spacing.lg }]}>
+          {year}
+        </ThemedText>
+        <View style={styles.yearlyGrid}>
+          {months.map((month) => {
+            const startOfMonth = new Date(year, month, 1);
+            const endOfMonth = new Date(year, month + 1, 0);
+            const monthSubtasks = getSubtasksForDateRange(subtasks, startOfMonth, endOfMonth);
+            const completedCount = monthSubtasks.filter((s) => s.isCompleted).length;
+            const intensity = monthSubtasks.length > 0 ? completedCount / monthSubtasks.length : 0;
+
+            return (
+              <View key={month} style={styles.yearlyMonth}>
+                <ThemedText style={[Typography.caption, { color: theme.textSecondary }]}>
+                  {getMonthName(month).slice(0, 3)}
+                </ThemedText>
+                <View
+                  style={[
+                    styles.yearlyBar,
+                    {
+                      backgroundColor: theme.primary,
+                      opacity: intensity,
+                      height: Math.max(4, intensity * 40),
+                    },
+                  ]}
+                />
+              </View>
+            );
+          })}
+        </View>
+      </View>
+    );
+  };
+
+  return (
+    <ThemedView style={{ flex: 1, backgroundColor: theme.backgroundRoot }}>
+      <View style={[styles.header, { backgroundColor: theme.backgroundDefault }]}>
+        <SegmentedControl
+          values={["Daily", "Weekly", "Monthly", "Yearly"]}
+          selectedIndex={["Daily", "Weekly", "Monthly", "Yearly"].indexOf(viewMode)}
+          onChange={(event: any) => {
+            const index = event.nativeEvent.selectedSegmentIndex;
+            setViewMode(["Daily", "Weekly", "Monthly", "Yearly"][index] as ViewMode);
+          }}
+          style={styles.segmented}
+        />
+      </View>
+
+      <ScreenScrollView>
+        {viewMode === "Daily" && renderDaily()}
+        {viewMode === "Weekly" && renderWeekly()}
+        {viewMode === "Monthly" && renderMonthly()}
+        {viewMode === "Yearly" && renderYearly()}
+      </ScreenScrollView>
+    </ThemedView>
+  );
+}
+
+const styles = StyleSheet.create({
+  header: {
+    padding: Spacing.lg,
+  },
+  segmented: {
+    height: 36,
+  },
+  emptyState: {
+    alignItems: "center",
+    paddingVertical: Spacing.xxl,
+  },
+  taskCard: {
+    borderRadius: BorderRadius.md,
+    padding: Spacing.lg,
+    marginBottom: Spacing.lg,
+    borderWidth: 1,
+  },
+  taskRow: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  subjectDot: {
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    marginRight: Spacing.md,
+  },
+  weekGrid: {
+    flexDirection: "row",
+    gap: Spacing.sm,
+  },
+  weekColumn: {
+    flex: 1,
+    alignItems: "center",
+  },
+  weekTask: {
+    width: "100%",
+    height: 20,
+    borderRadius: 4,
+  },
+  calendarGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+  },
+  calendarCell: {
+    width: "14.28%",
+    aspectRatio: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: Spacing.xs,
+  },
+  dotRow: {
+    flexDirection: "row",
+    marginTop: Spacing.xs,
+    gap: 2,
+  },
+  calendarDot: {
+    width: 4,
+    height: 4,
+    borderRadius: 2,
+  },
+  yearlyGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: Spacing.md,
+  },
+  yearlyMonth: {
+    width: "30%",
+    alignItems: "center",
+  },
+  yearlyBar: {
+    width: "100%",
+    borderRadius: 4,
+    marginTop: Spacing.xs,
+  },
+});

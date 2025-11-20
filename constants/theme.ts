@@ -1,30 +1,58 @@
 import { Platform } from "react-native";
 
-const tintColorLight = "#007AFF";
-const tintColorDark = "#0A84FF";
+const primaryAction = "#5B9FED";
+const primaryActionDark = "#4A8DD9";
 
 export const Colors = {
   light: {
-    text: "#11181C",
+    text: "#1A1A1A",
+    textSecondary: "#666666",
     buttonText: "#FFFFFF",
-    tabIconDefault: "#687076",
-    tabIconSelected: tintColorLight,
-    link: "#007AFF",
-    backgroundRoot: "#FFFFFF", // Elevation 0
-    backgroundDefault: "#F2F2F2", // Elevation 1
-    backgroundSecondary: "#E6E6E6", // Elevation 2
-    backgroundTertiary: "#D9D9D9", // Elevation 3
+    tabIconDefault: "#666666",
+    tabIconSelected: primaryAction,
+    link: primaryAction,
+    backgroundRoot: "#FAFAFA",
+    backgroundDefault: "#FFFFFF",
+    backgroundSecondary: "#F5F5F5",
+    backgroundTertiary: "#E5E5E5",
+    primary: primaryAction,
+    success: "#7BC67E",
+    warning: "#F5A962",
+    error: "#F07B7B",
+    pastelBlue: "#B3D9FF",
+    pastelGreen: "#C1F0C1",
+    pastelPink: "#FFD6E8",
+    pastelYellow: "#FFF4C1",
+    pastelPurple: "#E6D5FF",
+    pastelOrange: "#FFE4C1",
+    border: "rgba(0,0,0,0.05)",
+    inputBackground: "#F5F5F5",
+    progressBackground: "#E5E5E5",
   },
   dark: {
     text: "#ECEDEE",
+    textSecondary: "#9BA1A6",
     buttonText: "#FFFFFF",
     tabIconDefault: "#9BA1A6",
-    tabIconSelected: tintColorDark,
-    link: "#0A84FF",
-    backgroundRoot: "#1F2123", // Elevation 0
-    backgroundDefault: "#2A2C2E", // Elevation 1
-    backgroundSecondary: "#353739", // Elevation 2
-    backgroundTertiary: "#404244", // Elevation 3
+    tabIconSelected: primaryActionDark,
+    link: primaryActionDark,
+    backgroundRoot: "#1F2123",
+    backgroundDefault: "#2A2C2E",
+    backgroundSecondary: "#353739",
+    backgroundTertiary: "#404244",
+    primary: primaryActionDark,
+    success: "#6BAF6E",
+    warning: "#E09952",
+    error: "#E06B6B",
+    pastelBlue: "#3A5A7F",
+    pastelGreen: "#4A6B4A",
+    pastelPink: "#7F4A63",
+    pastelYellow: "#7F7242",
+    pastelPurple: "#5A4A7F",
+    pastelOrange: "#7F5A42",
+    border: "rgba(255,255,255,0.05)",
+    inputBackground: "#353739",
+    progressBackground: "#404244",
   },
 };
 
@@ -33,60 +61,40 @@ export const Spacing = {
   sm: 8,
   md: 12,
   lg: 16,
-  xl: 20,
-  "2xl": 24,
-  "3xl": 32,
-  "4xl": 40,
-  "5xl": 48,
+  xl: 24,
+  xxl: 32,
   inputHeight: 48,
-  buttonHeight: 52,
+  buttonHeight: 48,
 };
 
 export const BorderRadius = {
   xs: 8,
   sm: 12,
-  md: 18,
+  md: 16,
   lg: 24,
-  xl: 30,
-  "2xl": 40,
-  "3xl": 50,
+  xl: 28,
   full: 9999,
 };
 
 export const Typography = {
-  h1: {
-    fontSize: 32,
-    lineHeight: 40,
-    fontWeight: "700" as const,
-  },
-  h2: {
-    fontSize: 28,
-    lineHeight: 36,
-    fontWeight: "700" as const,
-  },
-  h3: {
-    fontSize: 24,
-    lineHeight: 32,
+  largeTitle: {
+    fontSize: 34,
     fontWeight: "600" as const,
   },
-  h4: {
+  title: {
     fontSize: 20,
-    lineHeight: 28,
     fontWeight: "600" as const,
   },
   body: {
     fontSize: 16,
-    lineHeight: 24,
+    fontWeight: "400" as const,
+  },
+  caption: {
+    fontSize: 14,
     fontWeight: "400" as const,
   },
   small: {
-    fontSize: 14,
-    lineHeight: 20,
-    fontWeight: "400" as const,
-  },
-  link: {
-    fontSize: 16,
-    lineHeight: 24,
+    fontSize: 12,
     fontWeight: "400" as const,
   },
 };
