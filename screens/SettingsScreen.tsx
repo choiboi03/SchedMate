@@ -7,9 +7,11 @@ import {
   Modal,
   Image,
   ScrollView,
+  Alert,
 } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
 import { Feather } from "@expo/vector-icons";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
@@ -41,6 +43,10 @@ export default function SettingsScreen() {
   const [editName, setEditName] = useState("");
   const [newSubjectName, setNewSubjectName] = useState("");
   const [selectedColor, setSelectedColor] = useState(SUBJECT_COLORS[0]);
+  const [scheduleLabel, setScheduleLabel] = useState("");
+  const [selectedDay, setSelectedDay] = useState(0);
+  const [startTime, setStartTime] = useState("09:00");
+  const [endTime, setEndTime] = useState("17:00");
 
   const loadData = async () => {
     const profile = await getUserProfile();
@@ -61,23 +67,48 @@ export default function SettingsScreen() {
   );
 
   const handleSaveName = async () => {
-    if (!editName.trim()) return;
+    if (!editName.trim()) {
+      Alert.alert("Validation Error", "Please enter a name.");
+      return;
+    }
 
-    const profile = await getUserProfile();
-    await saveUserProfile({ ...profile, name: editName.trim() });
-    setUserName(editName.trim());
-    setNameModalVisible(false);
+    try {
+      const profile = await getUserProfile();
+      await saveUserProfile({ ...profile, name: editName.trim() });
+      setUserName(editName.trim());
+      setNameModalVisible(false);
+    } catch (error) {
+      Alert.alert("Save Error", "Failed to save your name. Please try again.");
+      console.error("Error saving name:", error);
+    }
   };
 
   const handleSelectAvatar = async (avatarId: string) => {
-    const profile = await getUserProfile();
-    await saveUserProfile({ ...profile, avatar: avatarId });
-    setUserAvatar(avatarId);
-    setAvatarModalVisible(false);
+    try {
+      const profile = await getUserProfile();
+      await saveUserProfile({ ...profile, avatar: avatarId });
+      setUserAvatar(avatarId);
+      setAvatarModalVisible(false);
+    } catch (error) {
+      Alert.alert("Save Error", "Failed to save your avatar. Please try again.");
+      console.error("Error saving avatar:", error);
+    }
   };
 
   const handleAddSubject = async () => {
-    if (!newSubjectName.trim()) return;
+    if (!newSubjectName.trim()) {
+      Alert.alert("Validation Error", "Please enter a subject name.");
+      return;
+    }
+
+    const hasDuplicate = subjects.some(
+      (s) => s.name.toLowerCase() === newSubjectName.trim().toLowerCase()
+    );
+
+    if (hasDuplicate) {
+      Alert.alert("Duplicate Subject", "This subject already exists.");
+      return;
+    }
 
     const newSubject: Subject = {
       id: `subject-${Date.now()}`,
@@ -86,17 +117,109 @@ export default function SettingsScreen() {
     };
 
     const updatedSubjects = [...subjects, newSubject];
-    await saveSubjects(updatedSubjects);
-    setSubjects(updatedSubjects);
-    setNewSubjectName("");
-    setSelectedColor(SUBJECT_COLORS[0]);
-    setSubjectModalVisible(false);
+    
+    try {
+      await saveSubjects(updatedSubjects);
+      setSubjects(updatedSubjects);
+      setNewSubjectName("");
+      setSelectedColor(SUBJECT_COLORS[0]);
+      setSubjectModalVisible(false);
+    } catch (error) {
+      Alert.alert("Save Error", "Failed to add the subject. Please try again.");
+      console.error("Error adding subject:", error);
+    }
   };
 
   const handleDeleteSubject = async (subjectId: string) => {
-    const updatedSubjects = subjects.filter((s) => s.id !== subjectId);
-    await saveSubjects(updatedSubjects);
-    setSubjects(updatedSubjects);
+    try {
+      const updatedSubjects = subjects.filter((s) => s.id !== subjectId);
+      await saveSubjects(updatedSubjects);
+      setSubjects(updatedSubjects);
+    } catch (error) {
+      Alert.alert("Delete Error", "Failed to delete the subject. Please try again.");
+      console.error("Error deleting subject:", error);
+    }
+  };
+
+  const validateTimeFormat = (time: string): boolean => {
+    const timeRegex = /^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/;
+    return timeRegex.test(time);
+  };
+
+  const timeToMinutes = (time: string): number => {
+    const [hours, minutes] = time.split(':').map(Number);
+    return hours * 60 + minutes;
+  };
+
+  const handleAddSchedule = async () => {
+    if (!scheduleLabel.trim()) {
+      Alert.alert("Validation Error", "Please enter a label for the schedule.");
+      return;
+    }
+
+    if (!validateTimeFormat(startTime)) {
+      Alert.alert("Invalid Time", "Start time must be in HH:MM format (e.g., 09:00).");
+      return;
+    }
+
+    if (!validateTimeFormat(endTime)) {
+      Alert.alert("Invalid Time", "End time must be in HH:MM format (e.g., 17:00).");
+      return;
+    }
+
+    const startMinutes = timeToMinutes(startTime);
+    const endMinutes = timeToMinutes(endTime);
+
+    if (endMinutes <= startMinutes) {
+      Alert.alert("Invalid Time Range", "End time must be after start time.");
+      return;
+    }
+
+    const hasDuplicate = schedules.some(
+      (s) =>
+        s.dayOfWeek === selectedDay &&
+        s.startTime === startTime &&
+        s.endTime === endTime
+    );
+
+    if (hasDuplicate) {
+      Alert.alert("Duplicate Schedule", "This schedule already exists.");
+      return;
+    }
+
+    const newSchedule: FixedSchedule = {
+      id: `schedule-${Date.now()}`,
+      dayOfWeek: selectedDay,
+      startTime,
+      endTime,
+      label: scheduleLabel.trim(),
+    };
+
+    const updatedSchedules = [...schedules, newSchedule];
+    
+    try {
+      await saveFixedSchedules(updatedSchedules);
+      setSchedules(updatedSchedules);
+      setScheduleLabel("");
+      setSelectedDay(0);
+      setStartTime("09:00");
+      setEndTime("17:00");
+      setScheduleModalVisible(false);
+    } catch (error) {
+      Alert.alert("Save Error", "Failed to save the schedule. Please try again.");
+      console.error("Error saving schedule:", error);
+    }
+  };
+
+  const handleDeleteSchedule = async (scheduleId: string) => {
+    try {
+      const updatedSchedules = schedules.filter((s) => s.id !== scheduleId);
+      await saveFixedSchedules(updatedSchedules);
+      setSchedules(updatedSchedules);
+    } catch (error) {
+      Alert.alert("Delete Error", "Failed to delete the schedule. Please try again.");
+      console.error("Error deleting schedule:", error);
+    }
   };
 
   const selectedAvatarPreset = AVATAR_PRESETS.find((a) => a.id === userAvatar);
@@ -110,7 +233,12 @@ export default function SettingsScreen() {
           </ThemedText>
 
           <View style={styles.profileRow}>
-            <Pressable onPress={() => setAvatarModalVisible(true)}>
+            <Pressable 
+              onPress={() => setAvatarModalVisible(true)}
+              accessible
+              accessibilityLabel="Change avatar"
+              accessibilityRole="button"
+            >
               <Image
                 source={selectedAvatarPreset?.image}
                 style={styles.avatar}
@@ -175,18 +303,24 @@ export default function SettingsScreen() {
               No fixed schedule set
             </ThemedText>
           ) : (
-            schedules.map((schedule) => (
-              <View key={schedule.id} style={styles.listRow}>
-                <View>
-                  <ThemedText style={[Typography.body, { color: theme.text }]}>
-                    {schedule.label}
-                  </ThemedText>
-                  <ThemedText style={[Typography.caption, { color: theme.textSecondary }]}>
-                    {schedule.startTime} - {schedule.endTime}
-                  </ThemedText>
+            schedules.map((schedule) => {
+              const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+              return (
+                <View key={schedule.id} style={styles.listRow}>
+                  <View>
+                    <ThemedText style={[Typography.body, { color: theme.text }]}>
+                      {schedule.label}
+                    </ThemedText>
+                    <ThemedText style={[Typography.caption, { color: theme.textSecondary }]}>
+                      {dayNames[schedule.dayOfWeek]} • {schedule.startTime} - {schedule.endTime}
+                    </ThemedText>
+                  </View>
+                  <Pressable onPress={() => handleDeleteSchedule(schedule.id)}>
+                    <Feather name="trash-2" size={18} color={theme.error} />
+                  </Pressable>
                 </View>
-              </View>
-            ))
+              );
+            })
           )}
         </View>
 
@@ -341,6 +475,116 @@ export default function SettingsScreen() {
           </ThemedView>
         </View>
       </Modal>
+
+      <Modal
+        visible={scheduleModalVisible}
+        animationType="slide"
+        transparent
+        onRequestClose={() => setScheduleModalVisible(false)}
+      >
+        <Pressable style={styles.modalOverlay} onPress={() => setScheduleModalVisible(false)}>
+          <Pressable style={{ flex: 1, justifyContent: "flex-end" }} onPress={(e) => e.stopPropagation()}>
+            <ThemedView style={[styles.modalContent, { backgroundColor: theme.backgroundDefault }]}>
+              <KeyboardAwareScrollView 
+                contentContainerStyle={{ padding: Spacing.xl }}
+                keyboardShouldPersistTaps="handled"
+                showsVerticalScrollIndicator={false}
+              >
+                <ThemedText style={[Typography.title, { color: theme.text, marginBottom: Spacing.lg }]}>
+                  Add Fixed Schedule
+                </ThemedText>
+
+                <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
+                  Label (e.g., Work, Class, Sleep)
+                </ThemedText>
+                <TextInput
+                  style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.text }]}
+                  value={scheduleLabel}
+                  onChangeText={setScheduleLabel}
+                  placeholder="e.g., Part-time Job"
+                  placeholderTextColor={theme.textSecondary}
+                />
+
+                <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
+                  Day of Week
+                </ThemedText>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: Spacing.lg }}>
+                  <View style={{ flexDirection: "row", gap: Spacing.sm }}>
+                    {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day, index) => (
+                      <Pressable
+                        key={index}
+                        style={[
+                          styles.dayChip,
+                          {
+                            backgroundColor: selectedDay === index ? theme.primary : theme.backgroundSecondary,
+                          },
+                        ]}
+                        onPress={() => setSelectedDay(index)}
+                      >
+                        <ThemedText
+                          style={[
+                            Typography.body,
+                            { color: selectedDay === index ? "#FFFFFF" : theme.text },
+                          ]}
+                        >
+                          {day}
+                        </ThemedText>
+                      </Pressable>
+                    ))}
+                  </View>
+                </ScrollView>
+
+                <View style={{ flexDirection: "row", gap: Spacing.md, marginBottom: Spacing.lg }}>
+                  <View style={{ flex: 1 }}>
+                    <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
+                      Start Time
+                    </ThemedText>
+                    <TextInput
+                      style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.text, marginBottom: 0 }]}
+                      value={startTime}
+                      onChangeText={setStartTime}
+                      placeholder="09:00"
+                      placeholderTextColor={theme.textSecondary}
+                      keyboardType="numbers-and-punctuation"
+                    />
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
+                      End Time
+                    </ThemedText>
+                    <TextInput
+                      style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.text, marginBottom: 0 }]}
+                      value={endTime}
+                      onChangeText={setEndTime}
+                      placeholder="17:00"
+                      placeholderTextColor={theme.textSecondary}
+                      keyboardType="numbers-and-punctuation"
+                    />
+                  </View>
+                </View>
+
+                <View style={styles.modalButtons}>
+                  <Pressable
+                    style={[styles.modalButton, { backgroundColor: theme.backgroundSecondary }]}
+                    onPress={() => {
+                      setScheduleModalVisible(false);
+                      setScheduleLabel("");
+                    }}
+                  >
+                    <ThemedText style={[Typography.body, { color: theme.text }]}>Cancel</ThemedText>
+                  </Pressable>
+                  <Pressable
+                    style={[styles.modalButton, { backgroundColor: theme.primary }]}
+                    onPress={handleAddSchedule}
+                  >
+                    <ThemedText style={[Typography.body, { color: "#FFFFFF" }]}>Add</ThemedText>
+                  </Pressable>
+                </View>
+              </KeyboardAwareScrollView>
+            </ThemedView>
+          </Pressable>
+        </Pressable>
+      </Modal>
     </>
   );
 }
@@ -446,6 +690,13 @@ const styles = StyleSheet.create({
     height: Spacing.buttonHeight,
     borderRadius: BorderRadius.sm,
     justifyContent: "center",
+    alignItems: "center",
+  },
+  dayChip: {
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.md,
+    borderRadius: BorderRadius.sm,
+    minWidth: 60,
     alignItems: "center",
   },
 });

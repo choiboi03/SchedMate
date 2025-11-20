@@ -1,0 +1,135 @@
+# StudyFlow - Smart Study Planner
+
+## Overview
+
+StudyFlow is a React Native mobile application built with Expo that helps students manage and distribute study tasks across their schedule. The app uses a rule-based task distribution algorithm to automatically break down study goals into daily subtasks, considering user preferences like available study days and fixed schedules. It provides a comprehensive planning interface with daily, weekly, monthly, and yearly views, along with analytics to track study progress across different subjects.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+
+**Framework & Platform**
+- React Native with Expo SDK 54 for cross-platform mobile development (iOS, Android, Web)
+- Uses Expo's new architecture with React Compiler enabled for performance optimization
+- TypeScript for type safety across the codebase
+
+**Navigation Structure**
+- Root navigator uses native stack with modal presentation for task creation
+- Bottom tab navigator with 5 main tabs: Today, Planner, Add Task, Reports, Settings
+- Each tab has its own stack navigator for nested navigation flows
+- Tab bar uses transparent blur effect on iOS for modern appearance
+
+**UI Component Strategy**
+- Theme system supports automatic light/dark mode switching based on device preferences
+- Custom themed components (ThemedView, ThemedText) wrap native components with theme-aware styling
+- Reusable screen wrapper components (ScreenScrollView, ScreenKeyboardAwareScrollView, ScreenFlatList) handle safe area insets and keyboard avoidance
+- Animated interactions using Reanimated for smooth press states and gestures
+- Design follows minimalist planner aesthetic with pastel colors, rounded corners, and subtle shadows
+
+**State Management**
+- Local component state with React hooks (useState, useEffect, useCallback)
+- No global state management library - relies on focus-triggered data reloads
+- useFocusEffect hook refreshes data when screens come into focus
+
+### Data Storage & Persistence
+
+**Storage Solution**
+- AsyncStorage for all persistent data storage
+- No remote database or backend server - fully local, single-user application
+- Data models: Tasks, DailySubtasks, Subjects, UserProfile, FixedSchedules, CompletionRecords
+
+**Data Initialization**
+- App initializes with default subjects (Math, Science, English, History, Languages, Arts) on first launch
+- Default user profile created with placeholder values for averageMinutesPerUnit tracking
+
+### Core Business Logic
+
+**Task Distribution Algorithm**
+- Rule-based (non-AI) distribution engine in `utils/taskDistribution.ts`
+- Converts quantity-based tasks to time-based using user's historical average minutes per unit
+- Distributes total minutes across available days (respecting selected weekdays)
+- Rounds allocated time to nearest 5-minute increments for cleaner scheduling
+- Avoids fixed schedule conflicts by filtering out blocked time slots
+- Creates DailySubtask records for each distribution
+
+**Completion Tracking & Learning**
+- Users record actual time spent and amount completed for each subtask
+- System updates `averageMinutesPerUnit` based on completion records to improve future estimations
+- Completion records stored separately from subtasks for historical analytics
+
+**Analytics Engine**
+- Calculates weekly and monthly reports from completed subtasks
+- Tracks completion rates, total study time, subject breakdowns
+- Identifies best-performing subjects and average daily study time
+
+### User Customization
+
+**Profile System**
+- User can set display name and choose from preset avatars (book, graduation cap, study desk icons)
+- No authentication required - single-user personal planner model
+
+**Subject Management**
+- Users can create custom subjects with color-coding
+- Predefined color palette ensures visual consistency
+
+**Fixed Schedule Support**
+- Users define recurring unavailable time blocks (e.g., "Classes Mon-Fri 9AM-3PM")
+- Distribution algorithm respects these blocks when allocating study time
+
+### Design System
+
+**Theme Constants**
+- Centralized color palettes for light and dark modes
+- Spacing scale (xs, sm, md, lg, xl, xxl) for consistent layout
+- Typography scale (h1-h4, body, small, link) with platform-specific font rendering
+- Border radius and shadow definitions for elevated surfaces
+
+**Accessibility Considerations**
+- Safe area insets handled automatically by wrapper components
+- Keyboard-aware scrolling prevents input obstruction
+- Theme-aware text colors maintain sufficient contrast ratios
+
+## External Dependencies
+
+### Core Framework
+- **Expo SDK 54**: Unified development platform for React Native apps
+- **React 19.1.0 / React Native 0.81.5**: Core rendering framework
+
+### Navigation
+- **@react-navigation/native & @react-navigation/native-stack**: Stack-based navigation
+- **@react-navigation/bottom-tabs**: Tab bar navigation
+- **@react-navigation/elements**: Shared navigation components (header utilities)
+
+### UI Libraries
+- **react-native-reanimated**: Performant animations and gestures
+- **react-native-gesture-handler**: Native gesture recognition
+- **expo-blur**: iOS blur effects for translucent surfaces
+- **@expo/vector-icons (Feather)**: Icon library for consistent iconography
+- **@react-native-segmented-control/segmented-control**: iOS-style view mode selector
+- **expo-image**: Optimized image component with caching
+
+### Platform Features
+- **@react-native-community/datetimepicker**: Native date/time picker controls
+- **expo-image-picker**: Camera and photo library access for planner photo uploads
+- **expo-haptics**: Tactile feedback for user interactions
+- **react-native-safe-area-context**: Safe area boundary detection
+
+### Storage & State
+- **@react-native-async-storage/async-storage**: Key-value persistent storage
+
+### Keyboard Management
+- **react-native-keyboard-controller**: Advanced keyboard handling and avoidance
+
+### Development Tools
+- **TypeScript**: Static type checking
+- **ESLint with Prettier**: Code quality and formatting enforcement
+- **babel-plugin-module-resolver**: Path alias support (@/ imports)
+
+### Build & Deployment
+- Custom build script (`scripts/build.js`) for Replit deployment
+- Generates static landing page with QR code for mobile device access
+- Uses Expo's bundler with environment-specific URL configuration
