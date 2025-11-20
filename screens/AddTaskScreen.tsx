@@ -213,17 +213,27 @@ export default function AddTaskScreen() {
             Start Date
           </ThemedText>
           {Platform.OS === "web" ? (
-            <TextInput
-              style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.text }]}
+            <input
+              type="date"
               value={startDate.toISOString().split("T")[0]}
-              onChangeText={(text) => {
-                const newDate = new Date(text);
+              onChange={(e) => {
+                const newDate = new Date(e.target.value);
                 if (!isNaN(newDate.getTime())) {
                   setStartDate(newDate);
                 }
               }}
-              placeholder="YYYY-MM-DD"
-              placeholderTextColor={theme.textSecondary}
+              style={{
+                height: Spacing.inputHeight,
+                borderRadius: BorderRadius.sm,
+                paddingLeft: Spacing.md,
+                paddingRight: Spacing.md,
+                fontSize: 16,
+                border: 'none',
+                outline: 'none',
+                backgroundColor: theme.inputBackground,
+                color: theme.text,
+                width: '100%',
+              }}
             />
           ) : (
             <>
@@ -255,17 +265,27 @@ export default function AddTaskScreen() {
             End Date
           </ThemedText>
           {Platform.OS === "web" ? (
-            <TextInput
-              style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.text }]}
+            <input
+              type="date"
               value={endDate.toISOString().split("T")[0]}
-              onChangeText={(text) => {
-                const newDate = new Date(text);
+              onChange={(e) => {
+                const newDate = new Date(e.target.value);
                 if (!isNaN(newDate.getTime())) {
                   setEndDate(newDate);
                 }
               }}
-              placeholder="YYYY-MM-DD"
-              placeholderTextColor={theme.textSecondary}
+              style={{
+                height: Spacing.inputHeight,
+                borderRadius: BorderRadius.sm,
+                paddingLeft: Spacing.md,
+                paddingRight: Spacing.md,
+                fontSize: 16,
+                border: 'none',
+                outline: 'none',
+                backgroundColor: theme.inputBackground,
+                color: theme.text,
+                width: '100%',
+              }}
             />
           ) : (
             <>
