@@ -1,5 +1,12 @@
 import { DailySubtask, CompletionRecord, Subject } from "@/types";
 
+function formatDateToISO(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
 export interface WeeklyReport {
   completionRate: number;
   totalMinutes: number;
@@ -22,8 +29,8 @@ export function calculateWeeklyReport(
   startDate: Date,
   endDate: Date
 ): WeeklyReport {
-  const startStr = startDate.toISOString().split("T")[0];
-  const endStr = endDate.toISOString().split("T")[0];
+  const startStr = formatDateToISO(startDate);
+  const endStr = formatDateToISO(endDate);
 
   const weekSubtasks = subtasks.filter(
     (s) => s.date >= startStr && s.date <= endStr
@@ -77,8 +84,8 @@ export function calculateMonthlyReport(
   startDate: Date,
   endDate: Date
 ): MonthlyReport {
-  const startStr = startDate.toISOString().split("T")[0];
-  const endStr = endDate.toISOString().split("T")[0];
+  const startStr = formatDateToISO(startDate);
+  const endStr = formatDateToISO(endDate);
 
   const monthSubtasks = subtasks.filter(
     (s) => s.date >= startStr && s.date <= endStr

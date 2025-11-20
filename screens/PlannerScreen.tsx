@@ -52,6 +52,13 @@ export default function PlannerScreen() {
     }, [])
   );
 
+  const formatDateToISO = (date: Date): string => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  };
+
   const getSubjectById = (id: string) => {
     return subjects.find((s) => s.id === id);
   };
@@ -83,12 +90,13 @@ export default function PlannerScreen() {
   };
 
   const navigateToDate = (date: Date) => {
-    setSelectedDate(date);
+    const normalizedDate = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    setSelectedDate(normalizedDate);
     setViewMode("Daily");
   };
 
   const renderDaily = () => {
-    const todayStr = selectedDate.toISOString().split("T")[0];
+    const todayStr = formatDateToISO(selectedDate);
     let dailySubtasks = subtasks.filter((s) => s.date === todayStr);
     
     dailySubtasks = assignTimeSlotsToSubtasks(subtasks, selectedDate, fixedSchedules)
@@ -179,9 +187,10 @@ export default function PlannerScreen() {
     return (
       <View style={styles.weekGrid}>
         {weekDays.map((day, index) => {
-          const dayStr = day.toISOString().split("T")[0];
+          const dayStr = formatDateToISO(day);
           const daySubtasks = subtasks.filter((s) => s.date === dayStr);
-          const isSelected = day.toDateString() === selectedDate.toDateString();
+          const isSelected = dayStr === formatDateToISO(selectedDate);
+          const dayName = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][day.getDay()];
 
           return (
             <Pressable
@@ -193,7 +202,7 @@ export default function PlannerScreen() {
               onPress={() => navigateToDate(day)}
             >
               <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
-                {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][index]}
+                {dayName}
               </ThemedText>
               <ThemedText style={[Typography.small, { color: theme.text, marginBottom: Spacing.sm, fontWeight: isSelected ? "600" : "400" }]}>
                 {day.getDate()}
@@ -222,6 +231,7 @@ export default function PlannerScreen() {
     const month = selectedDate.getMonth();
     const daysInMonth = getDaysInMonth(year, month);
     const firstDay = new Date(year, month, 1).getDay();
+    const selectedDateStr = formatDateToISO(selectedDate);
 
     const days = [];
     for (let i = 0; i < firstDay; i++) {
@@ -250,9 +260,9 @@ export default function PlannerScreen() {
             }
 
             const date = new Date(year, month, day);
-            const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+            const dateStr = formatDateToISO(date);
             const daySubtasks = subtasks.filter((s) => s.date === dateStr);
-            const isSelected = date.toDateString() === selectedDate.toDateString();
+            const isSelected = dateStr === selectedDateStr;
 
             return (
               <Pressable
@@ -288,6 +298,8 @@ export default function PlannerScreen() {
   const renderYearly = () => {
     const year = selectedDate.getFullYear();
     const months = Array.from({ length: 12 }, (_, i) => i);
+    const selectedMonth = selectedDate.getMonth();
+    const selectedYear = selectedDate.getFullYear();
 
     return (
       <View>
@@ -301,7 +313,7 @@ export default function PlannerScreen() {
             const monthSubtasks = getSubtasksForDateRange(subtasks, startOfMonth, endOfMonth);
             const completedCount = monthSubtasks.filter((s) => s.isCompleted).length;
             const intensity = monthSubtasks.length > 0 ? completedCount / monthSubtasks.length : 0;
-            const isSelected = selectedDate.getMonth() === month && selectedDate.getFullYear() === year;
+            const isSelected = selectedMonth === month && selectedYear === year;
 
             return (
               <Pressable

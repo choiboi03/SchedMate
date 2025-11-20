@@ -91,10 +91,10 @@ export function distributeTask(
 
   const subtasks: DailySubtask[] = availableDays.map((date, index) => {
     return {
-      id: `${task.id}-${date.toISOString().split("T")[0]}`,
+      id: `${task.id}-${formatDateToISO(date)}`,
       taskId: task.id,
       subjectId: task.subjectId,
-      date: date.toISOString().split("T")[0],
+      date: formatDateToISO(date),
       assignedMinutes: dailyMinutes,
       completedMinutes: 0,
       isCompleted: false,
@@ -116,7 +116,7 @@ export function assignTimeSlotsToSubtasks(
   date: Date,
   fixedSchedules: FixedSchedule[]
 ): DailySubtask[] {
-  const dateStr = date.toISOString().split("T")[0];
+  const dateStr = formatDateToISO(date);
   const daySubtasks = subtasks.filter((st) => st.date === dateStr);
   const otherSubtasks = subtasks.filter((st) => st.date !== dateStr);
 
@@ -198,11 +198,18 @@ export function assignTimeSlotsToSubtasks(
   return [...otherSubtasks, ...scheduledSubtasks];
 }
 
+function formatDateToISO(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
 export function getTodaysSubtasks(
   allSubtasks: DailySubtask[],
   date: Date = new Date()
 ): DailySubtask[] {
-  const todayStr = date.toISOString().split("T")[0];
+  const todayStr = formatDateToISO(date);
   return allSubtasks.filter((subtask) => subtask.date === todayStr);
 }
 
@@ -211,8 +218,8 @@ export function getSubtasksForDateRange(
   startDate: Date,
   endDate: Date
 ): DailySubtask[] {
-  const startStr = startDate.toISOString().split("T")[0];
-  const endStr = endDate.toISOString().split("T")[0];
+  const startStr = formatDateToISO(startDate);
+  const endStr = formatDateToISO(endDate);
 
   return allSubtasks.filter(
     (subtask) => subtask.date >= startStr && subtask.date <= endStr
