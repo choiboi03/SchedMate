@@ -32,6 +32,43 @@ function getAvailableDays(
   return availableDays;
 }
 
+function getAvailableTimeSlots(
+  date: Date,
+  fixedSchedules: FixedSchedule[]
+): { start: string; end: string }[] {
+  const dayOfWeek = date.getDay();
+  const daySchedules = fixedSchedules.filter((s) => s.dayOfWeek === dayOfWeek);
+
+  const slots: { start: string; end: string }[] = [];
+  let currentTime = "09:00";
+
+  daySchedules.sort((a, b) => a.startTime.localeCompare(b.startTime));
+
+  for (const schedule of daySchedules) {
+    if (currentTime < schedule.startTime) {
+      slots.push({ start: currentTime, end: schedule.startTime });
+    }
+    currentTime = schedule.endTime;
+  }
+
+  if (currentTime < "22:00") {
+    slots.push({ start: currentTime, end: "22:00" });
+  }
+
+  return slots;
+}
+
+function timeToMinutes(time: string): number {
+  const [hours, minutes] = time.split(":").map(Number);
+  return hours * 60 + minutes;
+}
+
+function minutesToTime(minutes: number): string {
+  const hours = Math.floor(minutes / 60);
+  const mins = minutes % 60;
+  return `${String(hours).padStart(2, "0")}:${String(mins).padStart(2, "0")}`;
+}
+
 export function distributeTask(
   task: Task,
   fixedSchedules: FixedSchedule[] = []
@@ -52,21 +89,49 @@ export function distributeTask(
 
   const dailyMinutes = roundToNearest5(task.totalMinutes / availableDays.length);
 
-  const subtasks: DailySubtask[] = availableDays.map((date, index) => ({
-    id: `${task.id}-${date.toISOString().split("T")[0]}`,
-    taskId: task.id,
-    subjectId: task.subjectId,
-    date: date.toISOString().split("T")[0],
-    assignedMinutes: dailyMinutes,
-    completedMinutes: 0,
-    isCompleted: false,
-  }));
+  const subtasks: DailySubtask[] = availableDays.map((date, index) => {
+    const timeSlots = getAvailableTimeSlots(date, fixedSchedules);
+    
+    let startTime = "09:00";
+    let endTime = "09:00";
+
+    if (timeSlots.length > 0) {
+      const firstSlot = timeSlots[0];
+      const slotStart = timeToMinutes(firstSlot.start);
+      const slotEnd = timeToMinutes(firstSlot.end);
+      const slotDuration = slotEnd - slotStart;
+
+      if (slotDuration >= dailyMinutes) {
+        startTime = firstSlot.start;
+        endTime = minutesToTime(slotStart + dailyMinutes);
+      } else {
+        startTime = firstSlot.start;
+        endTime = firstSlot.end;
+      }
+    }
+
+    return {
+      id: `${task.id}-${date.toISOString().split("T")[0]}`,
+      taskId: task.id,
+      subjectId: task.subjectId,
+      date: date.toISOString().split("T")[0],
+      assignedMinutes: dailyMinutes,
+      completedMinutes: 0,
+      isCompleted: false,
+      startTime,
+      endTime,
+    };
+  });
 
   const totalAssigned = dailyMinutes * availableDays.length;
   const remainder = task.totalMinutes - totalAssigned;
 
   if (remainder !== 0 && subtasks.length > 0) {
     subtasks[subtasks.length - 1].assignedMinutes += remainder;
+    
+    const lastSubtask = subtasks[subtasks.length - 1];
+    const startMinutes = timeToMinutes(lastSubtask.startTime!);
+    lastSubtask.endTime = minutesToTime(startMinutes + lastSubtask.assignedMinutes);
   }
 
   return subtasks;

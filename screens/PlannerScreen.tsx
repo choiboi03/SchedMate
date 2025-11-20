@@ -4,12 +4,14 @@ import {
   StyleSheet,
   Pressable,
   FlatList,
+  ScrollView,
 } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
+import { TimelineView } from "@/components/TimelineView";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius, Typography } from "@/constants/theme";
 import { getSubtasks, getSubjects } from "@/utils/storage";
@@ -51,9 +53,36 @@ export default function PlannerScreen() {
     return subjects.find((s) => s.id === id);
   };
 
+  const getDayOfWeek = (date: Date): string => {
+    const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const daysKorean = ["일", "월", "화", "수", "목", "금", "토"];
+    return daysKorean[date.getDay()];
+  };
+
+  const formatDate = (date: Date): string => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}.${month}.${day}(${getDayOfWeek(date)})`;
+  };
+
+  const formatTimeHMS = (minutes: number): string => {
+    const hours = Math.floor(minutes / 60);
+    const mins = Math.floor(minutes % 60);
+    const secs = Math.floor((minutes % 1) * 60);
+    return `${String(hours).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  };
+
+  const formatTotalTime = (minutes: number): string => {
+    const hours = Math.floor(minutes / 60);
+    const mins = Math.floor(minutes % 60);
+    return `${hours}H ${mins}M`;
+  };
+
   const renderDaily = () => {
     const todayStr = selectedDate.toISOString().split("T")[0];
     const dailySubtasks = subtasks.filter((s) => s.date === todayStr);
+    const totalMinutes = dailySubtasks.reduce((sum, st) => sum + st.assignedMinutes, 0);
 
     if (dailySubtasks.length === 0) {
       return (
@@ -66,34 +95,58 @@ export default function PlannerScreen() {
     }
 
     return (
-      <View>
-        {dailySubtasks.map((subtask) => {
-          const subject = getSubjectById(subtask.subjectId);
-          return (
-            <View
-              key={subtask.id}
-              style={[
-                styles.taskCard,
-                { backgroundColor: subject?.color + "33", borderColor: theme.border },
-              ]}
-            >
-              <View style={styles.taskRow}>
-                <View style={[styles.subjectDot, { backgroundColor: subject?.color }]} />
-                <ThemedText style={[Typography.body, { color: theme.text, flex: 1 }]}>
-                  {subject?.name || "Unknown"}
-                </ThemedText>
-                <ThemedText style={[Typography.body, { color: theme.textSecondary }]}>
-                  {formatTime(subtask.assignedMinutes)}
-                </ThemedText>
-              </View>
-              {subtask.isCompleted && (
-                <ThemedText style={[Typography.caption, { color: theme.success, marginTop: Spacing.xs }]}>
-                  ✓ Completed
-                </ThemedText>
-              )}
-            </View>
-          );
-        })}
+      <View style={styles.dailyContainer}>
+        <View style={styles.dailyHeader}>
+          <View>
+            <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
+              YEAR/MONTH/DAY
+            </ThemedText>
+            <ThemedText style={[Typography.largeTitle, { color: theme.text }]}>
+              {formatDate(selectedDate)}
+            </ThemedText>
+          </View>
+          <View style={{ alignItems: "flex-end" }}>
+            <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
+              TOTAL TIME
+            </ThemedText>
+            <ThemedText style={[Typography.largeTitle, { color: theme.text }]}>
+              {formatTotalTime(totalMinutes)}
+            </ThemedText>
+          </View>
+        </View>
+
+        <View style={styles.dailyContent}>
+          <View style={styles.timersSection}>
+            <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.md }]}>
+              TIMERS
+            </ThemedText>
+            <ScrollView>
+              {dailySubtasks.map((subtask) => {
+                const subject = getSubjectById(subtask.subjectId);
+                return (
+                  <View key={subtask.id} style={styles.timerItem}>
+                    <View style={[styles.colorBar, { backgroundColor: subject?.color }]} />
+                    <View style={styles.timerContent}>
+                      <ThemedText style={[Typography.body, { color: theme.text }]}>
+                        {subject?.name || "Unknown"}
+                      </ThemedText>
+                      <ThemedText style={[Typography.body, { color: theme.textSecondary }]}>
+                        {formatTimeHMS(subtask.assignedMinutes)}
+                      </ThemedText>
+                    </View>
+                  </View>
+                );
+              })}
+            </ScrollView>
+          </View>
+
+          <View style={styles.timetableSection}>
+            <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.md }]}>
+              TIMETABLE
+            </ThemedText>
+            <TimelineView subtasks={dailySubtasks} subjects={subjects} />
+          </View>
+        </View>
       </View>
     );
   };
@@ -272,6 +325,44 @@ const styles = StyleSheet.create({
   emptyState: {
     alignItems: "center",
     paddingVertical: Spacing.xxl,
+  },
+  dailyContainer: {
+    flex: 1,
+  },
+  dailyHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.xl,
+  },
+  dailyContent: {
+    flexDirection: "row",
+    flex: 1,
+    paddingHorizontal: Spacing.lg,
+  },
+  timersSection: {
+    flex: 1,
+    paddingRight: Spacing.lg,
+  },
+  timerItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: Spacing.md,
+  },
+  colorBar: {
+    width: 4,
+    height: 40,
+    borderRadius: 2,
+    marginRight: Spacing.md,
+  },
+  timerContent: {
+    flex: 1,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  timetableSection: {
+    flex: 1.5,
   },
   taskCard: {
     borderRadius: BorderRadius.md,

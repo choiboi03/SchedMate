@@ -24,6 +24,8 @@ export interface DailySubtask {
   isCompleted: boolean;
   completionNotes?: string;
   actualAmount?: number;
+  startTime?: string;
+  endTime?: string;
 }
 
 export interface CompletionRecord {
