@@ -6,13 +6,15 @@ StudyFlow is a React Native mobile application built with Expo that helps studen
 
 ## Recent Changes
 
-**November 20, 2025 - Timezone Normalization & Reactive Navigation**
-- Fixed critical timezone issues by introducing `formatDateToISO` helper function across all date-handling modules
-- Replaced all `toISOString()` uses in task distribution, analytics, and planner screens with local-time formatting
-- Implemented `navigateToDate` function that normalizes dates to local midnight, preventing UTC drift
-- Made all planner views fully reactive - clicking days in weekly/monthly/yearly views navigates to that day's daily view
-- Updated daily section UI with improved proportions (2:3 timer-to-timetable ratio), larger headings, and subject aggregation
-- All date storage, filtering, and comparison now use consistent local time to prevent date misrouting
+**November 20, 2025 - Weighted Free-Time Distribution & Enhanced Navigation**
+- Implemented weighted free-time distribution algorithm: tasks allocated proportionally based on each day's available time
+- Added wakeUpTime/sleepTime fields to UserProfile (default 09:00-22:00) for personalized scheduling
+- Enhanced task distribution with partial allocation: assigns maximum possible work when free time is limited
+- Added user confirmation dialog for partial task allocation with clear unassigned time notification
+- Improved planner navigation: clicking months in yearly view now navigates to monthly view (not daily)
+- Fixed timezone issues with `formatDateToISO` helper ensuring consistent local-time formatting
+- Made all planner views fully reactive with intelligent view-mode switching based on user intent
+- Updated daily section UI with 2:3 timer-to-timetable ratio, larger headings, and subject aggregation
 
 ## User Preferences
 

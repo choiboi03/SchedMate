@@ -92,10 +92,10 @@ export default function PlannerScreen() {
     return `${hours}H ${mins}M`;
   };
 
-  const navigateToDate = (date: Date) => {
+  const navigateToDate = (date: Date, targetViewMode: ViewMode = "Daily") => {
     const normalizedDate = new Date(date.getFullYear(), date.getMonth(), date.getDate());
     setSelectedDate(normalizedDate);
-    setViewMode("Daily");
+    setViewMode(targetViewMode);
   };
 
   const dailyScheduledSubtasks = useMemo(() => {
@@ -336,7 +336,7 @@ export default function PlannerScreen() {
                   styles.yearlyMonth,
                   isSelected && { backgroundColor: theme.backgroundSecondary, borderRadius: BorderRadius.md, padding: Spacing.sm }
                 ]}
-                onPress={() => navigateToDate(startOfMonth)}
+                onPress={() => navigateToDate(startOfMonth, "Monthly")}
               >
                 <ThemedText style={[Typography.caption, { color: theme.textSecondary, fontWeight: isSelected ? "600" : "400" }]}>
                   {getMonthName(month).slice(0, 3)}
