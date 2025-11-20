@@ -44,6 +44,8 @@ export interface UserProfile {
   avatar: string;
   averageMinutesPerUnit: number;
   completionHistory: { [subjectId: string]: { totalTime: number; totalAmount: number } };
+  wakeUpTime: string;
+  sleepTime: string;
 }
 
 export interface FixedSchedule {

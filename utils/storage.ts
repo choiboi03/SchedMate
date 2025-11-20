@@ -82,6 +82,8 @@ export async function getUserProfile(): Promise<UserProfile> {
           avatar: "book",
           averageMinutesPerUnit: 10,
           completionHistory: {},
+          wakeUpTime: "09:00",
+          sleepTime: "22:00",
         };
   } catch (error) {
     console.error("Error loading profile:", error);
@@ -90,6 +92,8 @@ export async function getUserProfile(): Promise<UserProfile> {
       avatar: "book",
       averageMinutesPerUnit: 10,
       completionHistory: {},
+      wakeUpTime: "09:00",
+      sleepTime: "22:00",
     };
   }
 }
