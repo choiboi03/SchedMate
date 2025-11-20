@@ -212,24 +212,41 @@ export default function AddTaskScreen() {
           <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
             Start Date
           </ThemedText>
-          <Pressable
-            style={[styles.dateButton, { backgroundColor: theme.inputBackground }]}
-            onPress={() => setShowStartPicker(true)}
-          >
-            <ThemedText style={[Typography.body, { color: theme.text }]}>
-              {startDate.toLocaleDateString()}
-            </ThemedText>
-          </Pressable>
-          {showStartPicker && (
-            <DateTimePicker
-              value={startDate}
-              mode="date"
-              display="default"
-              onChange={(event: any, date?: Date) => {
-                setShowStartPicker(Platform.OS === "ios");
-                if (date) setStartDate(date);
+          {Platform.OS === "web" ? (
+            <TextInput
+              style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.text }]}
+              value={startDate.toISOString().split("T")[0]}
+              onChangeText={(text) => {
+                const newDate = new Date(text);
+                if (!isNaN(newDate.getTime())) {
+                  setStartDate(newDate);
+                }
               }}
+              placeholder="YYYY-MM-DD"
+              placeholderTextColor={theme.textSecondary}
             />
+          ) : (
+            <>
+              <Pressable
+                style={[styles.dateButton, { backgroundColor: theme.inputBackground }]}
+                onPress={() => setShowStartPicker(true)}
+              >
+                <ThemedText style={[Typography.body, { color: theme.text }]}>
+                  {startDate.toLocaleDateString()}
+                </ThemedText>
+              </Pressable>
+              {showStartPicker && (
+                <DateTimePicker
+                  value={startDate}
+                  mode="date"
+                  display="default"
+                  onChange={(event: any, date?: Date) => {
+                    setShowStartPicker(Platform.OS === "ios");
+                    if (date) setStartDate(date);
+                  }}
+                />
+              )}
+            </>
           )}
         </View>
 
@@ -237,24 +254,41 @@ export default function AddTaskScreen() {
           <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
             End Date
           </ThemedText>
-          <Pressable
-            style={[styles.dateButton, { backgroundColor: theme.inputBackground }]}
-            onPress={() => setShowEndPicker(true)}
-          >
-            <ThemedText style={[Typography.body, { color: theme.text }]}>
-              {endDate.toLocaleDateString()}
-            </ThemedText>
-          </Pressable>
-          {showEndPicker && (
-            <DateTimePicker
-              value={endDate}
-              mode="date"
-              display="default"
-              onChange={(event: any, date?: Date) => {
-                setShowEndPicker(Platform.OS === "ios");
-                if (date) setEndDate(date);
+          {Platform.OS === "web" ? (
+            <TextInput
+              style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.text }]}
+              value={endDate.toISOString().split("T")[0]}
+              onChangeText={(text) => {
+                const newDate = new Date(text);
+                if (!isNaN(newDate.getTime())) {
+                  setEndDate(newDate);
+                }
               }}
+              placeholder="YYYY-MM-DD"
+              placeholderTextColor={theme.textSecondary}
             />
+          ) : (
+            <>
+              <Pressable
+                style={[styles.dateButton, { backgroundColor: theme.inputBackground }]}
+                onPress={() => setShowEndPicker(true)}
+              >
+                <ThemedText style={[Typography.body, { color: theme.text }]}>
+                  {endDate.toLocaleDateString()}
+                </ThemedText>
+              </Pressable>
+              {showEndPicker && (
+                <DateTimePicker
+                  value={endDate}
+                  mode="date"
+                  display="default"
+                  onChange={(event: any, date?: Date) => {
+                    setShowEndPicker(Platform.OS === "ios");
+                    if (date) setEndDate(date);
+                  }}
+                />
+              )}
+            </>
           )}
         </View>
 
