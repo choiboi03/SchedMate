@@ -26,7 +26,7 @@ import {
   getFixedSchedules,
   saveFixedSchedules,
 } from "@/utils/storage";
-import { Subject, FixedSchedule, AVATAR_PRESETS, SUBJECT_COLORS } from "@/types";
+import { Subject, FixedSchedule, AVATAR_PRESETS, SUBJECT_COLORS, WeeklySleepSchedule } from "@/types";
 
 export default function SettingsScreen() {
   const { theme } = useTheme();
@@ -34,11 +34,21 @@ export default function SettingsScreen() {
   const [userAvatar, setUserAvatar] = useState("book");
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [schedules, setSchedules] = useState<FixedSchedule[]>([]);
+  const [sleepSchedule, setSleepSchedule] = useState<WeeklySleepSchedule>({
+    sunday: { wakeUp: "09:00", sleep: "22:00" },
+    monday: { wakeUp: "07:00", sleep: "23:00" },
+    tuesday: { wakeUp: "07:00", sleep: "23:00" },
+    wednesday: { wakeUp: "07:00", sleep: "23:00" },
+    thursday: { wakeUp: "07:00", sleep: "23:00" },
+    friday: { wakeUp: "07:00", sleep: "23:00" },
+    saturday: { wakeUp: "09:00", sleep: "22:00" },
+  });
 
   const [avatarModalVisible, setAvatarModalVisible] = useState(false);
   const [nameModalVisible, setNameModalVisible] = useState(false);
   const [subjectModalVisible, setSubjectModalVisible] = useState(false);
   const [scheduleModalVisible, setScheduleModalVisible] = useState(false);
+  const [sleepScheduleModalVisible, setSleepScheduleModalVisible] = useState(false);
 
   const [editName, setEditName] = useState("");
   const [newSubjectName, setNewSubjectName] = useState("");
@@ -52,6 +62,7 @@ export default function SettingsScreen() {
     const profile = await getUserProfile();
     setUserName(profile.name);
     setUserAvatar(profile.avatar);
+    setSleepSchedule(profile.weeklySleepSchedule);
 
     const loadedSubjects = await getSubjects();
     setSubjects(loadedSubjects);
@@ -242,6 +253,41 @@ export default function SettingsScreen() {
     }
   };
 
+  const handleSaveSleepSchedule = async () => {
+    const days = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"] as const;
+    
+    for (const day of days) {
+      const { wakeUp, sleep } = sleepSchedule[day];
+      
+      if (!validateTimeFormat(wakeUp)) {
+        Alert.alert("Invalid Time", `${day}: Wake up time must be in HH:MM format (e.g., 07:00).`);
+        return;
+      }
+      
+      if (!validateTimeFormat(sleep)) {
+        Alert.alert("Invalid Time", `${day}: Sleep time must be in HH:MM format (e.g., 23:00).`);
+        return;
+      }
+      
+      const wakeMinutes = timeToMinutes(wakeUp);
+      const sleepMinutes = timeToMinutes(sleep);
+      
+      if (sleepMinutes <= wakeMinutes) {
+        Alert.alert("Invalid Time Range", `${day}: Sleep time must be after wake up time.`);
+        return;
+      }
+    }
+
+    try {
+      const profile = await getUserProfile();
+      await saveUserProfile({ ...profile, weeklySleepSchedule: sleepSchedule });
+      setSleepScheduleModalVisible(false);
+    } catch (error) {
+      Alert.alert("Save Error", "Failed to save sleep schedule. Please try again.");
+      console.error("Error saving sleep schedule:", error);
+    }
+  };
+
   const selectedAvatarPreset = AVATAR_PRESETS.find((a) => a.id === userAvatar);
 
   return (
@@ -342,6 +388,39 @@ export default function SettingsScreen() {
               );
             })
           )}
+        </View>
+
+        <View style={[styles.section, { backgroundColor: theme.backgroundDefault }]}>
+          <View style={styles.sectionHeader}>
+            <ThemedText style={[Typography.caption, { color: theme.textSecondary }]}>
+              SLEEP SCHEDULE
+            </ThemedText>
+            <Pressable onPress={() => setSleepScheduleModalVisible(true)}>
+              <Feather name="edit-2" size={20} color={theme.primary} />
+            </Pressable>
+          </View>
+
+          {Object.entries(sleepSchedule).map(([day, times]) => {
+            const dayNames = {
+              sunday: "Sunday",
+              monday: "Monday",
+              tuesday: "Tuesday",
+              wednesday: "Wednesday",
+              thursday: "Thursday",
+              friday: "Friday",
+              saturday: "Saturday"
+            };
+            return (
+              <View key={day} style={styles.listRow}>
+                <ThemedText style={[Typography.body, { color: theme.text, flex: 1 }]}>
+                  {dayNames[day as keyof typeof dayNames]}
+                </ThemedText>
+                <ThemedText style={[Typography.caption, { color: theme.textSecondary }]}>
+                  {times.wakeUp} - {times.sleep}
+                </ThemedText>
+              </View>
+            );
+          })}
         </View>
 
         <View style={[styles.section, { backgroundColor: theme.backgroundDefault }]}>
@@ -607,6 +686,106 @@ export default function SettingsScreen() {
                     onPress={handleAddSchedule}
                   >
                     <ThemedText style={[Typography.body, { color: "#FFFFFF" }]}>Add</ThemedText>
+                  </Pressable>
+                </View>
+              </KeyboardAwareScrollView>
+            </ThemedView>
+          </Pressable>
+        </Pressable>
+      </Modal>
+
+      <Modal
+        visible={sleepScheduleModalVisible}
+        animationType="slide"
+        transparent
+        onRequestClose={() => setSleepScheduleModalVisible(false)}
+      >
+        <Pressable 
+          style={styles.modalOverlay}
+          onPress={() => setSleepScheduleModalVisible(false)}
+        >
+          <Pressable onPress={(e) => e.stopPropagation()}>
+            <ThemedView style={[styles.modalContent, { backgroundColor: theme.backgroundDefault, maxHeight: "90%" }]}>
+              <KeyboardAwareScrollView>
+                <ThemedText style={[Typography.title, { color: theme.text, marginBottom: Spacing.lg }]}>
+                  Edit Sleep Schedule
+                </ThemedText>
+
+                {Object.entries(sleepSchedule).map(([day, times]) => {
+                  const dayNames = {
+                    sunday: "Sunday",
+                    monday: "Monday",
+                    tuesday: "Tuesday",
+                    wednesday: "Wednesday",
+                    thursday: "Thursday",
+                    friday: "Friday",
+                    saturday: "Saturday"
+                  };
+                  
+                  return (
+                    <View key={day} style={{ marginBottom: Spacing.lg }}>
+                      <ThemedText style={[Typography.body, { color: theme.text, marginBottom: Spacing.sm, fontWeight: "600" }]}>
+                        {dayNames[day as keyof typeof dayNames]}
+                      </ThemedText>
+                      
+                      <View style={{ flexDirection: "row", gap: Spacing.md }}>
+                        <View style={{ flex: 1 }}>
+                          <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
+                            Wake Up
+                          </ThemedText>
+                          <TextInput
+                            style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.text, marginBottom: 0 }]}
+                            value={times.wakeUp}
+                            onChangeText={(text) => {
+                              setSleepSchedule({
+                                ...sleepSchedule,
+                                [day]: { ...times, wakeUp: text }
+                              });
+                            }}
+                            placeholder="07:00"
+                            placeholderTextColor={theme.textSecondary}
+                            keyboardType="numbers-and-punctuation"
+                          />
+                        </View>
+                        
+                        <View style={{ flex: 1 }}>
+                          <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
+                            Sleep
+                          </ThemedText>
+                          <TextInput
+                            style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.text, marginBottom: 0 }]}
+                            value={times.sleep}
+                            onChangeText={(text) => {
+                              setSleepSchedule({
+                                ...sleepSchedule,
+                                [day]: { ...times, sleep: text }
+                              });
+                            }}
+                            placeholder="23:00"
+                            placeholderTextColor={theme.textSecondary}
+                            keyboardType="numbers-and-punctuation"
+                          />
+                        </View>
+                      </View>
+                    </View>
+                  );
+                })}
+
+                <View style={styles.modalButtons}>
+                  <Pressable
+                    style={[styles.modalButton, { backgroundColor: theme.backgroundSecondary }]}
+                    onPress={() => {
+                      setSleepScheduleModalVisible(false);
+                      loadData();
+                    }}
+                  >
+                    <ThemedText style={[Typography.body, { color: theme.text }]}>Cancel</ThemedText>
+                  </Pressable>
+                  <Pressable
+                    style={[styles.modalButton, { backgroundColor: theme.primary }]}
+                    onPress={handleSaveSleepSchedule}
+                  >
+                    <ThemedText style={[Typography.body, { color: "#FFFFFF" }]}>Save</ThemedText>
                   </Pressable>
                 </View>
               </KeyboardAwareScrollView>
