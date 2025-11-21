@@ -398,7 +398,9 @@ export default function PlannerScreen() {
 
 const styles = StyleSheet.create({
   header: {
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.md,
+    paddingTop: Spacing.md,
+    paddingBottom: Spacing.xs,
   },
   segmented: {
     height: 36,
@@ -413,9 +415,9 @@ const styles = StyleSheet.create({
   dailyHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
-    paddingHorizontal: Spacing.xl,
-    paddingTop: Spacing.xl,
-    paddingBottom: Spacing.lg,
+    paddingHorizontal: Spacing.md,
+    paddingTop: Spacing.md,
+    paddingBottom: Spacing.md,
     marginBottom: 0,
     borderBottomWidth: 1,
     borderBottomColor: "#F1F5F9",
@@ -423,12 +425,12 @@ const styles = StyleSheet.create({
   dailyContent: {
     flexDirection: "row",
     flex: 1,
-    paddingHorizontal: Spacing.xl,
-    gap: Spacing.xl,
+    paddingHorizontal: Spacing.md,
+    gap: Spacing.md,
   },
   timersSection: {
     flex: 2,
-    paddingTop: Spacing.xl,
+    paddingTop: Spacing.md,
     borderRightWidth: 1,
     borderRightColor: "#F1F5F9",
   },
@@ -450,7 +452,7 @@ const styles = StyleSheet.create({
   },
   timetableSection: {
     flex: 3,
-    paddingTop: Spacing.xl,
+    paddingTop: Spacing.md,
   },
   taskCard: {
     borderRadius: BorderRadius.md,
