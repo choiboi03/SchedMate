@@ -99,7 +99,7 @@ export default function TodayScreen() {
   const handleEditPress = (subtask: DailySubtask) => {
     const task = tasks.find((t) => t.id === subtask.taskId);
     if (task) {
-      (navigation as any).navigate("AddTask", { editTask: task });
+      (navigation as any).navigate("AddTaskModal", { editTask: task });
     }
   };
 
