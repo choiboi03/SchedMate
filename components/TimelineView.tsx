@@ -57,10 +57,14 @@ export function TimelineView({ subtasks, subjects, fixedSchedules = [], selected
       .filter((st) => st.startTime && st.endTime)
       .forEach((subtask) => {
         const subject = getSubjectById(subtask.subjectId);
+        const isCompleted = subtask.isCompleted;
+        const startTimeToUse = isCompleted && subtask.actualStartTime ? subtask.actualStartTime : subtask.startTime!;
+        const endTimeToUse = isCompleted && subtask.actualEndTime ? subtask.actualEndTime : subtask.endTime!;
+        
         items.push({
           id: `task-${subtask.id}`,
-          start: parseTime(subtask.startTime!),
-          end: parseTime(subtask.endTime!),
+          start: parseTime(startTimeToUse),
+          end: parseTime(endTimeToUse),
           type: "task",
           color: subject?.color || theme.primary,
           subject,

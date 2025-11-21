@@ -5,6 +5,7 @@ import {
   Pressable,
   FlatList,
   ScrollView,
+  Modal,
 } from "react-native";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -15,8 +16,8 @@ import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { TimelineView } from "@/components/TimelineView";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius, Typography } from "@/constants/theme";
-import { getSubtasks, getSubjects, getFixedSchedules, getUserProfile, getTasks } from "@/utils/storage";
-import { DailySubtask, Subject, FixedSchedule, UserProfile, Task } from "@/types";
+import { getSubtasks, getSubjects, getFixedSchedules, getUserProfile, getTasks, getCompletionRecords } from "@/utils/storage";
+import { DailySubtask, Subject, FixedSchedule, UserProfile, Task, CompletionRecord } from "@/types";
 import type { RootStackParamList } from "@/navigation/RootNavigator";
 import {
   getStartOfWeek,
@@ -28,6 +29,7 @@ import {
   formatTime,
 } from "@/utils/dateUtils";
 import { getSubtasksForDateRange, assignTimeSlotsToSubtasks } from "@/utils/taskDistribution";
+import { Feather } from "@expo/vector-icons";
 
 type ViewMode = "Daily" | "Weekly" | "Monthly" | "Yearly";
 
@@ -41,6 +43,8 @@ export default function PlannerScreen() {
   const [fixedSchedules, setFixedSchedules] = useState<FixedSchedule[]>([]);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [tasks, setTasks] = useState<Task[]>([]);
+  const [selectedCompletionLog, setSelectedCompletionLog] = useState<CompletionRecord | null>(null);
+  const [logModalVisible, setLogModalVisible] = useState(false);
 
   const loadData = async () => {
     const allSubtasks = await getSubtasks();
@@ -197,10 +201,19 @@ export default function PlannerScreen() {
               TO DO
             </ThemedText>
             {Object.entries(subjectGroups).map(([name, data]) => {
-              const handlePress = () => {
-                const task = tasks.find((t) => t.id === data.firstSubtask.taskId);
-                if (task) {
-                  navigation.navigate("AddTaskModal", { editTask: task });
+              const handlePress = async () => {
+                if (data.firstSubtask.isCompleted) {
+                  const records = await getCompletionRecords();
+                  const log = records.find((r) => r.subtaskId === data.firstSubtask.id);
+                  if (log) {
+                    setSelectedCompletionLog(log);
+                    setLogModalVisible(true);
+                  }
+                } else {
+                  const task = tasks.find((t) => t.id === data.firstSubtask.taskId);
+                  if (task) {
+                    navigation.navigate("AddTaskModal", { editTask: task });
+                  }
                 }
               };
 
@@ -420,6 +433,75 @@ export default function PlannerScreen() {
         {viewMode === "Monthly" && renderMonthly()}
         {viewMode === "Yearly" && renderYearly()}
       </ScreenScrollView>
+
+      <Modal
+        visible={logModalVisible}
+        animationType="slide"
+        presentationStyle="pageSheet"
+        onRequestClose={() => setLogModalVisible(false)}
+      >
+        <ThemedView style={{ flex: 1, backgroundColor: theme.backgroundRoot }}>
+          <View style={[styles.modalHeader, { backgroundColor: theme.backgroundDefault, borderBottomColor: theme.border }]}>
+            <ThemedText style={[Typography.title, { color: theme.text }]}>Completion Log</ThemedText>
+            <Pressable onPress={() => setLogModalVisible(false)} hitSlop={8}>
+              <Feather name="x" size={24} color={theme.text} />
+            </Pressable>
+          </View>
+
+          <ScreenScrollView>
+            {selectedCompletionLog && (
+              <View style={{ padding: Spacing.lg }}>
+                <View style={[styles.logSection, { backgroundColor: theme.backgroundSecondary, borderColor: theme.border }]}>
+                  <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
+                    Date
+                  </ThemedText>
+                  <ThemedText style={[Typography.body, { color: theme.text }]}>
+                    {selectedCompletionLog.date}
+                  </ThemedText>
+                </View>
+
+                <View style={[styles.logSection, { backgroundColor: theme.backgroundSecondary, borderColor: theme.border }]}>
+                  <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
+                    Time Period
+                  </ThemedText>
+                  <ThemedText style={[Typography.body, { color: theme.text }]}>
+                    {selectedCompletionLog.startTime} - {selectedCompletionLog.endTime}
+                  </ThemedText>
+                </View>
+
+                <View style={[styles.logSection, { backgroundColor: theme.backgroundSecondary, borderColor: theme.border }]}>
+                  <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
+                    Time Spent
+                  </ThemedText>
+                  <ThemedText style={[Typography.body, { color: theme.text }]}>
+                    {selectedCompletionLog.timeSpent} minutes
+                  </ThemedText>
+                </View>
+
+                <View style={[styles.logSection, { backgroundColor: theme.backgroundSecondary, borderColor: theme.border }]}>
+                  <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
+                    Amount Completed
+                  </ThemedText>
+                  <ThemedText style={[Typography.body, { color: theme.text }]}>
+                    {selectedCompletionLog.amountDone}
+                  </ThemedText>
+                </View>
+
+                {selectedCompletionLog.notes && (
+                  <View style={[styles.logSection, { backgroundColor: theme.backgroundSecondary, borderColor: theme.border }]}>
+                    <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
+                      Notes
+                    </ThemedText>
+                    <ThemedText style={[Typography.body, { color: theme.text }]}>
+                      {selectedCompletionLog.notes}
+                    </ThemedText>
+                  </View>
+                )}
+              </View>
+            )}
+          </ScreenScrollView>
+        </ThemedView>
+      </Modal>
     </ThemedView>
   );
 }
@@ -545,5 +627,19 @@ const styles = StyleSheet.create({
     width: "100%",
     borderRadius: 4,
     marginTop: Spacing.xs,
+  },
+  modalHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.md,
+    borderBottomWidth: 1,
+  },
+  logSection: {
+    padding: Spacing.lg,
+    borderRadius: BorderRadius.md,
+    marginBottom: Spacing.lg,
+    borderWidth: 1,
   },
 });
