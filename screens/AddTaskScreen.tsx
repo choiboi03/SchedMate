@@ -8,7 +8,8 @@ import {
   Platform,
   Alert,
 } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useRoute } from "@react-navigation/native";
+import { Feather } from "@expo/vector-icons";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
@@ -33,7 +34,11 @@ const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
 export default function AddTaskScreen() {
   const { theme } = useTheme();
   const navigation = useNavigation();
+  const route = useRoute();
   const insets = useSafeAreaInsets();
+
+  const editTask = (route.params as any)?.editTask as Task | undefined;
+  const isEditMode = !!editTask;
 
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [selectedSubjectId, setSelectedSubjectId] = useState("");
@@ -48,14 +53,71 @@ export default function AddTaskScreen() {
 
   useEffect(() => {
     loadSubjects();
+    if (editTask) {
+      loadEditData();
+    }
   }, []);
+
+  useEffect(() => {
+    if (isEditMode) {
+      (navigation as any).setOptions({
+        headerRight: () => (
+          <Pressable onPress={handleDeleteTask} style={{ marginRight: Spacing.md }}>
+            <Feather name="trash-2" size={22} color={theme.error || "#FF3B30"} />
+          </Pressable>
+        ),
+      });
+    }
+  }, [isEditMode, navigation, theme]);
 
   const loadSubjects = async () => {
     const loadedSubjects = await getSubjects();
     setSubjects(loadedSubjects);
-    if (loadedSubjects.length > 0) {
+    if (loadedSubjects.length > 0 && !isEditMode) {
       setSelectedSubjectId(loadedSubjects[0].id);
     }
+  };
+
+  const loadEditData = () => {
+    if (!editTask) return;
+    
+    setSelectedSubjectId(editTask.subjectId);
+    setAmountType(editTask.amountType);
+    if (editTask.amountType === "quantity" && editTask.totalAmount) {
+      setAmount(String(editTask.totalAmount));
+    } else {
+      setAmount(String(editTask.totalMinutes));
+    }
+    setStartDate(new Date(editTask.startDate));
+    setEndDate(new Date(editTask.endDate));
+    setSelectedWeekdays(editTask.selectedWeekdays);
+  };
+
+  const handleDeleteTask = async () => {
+    if (!editTask) return;
+
+    Alert.alert(
+      "과제 삭제",
+      "이 과제와 모든 일정을 삭제하시겠습니까?",
+      [
+        { text: "취소", style: "cancel" },
+        {
+          text: "삭제",
+          style: "destructive",
+          onPress: async () => {
+            const tasks = await getTasks();
+            const updatedTasks = tasks.filter((t) => t.id !== editTask.id);
+            await saveTasks(updatedTasks);
+
+            const allSubtasks = await getSubtasks();
+            const updatedSubtasks = allSubtasks.filter((s) => s.taskId !== editTask.id);
+            await saveSubtasks(updatedSubtasks);
+
+            navigation.goBack();
+          },
+        },
+      ]
+    );
   };
 
   const toggleWeekday = (day: number) => {
@@ -92,7 +154,7 @@ export default function AddTaskScreen() {
       }
 
       const newTask: Task = {
-        id: `task-${Date.now()}`,
+        id: isEditMode && editTask ? editTask.id : `task-${Date.now()}`,
         subjectId: selectedSubjectId,
         totalMinutes,
         amountType,
@@ -100,11 +162,16 @@ export default function AddTaskScreen() {
         startDate: startDate.toISOString().split("T")[0],
         endDate: endDate.toISOString().split("T")[0],
         selectedWeekdays,
-        createdAt: new Date().toISOString(),
+        createdAt: isEditMode && editTask ? editTask.createdAt : new Date().toISOString(),
       };
 
       const fixedSchedules = await getFixedSchedules();
-      const existingSubtasks = await getSubtasks();
+      const allSubtasks = await getSubtasks();
+      
+      const existingSubtasks = isEditMode && editTask
+        ? allSubtasks.filter((s) => s.taskId !== editTask.id)
+        : allSubtasks;
+      
       const newSubtasks = distributeTask(newTask, profile, fixedSchedules, existingSubtasks);
 
       if (newSubtasks.length === 0) {
@@ -136,7 +203,10 @@ export default function AddTaskScreen() {
               text: "저장",
               onPress: async () => {
                 const tasks = await getTasks();
-                await saveTasks([...tasks, newTask]);
+                const updatedTasks = isEditMode && editTask
+                  ? tasks.map((t) => (t.id === editTask.id ? newTask : t))
+                  : [...tasks, newTask];
+                await saveTasks(updatedTasks);
                 await saveSubtasks([...existingSubtasks, ...newSubtasks]);
                 navigation.goBack();
               },
@@ -145,7 +215,10 @@ export default function AddTaskScreen() {
         );
       } else {
         const tasks = await getTasks();
-        await saveTasks([...tasks, newTask]);
+        const updatedTasks = isEditMode && editTask
+          ? tasks.map((t) => (t.id === editTask.id ? newTask : t))
+          : [...tasks, newTask];
+        await saveTasks(updatedTasks);
         await saveSubtasks([...existingSubtasks, ...newSubtasks]);
         setIsSubmitting(false);
         navigation.goBack();
@@ -403,7 +476,7 @@ export default function AddTaskScreen() {
           disabled={!canAdd}
           style={styles.addButton}
         >
-          Add Task
+          {isEditMode ? "Save Changes" : "Add Task"}
         </Button>
         <Pressable style={styles.cancelButton} onPress={() => navigation.goBack()}>
           <ThemedText style={[Typography.body, { color: theme.textSecondary }]}>Cancel</ThemedText>
