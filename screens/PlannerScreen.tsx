@@ -6,7 +6,8 @@ import {
   FlatList,
   ScrollView,
 } from "react-native";
-import { useFocusEffect } from "@react-navigation/native";
+import { useFocusEffect, useNavigation } from "@react-navigation/native";
+import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
@@ -14,8 +15,9 @@ import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { TimelineView } from "@/components/TimelineView";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius, Typography } from "@/constants/theme";
-import { getSubtasks, getSubjects, getFixedSchedules, getUserProfile } from "@/utils/storage";
-import { DailySubtask, Subject, FixedSchedule, UserProfile } from "@/types";
+import { getSubtasks, getSubjects, getFixedSchedules, getUserProfile, getTasks } from "@/utils/storage";
+import { DailySubtask, Subject, FixedSchedule, UserProfile, Task } from "@/types";
+import type { RootStackParamList } from "@/navigation/RootNavigator";
 import {
   getStartOfWeek,
   getEndOfWeek,
@@ -31,12 +33,14 @@ type ViewMode = "Daily" | "Weekly" | "Monthly" | "Yearly";
 
 export default function PlannerScreen() {
   const { theme } = useTheme();
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const [viewMode, setViewMode] = useState<ViewMode>("Daily");
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [subtasks, setSubtasks] = useState<DailySubtask[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [fixedSchedules, setFixedSchedules] = useState<FixedSchedule[]>([]);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [tasks, setTasks] = useState<Task[]>([]);
 
   const loadData = async () => {
     const allSubtasks = await getSubtasks();
@@ -47,6 +51,8 @@ export default function PlannerScreen() {
     setFixedSchedules(loadedSchedules);
     const loadedProfile = await getUserProfile();
     setUserProfile(loadedProfile);
+    const loadedTasks = await getTasks();
+    setTasks(loadedTasks);
   };
 
   useFocusEffect(
@@ -136,10 +142,14 @@ export default function PlannerScreen() {
       const subject = getSubjectById(subtask.subjectId);
       const subjectName = subject?.name || "Unknown";
       if (!acc[subjectName]) {
-        acc[subjectName] = { color: subject?.color, totalMinutes: 0 };
+        acc[subjectName] = { 
+          color: subject?.color, 
+          totalMinutes: 0,
+          firstSubtask: subtask
+        };
       }
       return acc;
-    }, {} as Record<string, { color?: string; totalMinutes: number }>);
+    }, {} as Record<string, { color?: string; totalMinutes: number; firstSubtask: DailySubtask }>);
 
     dailySubtasks.forEach(subtask => {
       if (subtask.isCompleted && subtask.completedMinutes) {
@@ -177,19 +187,28 @@ export default function PlannerScreen() {
             <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.lg, fontSize: 11, fontWeight: "600", letterSpacing: 0.5 }]}>
               TO DO
             </ThemedText>
-            {Object.entries(subjectGroups).map(([name, data]) => (
-              <View key={name} style={styles.timerItem}>
-                <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 4 }}>
-                  <View style={[styles.colorBar, { backgroundColor: data.color }]} />
-                  <ThemedText style={[Typography.body, { color: theme.text, fontSize: 14 }]}>
-                    {name}
+            {Object.entries(subjectGroups).map(([name, data]) => {
+              const handlePress = () => {
+                const task = tasks.find((t) => t.id === data.firstSubtask.taskId);
+                if (task) {
+                  navigation.navigate("AddTaskModal", { editTask: task });
+                }
+              };
+
+              return (
+                <Pressable key={name} style={styles.timerItem} onPress={handlePress}>
+                  <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 4 }}>
+                    <View style={[styles.colorBar, { backgroundColor: data.color }]} />
+                    <ThemedText style={[Typography.body, { color: theme.text, fontSize: 14 }]}>
+                      {name}
+                    </ThemedText>
+                  </View>
+                  <ThemedText style={[Typography.body, { color: theme.textSecondary, fontSize: 14, fontFamily: "monospace", textAlign: "right" }]}>
+                    {formatTimeHMS(data.totalMinutes)}
                   </ThemedText>
-                </View>
-                <ThemedText style={[Typography.body, { color: theme.textSecondary, fontSize: 14, fontFamily: "monospace", textAlign: "right" }]}>
-                  {formatTimeHMS(data.totalMinutes)}
-                </ThemedText>
-              </View>
-            ))}
+                </Pressable>
+              );
+            })}
           </View>
 
           <View style={styles.timetableSection}>
