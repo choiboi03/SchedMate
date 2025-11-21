@@ -138,9 +138,18 @@ export default function PlannerScreen() {
       if (!acc[subjectName]) {
         acc[subjectName] = { color: subject?.color, totalMinutes: 0 };
       }
-      acc[subjectName].totalMinutes += subtask.assignedMinutes;
       return acc;
     }, {} as Record<string, { color?: string; totalMinutes: number }>);
+
+    dailySubtasks.forEach(subtask => {
+      if (subtask.isCompleted && subtask.completedMinutes) {
+        const subject = getSubjectById(subtask.subjectId);
+        const subjectName = subject?.name || "Unknown";
+        if (subjectGroups[subjectName]) {
+          subjectGroups[subjectName].totalMinutes += subtask.completedMinutes;
+        }
+      }
+    });
 
     return (
       <View style={styles.dailyContainer}>
@@ -170,15 +179,15 @@ export default function PlannerScreen() {
             </ThemedText>
             {Object.entries(subjectGroups).map(([name, data]) => (
               <View key={name} style={styles.timerItem}>
-                <View style={[styles.colorBar, { backgroundColor: data.color }]} />
-                <View style={styles.timerContent}>
-                  <ThemedText style={[Typography.body, { color: theme.text, fontSize: 15, fontWeight: "500" }]}>
+                <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 4 }}>
+                  <View style={[styles.colorBar, { backgroundColor: data.color }]} />
+                  <ThemedText style={[Typography.body, { color: theme.text, fontSize: 14 }]}>
                     {name}
                   </ThemedText>
-                  <ThemedText style={[Typography.body, { color: theme.textSecondary, fontSize: 14, fontFamily: "monospace" }]}>
-                    {formatTimeHMS(data.totalMinutes)}
-                  </ThemedText>
                 </View>
+                <ThemedText style={[Typography.body, { color: theme.textSecondary, fontSize: 14, fontFamily: "monospace", textAlign: "right" }]}>
+                  {formatTimeHMS(data.totalMinutes)}
+                </ThemedText>
               </View>
             ))}
           </View>
@@ -407,7 +416,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.xl,
     paddingTop: Spacing.xl,
     paddingBottom: Spacing.lg,
-    marginBottom: Spacing.md,
+    marginBottom: 0,
+    borderBottomWidth: 1,
+    borderBottomColor: "#F1F5F9",
   },
   dailyContent: {
     flexDirection: "row",
@@ -417,18 +428,19 @@ const styles = StyleSheet.create({
   },
   timersSection: {
     flex: 2,
+    paddingTop: Spacing.xl,
+    borderRightWidth: 1,
+    borderRightColor: "#F1F5F9",
   },
   timerItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: Spacing.lg,
-    paddingVertical: Spacing.xs,
+    flexDirection: "column",
+    marginBottom: Spacing.xl,
   },
   colorBar: {
-    width: 5,
-    height: 48,
-    borderRadius: 2.5,
-    marginRight: Spacing.lg,
+    width: 4,
+    height: 16,
+    borderRadius: 2,
+    marginRight: Spacing.md,
   },
   timerContent: {
     flex: 1,
@@ -438,6 +450,7 @@ const styles = StyleSheet.create({
   },
   timetableSection: {
     flex: 3,
+    paddingTop: Spacing.xl,
   },
   taskCard: {
     borderRadius: BorderRadius.md,

@@ -1,0 +1,976 @@
+<mcp_external_output>
+
+### Content Block 1 (Text)
+const imgIcon = "https://www.figma.com/api/mcp/asset/37a54675-ee28-4aad-b248-954bc78b10f0";
+
+export default function MainContent() {
+  return (
+    <div className="relative size-full" data-name="Main Content" data-node-id="1:5">
+      <div className="absolute bg-white box-border content-stretch flex flex-col h-[863px] items-start left-0 pb-0 pt-[60px] px-0 top-0 w-[448px]" data-name="PlannerScreen" data-node-id="1:6">
+        <div className="h-[723px] relative shrink-0 w-[448px]" data-name="DailyView" data-node-id="1:7">
+          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex flex-col h-[723px] items-start overflow-clip relative rounded-[inherit] w-[448px]">
+            <div className="border-b border-l-0 border-r-0 border-slate-100 border-solid border-t-0 h-[85px] relative shrink-0 w-[448px]" data-name="Container" data-node-id="1:8">
+              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex h-[85px] items-end justify-between pb-[17px] pt-0 px-[16px] relative w-[448px]">
+                <div className="h-[52px] relative shrink-0 w-[165.031px]" data-name="Container" data-node-id="1:9">
+                  <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex flex-col gap-[4px] h-[52px] items-start relative w-[165.031px]">
+                    <div className="content-stretch flex h-[16px] items-start relative shrink-0 w-full" data-name="Container" data-node-id="1:10">
+                      <p className="flex-[1_0_0] font-['Arimo:Regular',sans-serif] font-normal leading-[16px] min-h-px min-w-px relative shrink-0 text-[#90a1b9] text-[12px] tracking-[0.6px] whitespace-pre-wrap" data-node-id="1:11">
+                        YEAR/MONTH/DAY
+                      </p>
+                    </div>
+                    <div className="content-stretch flex h-[32px] items-start relative shrink-0 w-full" data-name="Heading 2" data-node-id="1:12">
+                      <p className="flex-[1_0_0] font-['Arimo:Bold','Noto_Sans_KR:Bold',sans-serif] font-bold leading-[32px] min-h-px min-w-px relative shrink-0 text-[#314158] text-[24px] whitespace-pre-wrap" data-node-id="1:13">
+                        2022.07.11(월)
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div className="h-[52px] relative shrink-0 w-[91.781px]" data-name="Container" data-node-id="1:14">
+                  <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex flex-col gap-[4px] h-[52px] items-start relative w-[91.781px]">
+                    <div className="content-stretch flex h-[16px] items-start relative shrink-0 w-full" data-name="Container" data-node-id="1:15">
+                      <p className="flex-[1_0_0] font-['Arimo:Regular',sans-serif] font-normal leading-[16px] min-h-px min-w-px relative shrink-0 text-[#90a1b9] text-[12px] text-right tracking-[0.6px] whitespace-pre-wrap" data-node-id="1:16">
+                        TOTAL TIME
+                      </p>
+                    </div>
+                    <div className="content-stretch flex h-[32px] items-start relative shrink-0 w-full" data-name="Heading 2" data-node-id="1:17">
+                      <p className="flex-[1_0_0] font-['Arimo:Bold',sans-serif] font-bold leading-[32px] min-h-px min-w-px relative shrink-0 text-[#314158] text-[24px] text-right whitespace-pre-wrap" data-node-id="1:18">
+                        7H 50M
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="flex-[1_0_0] min-h-px min-w-px relative shrink-0 w-[448px]" data-name="Container" data-node-id="1:19">
+              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex h-full items-start overflow-clip relative rounded-[inherit] w-[448px]">
+                <div className="border-b-0 border-l-0 border-r border-slate-100 border-solid border-t-0 h-[638px] relative shrink-0 w-[179.188px]" data-name="Container" data-node-id="1:20">
+                  <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[638px] overflow-clip relative rounded-[inherit] w-[179.188px]">
+                    <div className="absolute content-stretch flex h-[16px] items-start left-[16px] top-[16px] w-[146.188px]" data-name="Container" data-node-id="1:21">
+                      <p className="flex-[1_0_0] font-['Arimo:Regular',sans-serif] font-normal leading-[16px] min-h-px min-w-px relative shrink-0 text-[#90a1b9] text-[12px] tracking-[0.6px] whitespace-pre-wrap" data-node-id="1:22">
+                        TIMERS
+                      </p>
+                    </div>
+                    <div className="absolute content-stretch flex flex-col gap-[4px] h-[44px] items-start left-[16px] top-[40px] w-[146.188px]" data-name="Container" data-node-id="1:23">
+                      <div className="content-stretch flex gap-[8px] h-[20px] items-center relative shrink-0 w-full" data-name="Container" data-node-id="1:24">
+                        <div className="h-[16px] relative rounded-[33554400px] shrink-0 w-[4px]" data-name="Container" data-node-id="1:25">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[16px] w-[4px]" />
+                        </div>
+                        <div className="h-[20px] relative shrink-0 w-[74.922px]" data-name="Text" data-node-id="1:26">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[20px] overflow-clip relative rounded-[inherit] w-[74.922px]">
+                            <p className="absolute font-['Arimo:Regular','Noto_Sans_KR:Regular',sans-serif] font-normal leading-[20px] left-0 text-[#314158] text-[14px] top-[-1px]" data-node-id="1:27">
+                              영단어 암기
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="h-[20px] relative shrink-0 w-full" data-name="Container" data-node-id="1:28">
+                        <p className="absolute font-['Cousine:Regular',sans-serif] leading-[20px] left-[146.61px] not-italic text-[#62748e] text-[14px] text-right top-[-1px] translate-x-[-100%]" data-node-id="1:29">
+                          01:40:03
+                        </p>
+                      </div>
+                    </div>
+                    <div className="absolute content-stretch flex flex-col gap-[4px] h-[44px] items-start left-[16px] top-[100px] w-[146.188px]" data-name="Container" data-node-id="1:30">
+                      <div className="content-stretch flex gap-[8px] h-[20px] items-center relative shrink-0 w-full" data-name="Container" data-node-id="1:31">
+                        <div className="h-[16px] relative rounded-[33554400px] shrink-0 w-[4px]" data-name="Container" data-node-id="1:32">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[16px] w-[4px]" />
+                        </div>
+                        <div className="h-[20px] relative shrink-0 w-[87.563px]" data-name="Text" data-node-id="1:33">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[20px] overflow-clip relative rounded-[inherit] w-[87.563px]">
+                            <p className="absolute font-['Arimo:Regular','Noto_Sans_KR:Regular',sans-serif] font-normal leading-[20px] left-0 text-[#314158] text-[14px] top-[-1px]" data-node-id="1:34">
+                              수2 인강 듣기
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="h-[20px] relative shrink-0 w-full" data-name="Container" data-node-id="1:35">
+                        <p className="absolute font-['Cousine:Regular',sans-serif] leading-[20px] left-[146.61px] not-italic text-[#62748e] text-[14px] text-right top-[-1px] translate-x-[-100%]" data-node-id="1:36">
+                          01:45:23
+                        </p>
+                      </div>
+                    </div>
+                    <div className="absolute content-stretch flex flex-col gap-[4px] h-[44px] items-start left-[16px] top-[160px] w-[146.188px]" data-name="Container" data-node-id="1:37">
+                      <div className="content-stretch flex gap-[8px] h-[20px] items-center relative shrink-0 w-full" data-name="Container" data-node-id="1:38">
+                        <div className="h-[16px] relative rounded-[33554400px] shrink-0 w-[4px]" data-name="Container" data-node-id="1:39">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[16px] w-[4px]" />
+                        </div>
+                        <div className="h-[20px] relative shrink-0 w-[28px]" data-name="Text" data-node-id="1:40">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[20px] overflow-clip relative rounded-[inherit] w-[28px]">
+                            <p className="absolute font-['Arimo:Regular','Noto_Sans_KR:Regular',sans-serif] font-normal leading-[20px] left-0 text-[#314158] text-[14px] top-[-1px]" data-node-id="1:41">
+                              국어
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="h-[20px] relative shrink-0 w-full" data-name="Container" data-node-id="1:42">
+                        <p className="absolute font-['Cousine:Regular',sans-serif] leading-[20px] left-[146.61px] not-italic text-[#62748e] text-[14px] text-right top-[-1px] translate-x-[-100%]" data-node-id="1:43">
+                          01:14:51
+                        </p>
+                      </div>
+                    </div>
+                    <div className="absolute content-stretch flex flex-col gap-[4px] h-[44px] items-start left-[16px] top-[220px] w-[146.188px]" data-name="Container" data-node-id="1:44">
+                      <div className="content-stretch flex gap-[8px] h-[20px] items-center relative shrink-0 w-full" data-name="Container" data-node-id="1:45">
+                        <div className="h-[16px] relative rounded-[33554400px] shrink-0 w-[4px]" data-name="Container" data-node-id="1:46">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[16px] w-[4px]" />
+                        </div>
+                        <div className="h-[20px] relative shrink-0 w-[42px]" data-name="Text" data-node-id="1:47">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[20px] overflow-clip relative rounded-[inherit] w-[42px]">
+                            <p className="absolute font-['Arimo:Regular','Noto_Sans_KR:Regular',sans-serif] font-normal leading-[20px] left-0 text-[#314158] text-[14px] top-[-1px]" data-node-id="1:48">
+                              한국사
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="h-[20px] relative shrink-0 w-full" data-name="Container" data-node-id="1:49">
+                        <p className="absolute font-['Cousine:Regular',sans-serif] leading-[20px] left-[146.61px] not-italic text-[#62748e] text-[14px] text-right top-[-1px] translate-x-[-100%]" data-node-id="1:50">
+                          01:20:05
+                        </p>
+                      </div>
+                    </div>
+                    <div className="absolute content-stretch flex flex-col gap-[4px] h-[44px] items-start left-[16px] top-[280px] w-[146.188px]" data-name="Container" data-node-id="1:51">
+                      <div className="content-stretch flex gap-[8px] h-[20px] items-center relative shrink-0 w-full" data-name="Container" data-node-id="1:52">
+                        <div className="bg-[#00c950] h-[16px] relative rounded-[33554400px] shrink-0 w-[4px]" data-name="Container" data-node-id="1:53">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[16px] w-[4px]" />
+                        </div>
+                        <div className="h-[20px] relative shrink-0 w-[60.922px]" data-name="Text" data-node-id="1:54">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[20px] overflow-clip relative rounded-[inherit] w-[60.922px]">
+                            <p className="absolute font-['Arimo:Regular','Noto_Sans_KR:Regular',sans-serif] font-normal leading-[20px] left-0 text-[#314158] text-[14px] top-[-1px]" data-node-id="1:55">
+                              한강 러닝
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="h-[20px] relative shrink-0 w-full" data-name="Container" data-node-id="1:56">
+                        <p className="absolute font-['Cousine:Regular',sans-serif] leading-[20px] left-[146.61px] not-italic text-[#62748e] text-[14px] text-right top-[-1px] translate-x-[-100%]" data-node-id="1:57">
+                          00:38:15
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="h-[638px] relative shrink-0 w-[268.797px]" data-name="Container" data-node-id="1:58">
+                  <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex flex-col gap-[8px] h-[638px] items-start overflow-clip pb-0 pl-[16px] pr-[35px] pt-[16px] relative rounded-[inherit] w-[268.797px]">
+                    <div className="content-stretch flex h-[16px] items-start relative shrink-0 w-full" data-name="Container" data-node-id="1:59">
+                      <p className="flex-[1_0_0] font-['Arimo:Regular',sans-serif] font-normal leading-[16px] min-h-px min-w-px relative shrink-0 text-[#90a1b9] text-[12px] tracking-[0.6px] whitespace-pre-wrap" data-node-id="1:60">
+                        TIMETABLE
+                      </p>
+                    </div>
+                    <div className="content-stretch flex flex-col h-[768px] items-start relative shrink-0 w-full" data-name="Container" data-node-id="1:61">
+                      <div className="border-b border-l-0 border-r-0 border-slate-50 border-solid border-t-0 box-border content-stretch flex h-[32px] items-center pb-px pt-0 px-0 relative shrink-0 w-full" data-name="Container" data-node-id="1:62">
+                        <div className="h-[15px] relative shrink-0 w-[24px]" data-name="Container" data-node-id="1:63">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[15px] relative w-[24px]">
+                            <p className="absolute font-['Cousine:Regular',sans-serif] leading-[15px] left-[12.75px] not-italic text-[#90a1b9] text-[10px] text-center top-[-1px] translate-x-[-50%]" data-node-id="1:64">
+                              5
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="1:65">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex gap-px h-[31px] items-start pl-0 pr-[-0.016px] py-0 relative w-full">
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:66">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:67">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:68">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:69">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:70">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:71">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="border-b border-l-0 border-r-0 border-slate-50 border-solid border-t-0 box-border content-stretch flex h-[32px] items-center pb-px pt-0 px-0 relative shrink-0 w-full" data-name="Container" data-node-id="1:72">
+                        <div className="h-[15px] relative shrink-0 w-[24px]" data-name="Container" data-node-id="1:73">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[15px] relative w-[24px]">
+                            <p className="absolute font-['Cousine:Regular',sans-serif] leading-[15px] left-[12.75px] not-italic text-[#90a1b9] text-[10px] text-center top-[-1px] translate-x-[-50%]" data-node-id="1:74">
+                              6
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="1:75">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex gap-px h-[31px] items-start pl-0 pr-[-0.016px] py-0 relative w-full">
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:76">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:77">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:78">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:79">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:80">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:81">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="border-b border-l-0 border-r-0 border-slate-50 border-solid border-t-0 box-border content-stretch flex h-[32px] items-center pb-px pt-0 px-0 relative shrink-0 w-full" data-name="Container" data-node-id="1:82">
+                        <div className="h-[15px] relative shrink-0 w-[24px]" data-name="Container" data-node-id="1:83">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[15px] relative w-[24px]">
+                            <p className="absolute font-['Cousine:Regular',sans-serif] leading-[15px] left-[12.75px] not-italic text-[#90a1b9] text-[10px] text-center top-[-1px] translate-x-[-50%]" data-node-id="1:84">
+                              7
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="1:85">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex gap-px h-[31px] items-start pl-0 pr-[-0.016px] py-0 relative w-full">
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:86">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:87">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:88">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:89">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:90">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:91">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="border-b border-l-0 border-r-0 border-slate-50 border-solid border-t-0 box-border content-stretch flex h-[32px] items-center pb-px pt-0 px-0 relative shrink-0 w-full" data-name="Container" data-node-id="1:92">
+                        <div className="h-[15px] relative shrink-0 w-[24px]" data-name="Container" data-node-id="1:93">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[15px] relative w-[24px]">
+                            <p className="absolute font-['Cousine:Regular',sans-serif] leading-[15px] left-[12.75px] not-italic text-[#90a1b9] text-[10px] text-center top-[-1px] translate-x-[-50%]" data-node-id="1:94">
+                              8
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="1:95">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex gap-px h-[31px] items-start pl-0 pr-[-0.016px] py-0 relative w-full">
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:96">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:97">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:98">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:99">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:100">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:101">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="border-b border-l-0 border-r-0 border-slate-50 border-solid border-t-0 box-border content-stretch flex h-[32px] items-center pb-px pt-0 px-0 relative shrink-0 w-full" data-name="Container" data-node-id="1:102">
+                        <div className="h-[15px] relative shrink-0 w-[24px]" data-name="Container" data-node-id="1:103">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[15px] relative w-[24px]">
+                            <p className="absolute font-['Cousine:Regular',sans-serif] leading-[15px] left-[12.75px] not-italic text-[#90a1b9] text-[10px] text-center top-[-1px] translate-x-[-50%]" data-node-id="1:104">
+                              9
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="1:105">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex gap-px h-[31px] items-start pl-0 pr-[-0.016px] py-0 relative w-full">
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:106">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:107">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:108">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:109">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:110">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:111">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="border-b border-l-0 border-r-0 border-slate-50 border-solid border-t-0 box-border content-stretch flex h-[32px] items-center pb-px pt-0 px-0 relative shrink-0 w-full" data-name="Container" data-node-id="1:112">
+                        <div className="h-[15px] relative shrink-0 w-[24px]" data-name="Container" data-node-id="1:113">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[15px] relative w-[24px]">
+                            <p className="absolute font-['Cousine:Regular',sans-serif] leading-[15px] left-[12px] not-italic text-[#90a1b9] text-[10px] text-center top-[-1px] translate-x-[-50%]" data-node-id="1:114">
+                              10
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="1:115">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex gap-px h-[31px] items-start pl-0 pr-[-0.016px] py-0 relative w-full">
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:116">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:117">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:118">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:119">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:120">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:121">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="border-b border-l-0 border-r-0 border-slate-50 border-solid border-t-0 box-border content-stretch flex h-[32px] items-center pb-px pt-0 px-0 relative shrink-0 w-full" data-name="Container" data-node-id="1:122">
+                        <div className="h-[15px] relative shrink-0 w-[24px]" data-name="Container" data-node-id="1:123">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[15px] relative w-[24px]">
+                            <p className="absolute font-['Cousine:Regular',sans-serif] leading-[15px] left-[12px] not-italic text-[#90a1b9] text-[10px] text-center top-[-1px] translate-x-[-50%]" data-node-id="1:124">
+                              11
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="1:125">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex gap-px h-[31px] items-start pl-0 pr-[-0.016px] py-0 relative w-full">
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:126">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:127">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:128">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:129">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:130">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:131">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="border-b border-l-0 border-r-0 border-slate-50 border-solid border-t-0 box-border content-stretch flex h-[32px] items-center pb-px pt-0 px-0 relative shrink-0 w-full" data-name="Container" data-node-id="1:132">
+                        <div className="h-[15px] relative shrink-0 w-[24px]" data-name="Container" data-node-id="1:133">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[15px] relative w-[24px]">
+                            <p className="absolute font-['Cousine:Regular',sans-serif] leading-[15px] left-[12px] not-italic text-[#90a1b9] text-[10px] text-center top-[-1px] translate-x-[-50%]" data-node-id="1:134">
+                              12
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="1:135">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex gap-px h-[31px] items-start pl-0 pr-[-0.016px] py-0 relative w-full">
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:136">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:137">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:138">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:139">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:140">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:141">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="border-b border-l-0 border-r-0 border-slate-50 border-solid border-t-0 box-border content-stretch flex h-[32px] items-center pb-px pt-0 px-0 relative shrink-0 w-full" data-name="Container" data-node-id="1:142">
+                        <div className="h-[15px] relative shrink-0 w-[24px]" data-name="Container" data-node-id="1:143">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[15px] relative w-[24px]">
+                            <p className="absolute font-['Cousine:Regular',sans-serif] leading-[15px] left-[12px] not-italic text-[#90a1b9] text-[10px] text-center top-[-1px] translate-x-[-50%]" data-node-id="1:144">
+                              13
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="1:145">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex gap-px h-[31px] items-start pl-0 pr-[-0.016px] py-0 relative w-full">
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:146">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:147">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:148">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:149">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:150">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:151">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="border-b border-l-0 border-r-0 border-slate-50 border-solid border-t-0 box-border content-stretch flex h-[32px] items-center pb-px pt-0 px-0 relative shrink-0 w-full" data-name="Container" data-node-id="1:152">
+                        <div className="h-[15px] relative shrink-0 w-[24px]" data-name="Container" data-node-id="1:153">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[15px] relative w-[24px]">
+                            <p className="absolute font-['Cousine:Regular',sans-serif] leading-[15px] left-[12px] not-italic text-[#90a1b9] text-[10px] text-center top-[-1px] translate-x-[-50%]" data-node-id="1:154">
+                              14
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="1:155">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex gap-px h-[31px] items-start pl-0 pr-[-0.016px] py-0 relative w-full">
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:156">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:157">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:158">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:159">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:160">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:161">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="border-b border-l-0 border-r-0 border-slate-50 border-solid border-t-0 box-border content-stretch flex h-[32px] items-center pb-px pt-0 px-0 relative shrink-0 w-full" data-name="Container" data-node-id="1:162">
+                        <div className="h-[15px] relative shrink-0 w-[24px]" data-name="Container" data-node-id="1:163">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[15px] relative w-[24px]">
+                            <p className="absolute font-['Cousine:Regular',sans-serif] leading-[15px] left-[12px] not-italic text-[#90a1b9] text-[10px] text-center top-[-1px] translate-x-[-50%]" data-node-id="1:164">
+                              15
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="1:165">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex gap-px h-[31px] items-start pl-0 pr-[-0.016px] py-0 relative w-full">
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:166">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:167">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:168">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:169">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:170">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:171">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="border-b border-l-0 border-r-0 border-slate-50 border-solid border-t-0 box-border content-stretch flex h-[32px] items-center pb-px pt-0 px-0 relative shrink-0 w-full" data-name="Container" data-node-id="1:172">
+                        <div className="h-[15px] relative shrink-0 w-[24px]" data-name="Container" data-node-id="1:173">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[15px] relative w-[24px]">
+                            <p className="absolute font-['Cousine:Regular',sans-serif] leading-[15px] left-[12px] not-italic text-[#90a1b9] text-[10px] text-center top-[-1px] translate-x-[-50%]" data-node-id="1:174">
+                              16
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="1:175">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex gap-px h-[31px] items-start pl-0 pr-[-0.016px] py-0 relative w-full">
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:176">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:177">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:178">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:179">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:180">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:181">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="border-b border-l-0 border-r-0 border-slate-50 border-solid border-t-0 box-border content-stretch flex h-[32px] items-center pb-px pt-0 px-0 relative shrink-0 w-full" data-name="Container" data-node-id="1:182">
+                        <div className="h-[15px] relative shrink-0 w-[24px]" data-name="Container" data-node-id="1:183">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[15px] relative w-[24px]">
+                            <p className="absolute font-['Cousine:Regular',sans-serif] leading-[15px] left-[12px] not-italic text-[#90a1b9] text-[10px] text-center top-[-1px] translate-x-[-50%]" data-node-id="1:184">
+                              17
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="1:185">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex gap-px h-[31px] items-start pl-0 pr-[-0.016px] py-0 relative w-full">
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:186">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:187">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:188">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:189">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:190">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:191">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="border-b border-l-0 border-r-0 border-slate-50 border-solid border-t-0 box-border content-stretch flex h-[32px] items-center pb-px pt-0 px-0 relative shrink-0 w-full" data-name="Container" data-node-id="1:192">
+                        <div className="h-[15px] relative shrink-0 w-[24px]" data-name="Container" data-node-id="1:193">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[15px] relative w-[24px]">
+                            <p className="absolute font-['Cousine:Regular',sans-serif] leading-[15px] left-[12px] not-italic text-[#90a1b9] text-[10px] text-center top-[-1px] translate-x-[-50%]" data-node-id="1:194">
+                              18
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="1:195">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex gap-px h-[31px] items-start pl-0 pr-[-0.016px] py-0 relative w-full">
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:196">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:197">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:198">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:199">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:200">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:201">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="border-b border-l-0 border-r-0 border-slate-50 border-solid border-t-0 box-border content-stretch flex h-[32px] items-center pb-px pt-0 px-0 relative shrink-0 w-full" data-name="Container" data-node-id="1:202">
+                        <div className="h-[15px] relative shrink-0 w-[24px]" data-name="Container" data-node-id="1:203">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[15px] relative w-[24px]">
+                            <p className="absolute font-['Cousine:Regular',sans-serif] leading-[15px] left-[12px] not-italic text-[#90a1b9] text-[10px] text-center top-[-1px] translate-x-[-50%]" data-node-id="1:204">
+                              19
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="1:205">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex gap-px h-[31px] items-start pl-0 pr-[-0.016px] py-0 relative w-full">
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:206">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:207">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:208">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:209">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:210">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:211">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="border-b border-l-0 border-r-0 border-slate-50 border-solid border-t-0 box-border content-stretch flex h-[32px] items-center pb-px pt-0 px-0 relative shrink-0 w-full" data-name="Container" data-node-id="1:212">
+                        <div className="h-[15px] relative shrink-0 w-[24px]" data-name="Container" data-node-id="1:213">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[15px] relative w-[24px]">
+                            <p className="absolute font-['Cousine:Regular',sans-serif] leading-[15px] left-[12px] not-italic text-[#90a1b9] text-[10px] text-center top-[-1px] translate-x-[-50%]" data-node-id="1:214">
+                              20
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="1:215">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex gap-px h-[31px] items-start pl-0 pr-[-0.016px] py-0 relative w-full">
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:216">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:217">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:218">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:219">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:220">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:221">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="border-b border-l-0 border-r-0 border-slate-50 border-solid border-t-0 box-border content-stretch flex h-[32px] items-center pb-px pt-0 px-0 relative shrink-0 w-full" data-name="Container" data-node-id="1:222">
+                        <div className="h-[15px] relative shrink-0 w-[24px]" data-name="Container" data-node-id="1:223">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[15px] relative w-[24px]">
+                            <p className="absolute font-['Cousine:Regular',sans-serif] leading-[15px] left-[12px] not-italic text-[#90a1b9] text-[10px] text-center top-[-1px] translate-x-[-50%]" data-node-id="1:224">
+                              21
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="1:225">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex gap-px h-[31px] items-start pl-0 pr-[-0.016px] py-0 relative w-full">
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:226">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:227">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:228">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:229">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:230">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:231">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="border-b border-l-0 border-r-0 border-slate-50 border-solid border-t-0 box-border content-stretch flex h-[32px] items-center pb-px pt-0 px-0 relative shrink-0 w-full" data-name="Container" data-node-id="1:232">
+                        <div className="h-[15px] relative shrink-0 w-[24px]" data-name="Container" data-node-id="1:233">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[15px] relative w-[24px]">
+                            <p className="absolute font-['Cousine:Regular',sans-serif] leading-[15px] left-[12px] not-italic text-[#90a1b9] text-[10px] text-center top-[-1px] translate-x-[-50%]" data-node-id="1:234">
+                              22
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="1:235">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex gap-px h-[31px] items-start pl-0 pr-[-0.016px] py-0 relative w-full">
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:236">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:237">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:238">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:239">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:240">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:241">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="border-b border-l-0 border-r-0 border-slate-50 border-solid border-t-0 box-border content-stretch flex h-[32px] items-center pb-px pt-0 px-0 relative shrink-0 w-full" data-name="Container" data-node-id="1:242">
+                        <div className="h-[15px] relative shrink-0 w-[24px]" data-name="Container" data-node-id="1:243">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[15px] relative w-[24px]">
+                            <p className="absolute font-['Cousine:Regular',sans-serif] leading-[15px] left-[12px] not-italic text-[#90a1b9] text-[10px] text-center top-[-1px] translate-x-[-50%]" data-node-id="1:244">
+                              23
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="1:245">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex gap-px h-[31px] items-start pl-0 pr-[-0.016px] py-0 relative w-full">
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:246">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:247">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:248">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:249">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:250">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:251">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="border-b border-l-0 border-r-0 border-slate-50 border-solid border-t-0 box-border content-stretch flex h-[32px] items-center pb-px pt-0 px-0 relative shrink-0 w-full" data-name="Container" data-node-id="1:252">
+                        <div className="h-[15px] relative shrink-0 w-[24px]" data-name="Container" data-node-id="1:253">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[15px] relative w-[24px]">
+                            <p className="absolute font-['Cousine:Regular',sans-serif] leading-[15px] left-[12.75px] not-italic text-[#90a1b9] text-[10px] text-center top-[-1px] translate-x-[-50%]" data-node-id="1:254">
+                              0
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="1:255">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex gap-px h-[31px] items-start pl-0 pr-[-0.016px] py-0 relative w-full">
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:256">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:257">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:258">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:259">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:260">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:261">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="border-b border-l-0 border-r-0 border-slate-50 border-solid border-t-0 box-border content-stretch flex h-[32px] items-center pb-px pt-0 px-0 relative shrink-0 w-full" data-name="Container" data-node-id="1:262">
+                        <div className="h-[15px] relative shrink-0 w-[24px]" data-name="Container" data-node-id="1:263">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[15px] relative w-[24px]">
+                            <p className="absolute font-['Cousine:Regular',sans-serif] leading-[15px] left-[12.75px] not-italic text-[#90a1b9] text-[10px] text-center top-[-1px] translate-x-[-50%]" data-node-id="1:264">
+                              1
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="1:265">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex gap-px h-[31px] items-start pl-0 pr-[-0.016px] py-0 relative w-full">
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:266">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:267">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:268">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:269">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:270">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:271">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="border-b border-l-0 border-r-0 border-slate-50 border-solid border-t-0 box-border content-stretch flex h-[32px] items-center pb-px pt-0 px-0 relative shrink-0 w-full" data-name="Container" data-node-id="1:272">
+                        <div className="h-[15px] relative shrink-0 w-[24px]" data-name="Container" data-node-id="1:273">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[15px] relative w-[24px]">
+                            <p className="absolute font-['Cousine:Regular',sans-serif] leading-[15px] left-[12.75px] not-italic text-[#90a1b9] text-[10px] text-center top-[-1px] translate-x-[-50%]" data-node-id="1:274">
+                              2
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="1:275">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex gap-px h-[31px] items-start pl-0 pr-[-0.016px] py-0 relative w-full">
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:276">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:277">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:278">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:279">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:280">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:281">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="border-b border-l-0 border-r-0 border-slate-50 border-solid border-t-0 box-border content-stretch flex h-[32px] items-center pb-px pt-0 px-0 relative shrink-0 w-full" data-name="Container" data-node-id="1:282">
+                        <div className="h-[15px] relative shrink-0 w-[24px]" data-name="Container" data-node-id="1:283">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[15px] relative w-[24px]">
+                            <p className="absolute font-['Cousine:Regular',sans-serif] leading-[15px] left-[12.75px] not-italic text-[#90a1b9] text-[10px] text-center top-[-1px] translate-x-[-50%]" data-node-id="1:284">
+                              3
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="1:285">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex gap-px h-[31px] items-start pl-0 pr-[-0.016px] py-0 relative w-full">
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:286">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:287">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:288">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:289">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:290">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:291">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="border-b border-l-0 border-r-0 border-slate-50 border-solid border-t-0 box-border content-stretch flex h-[32px] items-center pb-px pt-0 px-0 relative shrink-0 w-full" data-name="Container" data-node-id="1:292">
+                        <div className="h-[15px] relative shrink-0 w-[24px]" data-name="Container" data-node-id="1:293">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[15px] relative w-[24px]">
+                            <p className="absolute font-['Cousine:Regular',sans-serif] leading-[15px] left-[12.75px] not-italic text-[#90a1b9] text-[10px] text-center top-[-1px] translate-x-[-50%]" data-node-id="1:294">
+                              4
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex-[1_0_0] h-[31px] min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="1:295">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex gap-px h-[31px] items-start pl-0 pr-[-0.016px] py-0 relative w-full">
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:296">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:297">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:298">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:299">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:300">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                            <div className="bg-[rgba(248,250,252,0.5)] flex-[1_0_0] h-[31px] min-h-px min-w-px relative rounded-[6px] shrink-0" data-name="Container" data-node-id="1:301">
+                              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[31px] w-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="h-[80px] relative shrink-0 w-[448px]" data-name="Container" data-node-id="1:302">
+          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[80px] w-[448px]" />
+        </div>
+      </div>
+      <div className="absolute bg-white box-border content-stretch flex h-[60px] items-center justify-between left-0 px-[16px] py-0 top-0 w-[448px]" data-name="PlannerScreen" data-node-id="1:303">
+        <div className="bg-slate-100 h-[36px] relative rounded-[14px] shrink-0 w-[213.563px]" data-name="Container" data-node-id="1:304">
+          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex h-[36px] items-start pb-0 pt-[4px] px-[4px] relative w-[213.563px]">
+            <div className="bg-white h-[28px] relative rounded-[10px] shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)] shrink-0 w-[44.766px]" data-name="Button" data-node-id="1:305">
+              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex h-[28px] items-start px-[12px] py-[6px] relative w-[44.766px]">
+                <p className="capitalize font-['Arimo:Regular',sans-serif] font-normal leading-[16px] relative shrink-0 text-[#0f172b] text-[12px] text-center" data-node-id="1:306">
+                  day
+                </p>
+              </div>
+            </div>
+            <div className="h-[28px] relative rounded-[10px] shrink-0 w-[54.047px]" data-name="Button" data-node-id="1:307">
+              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex h-[28px] items-start px-[12px] py-[6px] relative w-[54.047px]">
+                <p className="capitalize font-['Arimo:Regular',sans-serif] font-normal leading-[16px] relative shrink-0 text-[#90a1b9] text-[12px] text-center" data-node-id="1:308">
+                  week
+                </p>
+              </div>
+            </div>
+            <div className="flex-[1_0_0] h-[28px] min-h-px min-w-px relative rounded-[10px] shrink-0" data-name="Button" data-node-id="1:309">
+              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex h-[28px] items-start px-[12px] py-[6px] relative w-full">
+                <p className="capitalize flex-[1_0_0] font-['Arimo:Regular',sans-serif] font-normal leading-[16px] min-h-px min-w-px relative shrink-0 text-[#90a1b9] text-[12px] text-center whitespace-pre-wrap" data-node-id="1:310">
+                  month
+                </p>
+              </div>
+            </div>
+            <div className="h-[28px] relative rounded-[10px] shrink-0 w-[46.531px]" data-name="Button" data-node-id="1:311">
+              <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex h-[28px] items-start px-[12px] py-[6px] relative w-[46.531px]">
+                <p className="capitalize font-['Arimo:Regular',sans-serif] font-normal leading-[16px] relative shrink-0 text-[#90a1b9] text-[12px] text-center" data-node-id="1:312">
+                  year
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="relative rounded-[33554400px] shrink-0 size-[36px]" data-name="Button" data-node-id="1:313">
+          <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border content-stretch flex items-center justify-center relative size-[36px]">
+            <div className="relative shrink-0 size-[18px]" data-name="Icon" data-node-id="1:314">
+              <img alt="" className="block max-w-none size-full" src={imgIcon} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+### Content Block 2 (Text)
+SUPER CRITICAL: The generated React+Tailwind code MUST be converted to match the target project's technology stack and styling system.
+1. Analyze the target codebase to identify: technology stack, styling approach, component patterns, and design tokens
+2. Convert React syntax to the target framework/library
+3. Transform all Tailwind classes to the target styling system while preserving exact visual design
+4. Follow the project's existing patterns and conventions
+DO NOT install any Tailwind as a dependency unless the user instructs you to do so.
+
+
+### Content Block 3 (Text)
+Node ids have been added to the code as data attributes, e.g. `data-node-id="1:2"`.
+
+### Content Block 4 (Text)
+Images and SVGs will be stored as constants, e.g. const image = 'https://www.figma.com/api/mcp/asset/550e8400-e29b-41d4-a716-446655440000'. These constants will be used in the code as the source for the image, ex: <img src={image} />. Image assets are stored on a remote server for 7 days and can be fetched using the provided URLs until they expire.
+
+### Content Block 5 (Text)
+IMPORTANT: After you call this tool, you MUST call get_screenshot to get a screenshot of the node for context.
+
+</mcp_external_output>
