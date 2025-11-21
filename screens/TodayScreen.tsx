@@ -135,6 +135,66 @@ export default function TodayScreen() {
   const maxAmountValue = isQuantityTask && selectedSubtask ? (selectedSubtask.assignedAmount || 0) : 100;
   const amountLabel = isQuantityTask ? "Amount Done (problems/pages)" : "Amount Done (%)";
 
+  const handleUndoCompletion = async (subtask: DailySubtask) => {
+    Alert.alert(
+      "Undo Completion",
+      "Are you sure you want to mark this task as incomplete? This will remove the completion record.",
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Undo",
+          style: "destructive",
+          onPress: async () => {
+            const allSubtasks = await getSubtasks();
+            const updatedSubtasks = allSubtasks.map((s) =>
+              s.id === subtask.id
+                ? {
+                    ...s,
+                    completedMinutes: 0,
+                    isCompleted: false,
+                    completionNotes: undefined,
+                    actualAmount: undefined,
+                    actualStartTime: undefined,
+                    actualEndTime: undefined,
+                  }
+                : s
+            );
+
+            await saveSubtasks(updatedSubtasks);
+
+            const records = await getCompletionRecords();
+            const updatedRecords = records.filter((r) => r.subtaskId !== subtask.id);
+            await saveCompletionRecords(updatedRecords);
+
+            const deletedRecord = records.find((r) => r.subtaskId === subtask.id);
+            if (deletedRecord) {
+              const profile = await getUserProfile();
+              const subjectHistory = profile.completionHistory[subtask.subjectId] || {
+                totalTime: 0,
+                totalAmount: 0,
+              };
+
+              const updatedProfile = {
+                ...profile,
+                completionHistory: {
+                  ...profile.completionHistory,
+                  [subtask.subjectId]: {
+                    totalTime: Math.max(0, subjectHistory.totalTime - deletedRecord.timeSpent),
+                    totalAmount: Math.max(0, subjectHistory.totalAmount - deletedRecord.amountDone),
+                  },
+                },
+              };
+
+              await saveUserProfile(updatedProfile);
+            }
+
+            loadData();
+          },
+        },
+      ]
+    );
+  };
+
   const handleSaveCompletion = async () => {
     if (!selectedSubtask) return;
 
@@ -308,11 +368,23 @@ export default function TodayScreen() {
                 </View>
 
                 {subtask.isCompleted ? (
-                  <View style={styles.completedBadge}>
-                    <Feather name="check-circle" size={16} color={theme.success} />
-                    <ThemedText style={[Typography.caption, { color: theme.success, marginLeft: Spacing.xs }]}>
-                      Completed
-                    </ThemedText>
+                  <View style={styles.buttonRow}>
+                    <View style={[styles.completedBadge, { flex: 1 }]}>
+                      <Feather name="check-circle" size={16} color={theme.success} />
+                      <ThemedText style={[Typography.caption, { color: theme.success, marginLeft: Spacing.xs }]}>
+                        Completed
+                      </ThemedText>
+                    </View>
+                    <Pressable
+                      style={[styles.undoButton, { backgroundColor: theme.backgroundSecondary, borderWidth: 1, borderColor: theme.textSecondary }]}
+                      onPress={() => handleUndoCompletion(subtask)}
+                      accessibilityLabel="Undo completion"
+                    >
+                      <Feather name="rotate-ccw" size={16} color={theme.textSecondary} />
+                      <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginLeft: Spacing.xs }]}>
+                        Undo
+                      </ThemedText>
+                    </Pressable>
                   </View>
                 ) : (
                   <View style={styles.buttonRow}>
@@ -614,6 +686,14 @@ const styles = StyleSheet.create({
   completedBadge: {
     flexDirection: "row",
     alignItems: "center",
+    marginTop: Spacing.sm,
+  },
+  undoButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.sm,
+    borderRadius: BorderRadius.sm,
     marginTop: Spacing.sm,
   },
   fab: {
