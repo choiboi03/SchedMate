@@ -337,3 +337,26 @@ export function updateAverageMinutesPerUnit(
   const weight = 0.3;
   return currentAverage * (1 - weight) + newAverage * weight;
 }
+
+export function recalculateAverageMinutesPerUnit(
+  completionRecords: any[]
+): number {
+  if (completionRecords.length === 0) {
+    return 15;
+  }
+
+  const totalTime = completionRecords.reduce(
+    (sum, record) => sum + record.timeSpent,
+    0
+  );
+  const totalAmount = completionRecords.reduce(
+    (sum, record) => sum + record.amountDone,
+    0
+  );
+
+  if (totalAmount === 0) {
+    return 15;
+  }
+
+  return totalTime / totalAmount;
+}

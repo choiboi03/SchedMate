@@ -32,7 +32,7 @@ import {
   saveCompletionRecords,
   getTasks,
 } from "@/utils/storage";
-import { getTodaysSubtasks } from "@/utils/taskDistribution";
+import { getTodaysSubtasks, recalculateAverageMinutesPerUnit } from "@/utils/taskDistribution";
 import { DailySubtask, Subject, CompletionRecord, Task } from "@/types";
 import { getGreeting, formatTime } from "@/utils/dateUtils";
 import { updateAverageMinutesPerUnit } from "@/utils/taskDistribution";
@@ -135,7 +135,62 @@ export default function TodayScreen() {
   const maxAmountValue = isQuantityTask && selectedSubtask ? (selectedSubtask.assignedAmount || 0) : 100;
   const amountLabel = isQuantityTask ? "Amount Done (problems/pages)" : "Amount Done (%)";
 
-  const handleUndoCompletion = async (subtask: DailySubtask) => {
+  const performUndoCompletion = async (subtask: DailySubtask) => {
+    try {
+      const allSubtasks = await getSubtasks();
+      const updatedSubtasks = allSubtasks.map((s) =>
+        s.id === subtask.id
+          ? {
+              ...s,
+              completedMinutes: 0,
+              isCompleted: false,
+              completionNotes: undefined,
+              actualAmount: undefined,
+              actualStartTime: undefined,
+              actualEndTime: undefined,
+            }
+          : s
+      );
+
+      await saveSubtasks(updatedSubtasks);
+
+      const records = await getCompletionRecords();
+      const updatedRecords = records.filter((r) => r.subtaskId !== subtask.id);
+      await saveCompletionRecords(updatedRecords);
+
+      const deletedRecord = records.find((r) => r.subtaskId === subtask.id);
+      if (deletedRecord) {
+        const profile = await getUserProfile();
+        const subjectHistory = profile.completionHistory[subtask.subjectId] || {
+          totalTime: 0,
+          totalAmount: 0,
+        };
+
+        const recalculatedAverage = recalculateAverageMinutesPerUnit(updatedRecords);
+
+        const updatedProfile = {
+          ...profile,
+          averageMinutesPerUnit: recalculatedAverage,
+          completionHistory: {
+            ...profile.completionHistory,
+            [subtask.subjectId]: {
+              totalTime: Math.max(0, subjectHistory.totalTime - deletedRecord.timeSpent),
+              totalAmount: Math.max(0, subjectHistory.totalAmount - deletedRecord.amountDone),
+            },
+          },
+        };
+
+        await saveUserProfile(updatedProfile);
+      }
+
+      await loadData();
+    } catch (error) {
+      console.error("Error undoing completion:", error);
+      Alert.alert("Error", "Failed to undo completion. Please try again.");
+    }
+  };
+
+  const handleUndoCompletion = (subtask: DailySubtask) => {
     Alert.alert(
       "Undo Completion",
       "Are you sure you want to mark this task as incomplete? This will remove the completion record.",
@@ -144,51 +199,8 @@ export default function TodayScreen() {
         {
           text: "Undo",
           style: "destructive",
-          onPress: async () => {
-            const allSubtasks = await getSubtasks();
-            const updatedSubtasks = allSubtasks.map((s) =>
-              s.id === subtask.id
-                ? {
-                    ...s,
-                    completedMinutes: 0,
-                    isCompleted: false,
-                    completionNotes: undefined,
-                    actualAmount: undefined,
-                    actualStartTime: undefined,
-                    actualEndTime: undefined,
-                  }
-                : s
-            );
-
-            await saveSubtasks(updatedSubtasks);
-
-            const records = await getCompletionRecords();
-            const updatedRecords = records.filter((r) => r.subtaskId !== subtask.id);
-            await saveCompletionRecords(updatedRecords);
-
-            const deletedRecord = records.find((r) => r.subtaskId === subtask.id);
-            if (deletedRecord) {
-              const profile = await getUserProfile();
-              const subjectHistory = profile.completionHistory[subtask.subjectId] || {
-                totalTime: 0,
-                totalAmount: 0,
-              };
-
-              const updatedProfile = {
-                ...profile,
-                completionHistory: {
-                  ...profile.completionHistory,
-                  [subtask.subjectId]: {
-                    totalTime: Math.max(0, subjectHistory.totalTime - deletedRecord.timeSpent),
-                    totalAmount: Math.max(0, subjectHistory.totalAmount - deletedRecord.amountDone),
-                  },
-                },
-              };
-
-              await saveUserProfile(updatedProfile);
-            }
-
-            loadData();
+          onPress: () => {
+            performUndoCompletion(subtask);
           },
         },
       ]
