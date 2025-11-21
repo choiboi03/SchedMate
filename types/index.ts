@@ -46,13 +46,22 @@ export interface CompletionRecord {
   createdAt: string;
 }
 
+export interface WeeklySleepSchedule {
+  sunday: { wakeUp: string; sleep: string };
+  monday: { wakeUp: string; sleep: string };
+  tuesday: { wakeUp: string; sleep: string };
+  wednesday: { wakeUp: string; sleep: string };
+  thursday: { wakeUp: string; sleep: string };
+  friday: { wakeUp: string; sleep: string };
+  saturday: { wakeUp: string; sleep: string };
+}
+
 export interface UserProfile {
   name: string;
   avatar: string;
   averageMinutesPerUnit: number;
   completionHistory: { [subjectId: string]: { totalTime: number; totalAmount: number } };
-  wakeUpTime: string;
-  sleepTime: string;
+  weeklySleepSchedule: WeeklySleepSchedule;
 }
 
 export interface FixedSchedule {

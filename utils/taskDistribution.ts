@@ -1,19 +1,24 @@
-import { Task, DailySubtask, FixedSchedule, UserProfile } from "@/types";
+import { Task, DailySubtask, FixedSchedule, UserProfile, WeeklySleepSchedule } from "@/types";
 
 function roundToNearest5(num: number): number {
   return Math.round(num / 5) * 5;
 }
 
+function getDaySchedule(weeklySleepSchedule: WeeklySleepSchedule, dayOfWeek: number): { wakeUp: string; sleep: string } {
+  const days = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"] as const;
+  return weeklySleepSchedule[days[dayOfWeek]];
+}
+
 function calculateDailyFreeTime(
   date: Date,
-  wakeUpTime: string,
-  sleepTime: string,
+  weeklySleepSchedule: WeeklySleepSchedule,
   fixedSchedules: FixedSchedule[]
 ): number {
   const dayOfWeek = date.getDay();
   const daySchedules = fixedSchedules.filter((s) => s.dayOfWeek === dayOfWeek);
   
-  const totalAwakeMinutes = timeToMinutes(sleepTime) - timeToMinutes(wakeUpTime);
+  const { wakeUp, sleep } = getDaySchedule(weeklySleepSchedule, dayOfWeek);
+  const totalAwakeMinutes = timeToMinutes(sleep) - timeToMinutes(wakeUp);
   
   const fixedMinutes = daySchedules.reduce((sum, schedule) => {
     return sum + (timeToMinutes(schedule.endTime) - timeToMinutes(schedule.startTime));
@@ -52,15 +57,15 @@ function getAvailableDays(
 
 function getAvailableTimeSlots(
   date: Date,
-  wakeUpTime: string,
-  sleepTime: string,
+  weeklySleepSchedule: WeeklySleepSchedule,
   fixedSchedules: FixedSchedule[]
 ): { start: string; end: string }[] {
   const dayOfWeek = date.getDay();
   const daySchedules = fixedSchedules.filter((s) => s.dayOfWeek === dayOfWeek);
 
+  const { wakeUp, sleep } = getDaySchedule(weeklySleepSchedule, dayOfWeek);
   const slots: { start: string; end: string }[] = [];
-  let currentTime = wakeUpTime;
+  let currentTime = wakeUp;
 
   daySchedules.sort((a, b) => a.startTime.localeCompare(b.startTime));
 
@@ -71,8 +76,8 @@ function getAvailableTimeSlots(
     currentTime = schedule.endTime;
   }
 
-  if (currentTime < sleepTime) {
-    slots.push({ start: currentTime, end: sleepTime });
+  if (currentTime < sleep) {
+    slots.push({ start: currentTime, end: sleep });
   }
 
   return slots;
@@ -107,8 +112,7 @@ export function distributeTask(
       const dateStr = formatDateToISO(currentDate);
       const freeTime = calculateDailyFreeTime(
         currentDate,
-        userProfile.wakeUpTime,
-        userProfile.sleepTime,
+        userProfile.weeklySleepSchedule,
         fixedSchedules
       );
 
@@ -211,15 +215,14 @@ export function distributeTask(
 export function assignTimeSlotsToSubtasks(
   daySubtasks: DailySubtask[],
   date: Date,
-  wakeUpTime: string,
-  sleepTime: string,
+  weeklySleepSchedule: WeeklySleepSchedule,
   fixedSchedules: FixedSchedule[]
 ): DailySubtask[] {
   if (daySubtasks.length === 0) {
     return [];
   }
 
-  const availableSlots = getAvailableTimeSlots(date, wakeUpTime, sleepTime, fixedSchedules);
+  const availableSlots = getAvailableTimeSlots(date, weeklySleepSchedule, fixedSchedules);
   
   if (availableSlots.length === 0) {
     return daySubtasks.map((st) => ({

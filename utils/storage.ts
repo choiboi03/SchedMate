@@ -72,19 +72,33 @@ export async function saveSubjects(subjects: Subject[]): Promise<void> {
   }
 }
 
+const DEFAULT_SLEEP_SCHEDULE = {
+  sunday: { wakeUp: "09:00", sleep: "22:00" },
+  monday: { wakeUp: "07:00", sleep: "23:00" },
+  tuesday: { wakeUp: "07:00", sleep: "23:00" },
+  wednesday: { wakeUp: "07:00", sleep: "23:00" },
+  thursday: { wakeUp: "07:00", sleep: "23:00" },
+  friday: { wakeUp: "07:00", sleep: "23:00" },
+  saturday: { wakeUp: "09:00", sleep: "22:00" },
+};
+
 export async function getUserProfile(): Promise<UserProfile> {
   try {
     const data = await AsyncStorage.getItem(KEYS.PROFILE);
-    return data
-      ? JSON.parse(data)
-      : {
-          name: "Student",
-          avatar: "book",
-          averageMinutesPerUnit: 10,
-          completionHistory: {},
-          wakeUpTime: "09:00",
-          sleepTime: "22:00",
-        };
+    if (data) {
+      const profile = JSON.parse(data);
+      if (!profile.weeklySleepSchedule) {
+        profile.weeklySleepSchedule = DEFAULT_SLEEP_SCHEDULE;
+      }
+      return profile;
+    }
+    return {
+      name: "Student",
+      avatar: "book",
+      averageMinutesPerUnit: 10,
+      completionHistory: {},
+      weeklySleepSchedule: DEFAULT_SLEEP_SCHEDULE,
+    };
   } catch (error) {
     console.error("Error loading profile:", error);
     return {
@@ -92,8 +106,7 @@ export async function getUserProfile(): Promise<UserProfile> {
       avatar: "book",
       averageMinutesPerUnit: 10,
       completionHistory: {},
-      wakeUpTime: "09:00",
-      sleepTime: "22:00",
+      weeklySleepSchedule: DEFAULT_SLEEP_SCHEDULE,
     };
   }
 }

@@ -107,14 +107,23 @@ export default function PlannerScreen() {
   const dailyScheduledSubtasks = useMemo(() => {
     const todayStr = formatDateToISO(selectedDate);
     const daySubtasksOnly = subtasks.filter((s) => s.date === todayStr);
-    const wakeUpTime = userProfile?.wakeUpTime || "09:00";
-    const sleepTime = userProfile?.sleepTime || "22:00";
+    
+    const defaultSchedule = {
+      sunday: { wakeUp: "09:00", sleep: "22:00" },
+      monday: { wakeUp: "07:00", sleep: "23:00" },
+      tuesday: { wakeUp: "07:00", sleep: "23:00" },
+      wednesday: { wakeUp: "07:00", sleep: "23:00" },
+      thursday: { wakeUp: "07:00", sleep: "23:00" },
+      friday: { wakeUp: "07:00", sleep: "23:00" },
+      saturday: { wakeUp: "09:00", sleep: "22:00" },
+    };
+    
+    const weeklySleepSchedule = userProfile?.weeklySleepSchedule || defaultSchedule;
     
     return assignTimeSlotsToSubtasks(
       daySubtasksOnly,
       selectedDate,
-      wakeUpTime,
-      sleepTime,
+      weeklySleepSchedule,
       fixedSchedules
     );
   }, [selectedDate, subtasks, userProfile, fixedSchedules]);
