@@ -33,7 +33,7 @@ export function TimelineView({ subtasks, subjects, fixedSchedules = [], selected
   };
 
   const formatHour = (hour: number): string => {
-    const h = Math.floor(hour);
+    const h = Math.floor(hour) % 24;
     return h.toString().padStart(2, '0');
   };
 
@@ -72,21 +72,6 @@ export function TimelineView({ subtasks, subjects, fixedSchedules = [], selected
   }, [subtasks, dayFixedSchedules, subjects, theme.primary]);
 
   const { startHour, endHour, tasksWithLanes, fixedScheduleItems } = useMemo(() => {
-    if (timeItems.length === 0) {
-      return {
-        startHour: 9,
-        endHour: 22,
-        tasksWithLanes: [],
-        fixedScheduleItems: [],
-      };
-    }
-
-    const minStart = Math.min(...timeItems.map((i) => i.start));
-    const maxEnd = Math.max(...timeItems.map((i) => i.end));
-
-    const start = Math.max(0, Math.floor(minStart - 0.5));
-    const end = Math.min(24, Math.ceil(maxEnd + 0.5));
-
     const tasks = timeItems.filter((item) => item.type === "task");
     const fixed = timeItems.filter((item) => item.type === "fixed");
 
@@ -113,8 +98,8 @@ export function TimelineView({ subtasks, subjects, fixedSchedules = [], selected
     });
 
     return {
-      startHour: start,
-      endHour: end,
+      startHour: 5,
+      endHour: 29,
       tasksWithLanes: tasksWithOverlaps,
       fixedScheduleItems: fixed,
     };
