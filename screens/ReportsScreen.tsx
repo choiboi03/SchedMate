@@ -6,8 +6,8 @@ import { ThemedText } from "@/components/ThemedText";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius, Typography } from "@/constants/theme";
-import { getSubtasks, getSubjects } from "@/utils/storage";
-import { DailySubtask, Subject } from "@/types";
+import { getSubtasks, getSubjects, getUserProfile } from "@/utils/storage";
+import { DailySubtask, Subject, UserProfile } from "@/types";
 import { getStartOfWeek, getEndOfWeek, getStartOfMonth, getEndOfMonth, formatTime } from "@/utils/dateUtils";
 import { calculateWeeklyReport, calculateMonthlyReport } from "@/utils/analytics";
 
@@ -16,12 +16,15 @@ export default function ReportsScreen() {
   const [period, setPeriod] = useState<"week" | "month">("week");
   const [subtasks, setSubtasks] = useState<DailySubtask[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
 
   const loadData = async () => {
     const allSubtasks = await getSubtasks();
     setSubtasks(allSubtasks);
     const loadedSubjects = await getSubjects();
     setSubjects(loadedSubjects);
+    const profile = await getUserProfile();
+    setUserProfile(profile);
   };
 
   useFocusEffect(
@@ -148,6 +151,42 @@ export default function ReportsScreen() {
               </View>
             );
           })}
+        </View>
+      )}
+
+      {userProfile && Object.keys(userProfile.completionHistory).length > 0 && (
+        <View style={[styles.card, { backgroundColor: theme.backgroundDefault }]}>
+          <View style={styles.cardHeader}>
+            <Feather name="activity" size={20} color={theme.primary} />
+            <ThemedText style={[Typography.title, { color: theme.text, marginLeft: Spacing.sm }]}>
+              Average Time Per Problem
+            </ThemedText>
+          </View>
+          {Object.entries(userProfile.completionHistory)
+            .filter(([_, data]) => data.totalAmount > 0)
+            .map(([subjectId, data]) => {
+              const subject = getSubjectById(subjectId);
+              const avgMinutes = data.totalTime / data.totalAmount;
+
+              return (
+                <View key={subjectId} style={styles.subjectRow}>
+                  <View style={styles.subjectInfo}>
+                    <View style={[styles.subjectDot, { backgroundColor: subject?.color }]} />
+                    <ThemedText style={[Typography.body, { color: theme.text }]}>
+                      {subject?.name || "Unknown"}
+                    </ThemedText>
+                  </View>
+                  <View style={styles.subjectStats}>
+                    <ThemedText style={[Typography.body, { color: theme.text }]}>
+                      {avgMinutes.toFixed(1)} min/problem
+                    </ThemedText>
+                    <ThemedText style={[Typography.caption, { color: theme.textSecondary }]}>
+                      {data.totalAmount} problems
+                    </ThemedText>
+                  </View>
+                </View>
+              );
+            })}
         </View>
       )}
 
