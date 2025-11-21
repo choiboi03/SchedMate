@@ -10,7 +10,7 @@ import {
   Platform,
   ScrollView,
 } from "react-native";
-import { useFocusEffect } from "@react-navigation/native";
+import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { Feather } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import DateTimePicker from "@react-native-community/datetimepicker";
@@ -37,6 +37,7 @@ import { updateAverageMinutesPerUnit } from "@/utils/taskDistribution";
 
 export default function TodayScreen() {
   const { theme } = useTheme();
+  const navigation = useNavigation();
   const [subtasks, setSubtasks] = useState<DailySubtask[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -93,6 +94,13 @@ export default function TodayScreen() {
     
     setNotes("");
     setCompletionModalVisible(true);
+  };
+
+  const handleEditPress = (subtask: DailySubtask) => {
+    const task = tasks.find((t) => t.id === subtask.taskId);
+    if (task) {
+      (navigation as any).navigate("AddTask", { editTask: task });
+    }
   };
 
   const handleUploadPhoto = async () => {
@@ -305,12 +313,22 @@ export default function TodayScreen() {
                     </ThemedText>
                   </View>
                 ) : (
-                  <Button
-                    onPress={() => handleCompletePress(subtask)}
-                    style={styles.completeButton}
-                  >
-                    Complete
-                  </Button>
+                  <View style={styles.buttonRow}>
+                    <Pressable
+                      style={[styles.splitButton, styles.completeButtonLeft, { backgroundColor: theme.primary }]}
+                      onPress={() => handleCompletePress(subtask)}
+                    >
+                      <ThemedText style={[Typography.body, { color: "#FFFFFF", fontWeight: "600" }]}>
+                        Complete
+                      </ThemedText>
+                    </Pressable>
+                    <Pressable
+                      style={[styles.splitButton, styles.editButtonRight, { backgroundColor: theme.backgroundSecondary, borderWidth: 1, borderColor: theme.primary }]}
+                      onPress={() => handleEditPress(subtask)}
+                    >
+                      <Feather name="edit-2" size={18} color={theme.primary} />
+                    </Pressable>
+                  </View>
                 )}
               </Pressable>
             );
@@ -564,6 +582,30 @@ const styles = StyleSheet.create({
   },
   completeButton: {
     marginTop: Spacing.sm,
+  },
+  buttonRow: {
+    flexDirection: "row",
+    gap: Spacing.sm,
+    marginTop: Spacing.sm,
+  },
+  splitButton: {
+    height: Spacing.buttonHeight,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  completeButtonLeft: {
+    flex: 1,
+    borderTopLeftRadius: BorderRadius.sm,
+    borderBottomLeftRadius: BorderRadius.sm,
+    borderTopRightRadius: BorderRadius.sm,
+    borderBottomRightRadius: BorderRadius.sm,
+  },
+  editButtonRight: {
+    width: 56,
+    borderTopLeftRadius: BorderRadius.sm,
+    borderBottomLeftRadius: BorderRadius.sm,
+    borderTopRightRadius: BorderRadius.sm,
+    borderBottomRightRadius: BorderRadius.sm,
   },
   completedBadge: {
     flexDirection: "row",
