@@ -166,7 +166,7 @@ export default function PlannerScreen() {
         <View style={styles.dailyContent}>
           <View style={styles.timersSection}>
             <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.lg, fontSize: 11, fontWeight: "600", letterSpacing: 0.5 }]}>
-              TIMERS
+              TO DO
             </ThemedText>
             {Object.entries(subjectGroups).map(([name, data]) => (
               <View key={name} style={styles.timerItem}>
