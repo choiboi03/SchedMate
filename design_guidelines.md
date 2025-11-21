@@ -1,4 +1,4 @@
-# StudyFlow Design Guidelines
+# SchedMate Design Guidelines
 
 ## Architecture Decisions
 

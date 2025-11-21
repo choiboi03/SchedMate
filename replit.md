@@ -1,8 +1,8 @@
-# StudyFlow - Smart Study Planner
+# SchedMate - Smart Study Planner
 
 ## Overview
 
-StudyFlow is a React Native mobile application built with Expo that helps students manage and distribute study tasks across their schedule. The app uses a rule-based task distribution algorithm to automatically break down study goals into daily subtasks, considering user preferences like available study days and fixed schedules. It provides a comprehensive planning interface with daily, weekly, monthly, and yearly views, along with analytics to track study progress across different subjects.
+SchedMate is a React Native mobile application built with Expo that helps students manage and distribute study tasks across their schedule. The app uses a rule-based task distribution algorithm to automatically break down study goals into daily subtasks, considering user preferences like available study days and fixed schedules. It provides a comprehensive planning interface with daily, weekly, monthly, and yearly views, along with analytics to track study progress across different subjects.
 
 ## Recent Changes
 

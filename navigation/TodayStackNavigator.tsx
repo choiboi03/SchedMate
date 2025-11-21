@@ -35,7 +35,7 @@ export default function TodayStackNavigator() {
         name="Today"
         component={TodayScreen}
         options={{
-          headerTitle: () => <HeaderTitle title="StudyFlow" />,
+          headerTitle: () => <HeaderTitle title="SchedMate" />,
         }}
       />
     </Stack.Navigator>
