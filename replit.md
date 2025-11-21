@@ -6,6 +6,13 @@ StudyFlow is a React Native mobile application built with Expo that helps studen
 
 ## Recent Changes
 
+**November 21, 2025 - 24-Hour Timeline & Task Editing**
+- Extended TimelineView to display full 24-hour day (05:00 → 04:00 next day) instead of limited 08:00-20:00 window
+- Implemented modulo-24 hour formatting (hour 25 → "01", hour 29 → "05") for seamless day boundary display
+- Made Planner Daily view TO DO section interactive: clicking any subject opens Edit Task modal
+- Added navigation support to PlannerScreen for task editing from any scheduled date
+- Fixed task editing accessibility: users can now edit tasks scheduled for future dates (not just today)
+
 **November 20, 2025 - Weighted Free-Time Distribution & Enhanced Navigation**
 - Implemented weighted free-time distribution algorithm: tasks allocated proportionally based on each day's available time
 - Added wakeUpTime/sleepTime fields to UserProfile (default 09:00-22:00) for personalized scheduling
