@@ -1,7 +1,7 @@
 import { Task, DailySubtask, FixedSchedule, UserProfile, WeeklySleepSchedule } from "@/types";
 
-function roundToNearest5(num: number): number {
-  return Math.round(num / 5) * 5;
+function roundToNearest1(num: number): number {
+  return Math.round(num);
 }
 
 function getDaySchedule(weeklySleepSchedule: WeeklySleepSchedule, dayOfWeek: number): { wakeUp: string; sleep: string } {
@@ -164,7 +164,7 @@ export function distributeTask(
   });
 
   subtasks.forEach((st) => {
-    st.assignedMinutes = roundToNearest5(st.assignedMinutes);
+    st.assignedMinutes = roundToNearest1(st.assignedMinutes);
     const maxFreeTime = dailyFreeTime.get(st.date) || 0;
     st.assignedMinutes = Math.min(st.assignedMinutes, maxFreeTime);
   });
@@ -186,7 +186,7 @@ export function distributeTask(
         if (difference === 0) break;
         const maxFreeTime = dailyFreeTime.get(subtask.date) || 0;
         const availableSpace = maxFreeTime - subtask.assignedMinutes;
-        const increment = Math.min(difference, 5, availableSpace);
+        const increment = Math.min(difference, 1, availableSpace);
         if (increment > 0) {
           subtask.assignedMinutes += increment;
           difference -= increment;
@@ -195,7 +195,7 @@ export function distributeTask(
       }
     } else {
       for (let i = subtasks.length - 1; i >= 0 && difference < 0; i--) {
-        const decrement = Math.min(Math.abs(difference), subtasks[i].assignedMinutes, 5);
+        const decrement = Math.min(Math.abs(difference), subtasks[i].assignedMinutes, 1);
         if (decrement > 0) {
           subtasks[i].assignedMinutes -= decrement;
           difference += decrement;
