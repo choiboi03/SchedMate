@@ -71,49 +71,52 @@ export function TimelineView({ subtasks, subjects, fixedSchedules = [], selected
     return items;
   }, [subtasks, dayFixedSchedules, subjects, theme.primary]);
 
-  const { startHour, endHour, itemsWithLanes } = useMemo(() => {
+  const { startHour, endHour, tasksWithLanes, fixedScheduleItems } = useMemo(() => {
     if (timeItems.length === 0) {
       return {
         startHour: 9,
         endHour: 22,
-        itemsWithLanes: [],
+        tasksWithLanes: [],
+        fixedScheduleItems: [],
       };
     }
 
     const minStart = Math.min(...timeItems.map((i) => i.start));
     const maxEnd = Math.max(...timeItems.map((i) => i.end));
 
-    const start = Math.floor(Math.max(5, minStart - 0.5));
-    const end = Math.ceil(Math.min(23, maxEnd + 0.5));
+    const start = Math.max(0, Math.floor(minStart - 0.5));
+    const end = Math.min(24, Math.ceil(maxEnd + 0.5));
 
-    const sortedItems = [...timeItems].sort((a, b) => a.start - b.start || a.end - b.end);
-    const lanes: { end: number }[] = [];
-    const itemLanes = sortedItems.map((item) => {
-      let laneIndex = lanes.findIndex((lane) => lane.end <= item.start);
-      
-      if (laneIndex === -1) {
-        laneIndex = lanes.length;
-        lanes.push({ end: item.end });
-      } else {
-        lanes[laneIndex].end = item.end;
-      }
+    const tasks = timeItems.filter((item) => item.type === "task");
+    const fixed = timeItems.filter((item) => item.type === "fixed");
+
+    const sortedTasks = [...tasks].sort((a, b) => a.start - b.start || a.end - b.end);
+    
+    const tasksWithOverlaps = sortedTasks.map((task) => {
+      const overlappingTasks = sortedTasks.filter(
+        (other) =>
+          other.id !== task.id &&
+          !(other.end <= task.start || other.start >= task.end)
+      );
+
+      const allOverlapping = [task, ...overlappingTasks].sort(
+        (a, b) => a.start - b.start || a.end - b.end
+      );
+      const laneIndex = allOverlapping.findIndex((t) => t.id === task.id);
+      const totalLanes = allOverlapping.length;
 
       return {
-        ...item,
+        ...task,
         lane: laneIndex,
-        totalLanes: 0,
+        totalLanes,
       };
-    });
-
-    const maxLanes = lanes.length;
-    itemLanes.forEach((item) => {
-      item.totalLanes = maxLanes;
     });
 
     return {
       startHour: start,
       endHour: end,
-      itemsWithLanes: itemLanes,
+      tasksWithLanes: tasksWithOverlaps,
+      fixedScheduleItems: fixed,
     };
   }, [timeItems]);
 
@@ -137,14 +140,36 @@ export function TimelineView({ subtasks, subjects, fixedSchedules = [], selected
         </View>
 
         <View style={styles.barsContainer}>
-          {itemsWithLanes.map((item) => {
+          {fixedScheduleItems.map((item) => {
+            const topPosition = (item.start - startHour) * HOUR_HEIGHT;
+            const barHeight = (item.end - item.start) * HOUR_HEIGHT;
+
+            return (
+              <View
+                key={item.id}
+                style={[
+                  styles.timeBar,
+                  {
+                    top: topPosition,
+                    height: barHeight,
+                    left: 0,
+                    width: "100%",
+                    backgroundColor: item.color,
+                    opacity: 0.3,
+                    zIndex: 1,
+                  },
+                ]}
+              />
+            );
+          })}
+
+          {tasksWithLanes.map((item) => {
             const topPosition = (item.start - startHour) * HOUR_HEIGHT;
             const barHeight = (item.end - item.start) * HOUR_HEIGHT;
             const laneWidth = item.totalLanes > 0 ? 100 / item.totalLanes : 100;
             const leftOffset = item.lane * laneWidth;
 
-            const isFixed = item.type === "fixed";
-            const opacity = isFixed ? 0.3 : item.isCompleted ? 0.7 : 0.5;
+            const opacity = item.isCompleted ? 0.7 : 0.5;
 
             return (
               <View
@@ -158,7 +183,7 @@ export function TimelineView({ subtasks, subjects, fixedSchedules = [], selected
                     width: `${laneWidth}%`,
                     backgroundColor: item.color,
                     opacity,
-                    zIndex: isFixed ? 1 : 2,
+                    zIndex: 2,
                     paddingHorizontal: item.totalLanes > 2 ? Spacing.xs : Spacing.sm,
                   },
                 ]}
