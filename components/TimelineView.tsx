@@ -1,5 +1,6 @@
 import React from "react";
 import { View, StyleSheet, ScrollView } from "react-native";
+import { Feather } from "@expo/vector-icons";
 import { ThemedText } from "./ThemedText";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, Typography } from "@/constants/theme";
@@ -34,17 +35,29 @@ export function TimelineView({ subtasks, subjects, fixedSchedules = [], selected
     ...subtasks.filter(s => s.startTime && s.endTime).map(s => ({ start: parseTime(s.startTime!), end: parseTime(s.endTime!) }))
   ];
 
-  const earlyItems = allItems.filter(item => item.start < START_HOUR).length;
-  const lateItems = allItems.filter(item => item.end > END_HOUR).length;
+  const earlyItemsData = allItems.filter(item => item.start < START_HOUR);
+  const lateItemsData = allItems.filter(item => item.end > END_HOUR);
   
-  const hours = Array.from({ length: END_HOUR - START_HOUR }, (_, i) => i + START_HOUR);
+  const earlyItems = earlyItemsData.length;
+  const lateItems = lateItemsData.length;
+  
+  const earliestTime = earlyItems > 0 ? Math.min(...earlyItemsData.map(i => i.start)) : START_HOUR;
+  const latestTime = lateItems > 0 ? Math.max(...lateItemsData.map(i => i.end)) : END_HOUR;
+  
+  const formatHour = (hour: number): string => {
+    const h = Math.floor(hour);
+    const m = Math.round((hour - h) * 60);
+    return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}`;
+  };
+  
+  const hours = Array.from({ length: END_HOUR - START_HOUR + 1 }, (_, i) => i + START_HOUR);
 
   return (
     <View style={styles.container}>
       {earlyItems > 0 && (
         <View style={styles.overflowBadge}>
           <ThemedText style={[Typography.caption, { color: theme.textSecondary, fontSize: 10 }]}>
-            {earlyItems} task{earlyItems > 1 ? 's' : ''} before {START_HOUR}:00
+            {earlyItems} task{earlyItems > 1 ? 's' : ''} hidden ({formatHour(earliestTime)}-{formatHour(START_HOUR)})
           </ThemedText>
         </View>
       )}
@@ -80,6 +93,9 @@ export function TimelineView({ subtasks, subjects, fixedSchedules = [], selected
             const clampedStart = Math.max(startHour, START_HOUR);
             const clampedEnd = Math.min(endHour, END_HOUR);
             const duration = clampedEnd - clampedStart;
+            
+            const isClippedTop = startHour < START_HOUR;
+            const isClippedBottom = endHour > END_HOUR;
 
             return (
               <View
@@ -93,7 +109,18 @@ export function TimelineView({ subtasks, subjects, fixedSchedules = [], selected
                     zIndex: 1,
                   },
                 ]}
-              />
+              >
+                {isClippedTop && (
+                  <View style={styles.clipIndicator}>
+                    <Feather name="chevron-up" size={12} color="#9E9E9E" />
+                  </View>
+                )}
+                {isClippedBottom && (
+                  <View style={[styles.clipIndicator, { bottom: 0, top: undefined }]}>
+                    <Feather name="chevron-down" size={12} color="#9E9E9E" />
+                  </View>
+                )}
+              </View>
             );
           })}
 
@@ -110,6 +137,8 @@ export function TimelineView({ subtasks, subjects, fixedSchedules = [], selected
               const clampedEnd = Math.min(endHour, END_HOUR);
               const duration = clampedEnd - clampedStart;
               
+              const isClippedTop = startHour < START_HOUR;
+              const isClippedBottom = endHour > END_HOUR;
               const isCompleted = subtask.isCompleted && subtask.actualStartTime && subtask.actualEndTime;
 
               return (
@@ -127,7 +156,18 @@ export function TimelineView({ subtasks, subjects, fixedSchedules = [], selected
                       zIndex: 2,
                     },
                   ]}
-                />
+                >
+                  {isClippedTop && (
+                    <View style={styles.clipIndicator}>
+                      <Feather name="chevron-up" size={12} color={subject?.color || theme.primary} />
+                    </View>
+                  )}
+                  {isClippedBottom && (
+                    <View style={[styles.clipIndicator, { bottom: 0, top: undefined }]}>
+                      <Feather name="chevron-down" size={12} color={subject?.color || theme.primary} />
+                    </View>
+                  )}
+                </View>
               );
             })}
         </View>
@@ -135,7 +175,7 @@ export function TimelineView({ subtasks, subjects, fixedSchedules = [], selected
       {lateItems > 0 && (
         <View style={styles.overflowBadge}>
           <ThemedText style={[Typography.caption, { color: theme.textSecondary, fontSize: 10 }]}>
-            {lateItems} task{lateItems > 1 ? 's' : ''} after {END_HOUR}:00
+            {lateItems} task{lateItems > 1 ? 's' : ''} hidden ({formatHour(END_HOUR)}-{formatHour(latestTime)})
           </ThemedText>
         </View>
       )}
@@ -198,5 +238,15 @@ const styles = StyleSheet.create({
     marginVertical: Spacing.xs,
     borderWidth: 1,
     borderColor: "#E2E8F0",
+  },
+  clipIndicator: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    alignItems: "center",
+    justifyContent: "center",
+    height: 16,
+    zIndex: 3,
   },
 });
