@@ -11,9 +11,11 @@ import {
   ScrollView,
 } from "react-native";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
+import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Feather } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import DateTimePicker from "@react-native-community/datetimepicker";
+import type { RootStackParamList } from "@/navigation/RootNavigator";
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
@@ -37,7 +39,7 @@ import { updateAverageMinutesPerUnit } from "@/utils/taskDistribution";
 
 export default function TodayScreen() {
   const { theme } = useTheme();
-  const navigation = useNavigation();
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const [subtasks, setSubtasks] = useState<DailySubtask[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -99,7 +101,7 @@ export default function TodayScreen() {
   const handleEditPress = (subtask: DailySubtask) => {
     const task = tasks.find((t) => t.id === subtask.taskId);
     if (task) {
-      (navigation as any).navigate("AddTaskModal", { editTask: task });
+      navigation.navigate("AddTaskModal", { editTask: task });
     }
   };
 
@@ -317,6 +319,7 @@ export default function TodayScreen() {
                     <Pressable
                       style={[styles.splitButton, styles.completeButtonLeft, { backgroundColor: theme.primary }]}
                       onPress={() => handleCompletePress(subtask)}
+                      accessibilityLabel="Complete task"
                     >
                       <ThemedText style={[Typography.body, { color: "#FFFFFF", fontWeight: "600" }]}>
                         Complete
@@ -325,6 +328,7 @@ export default function TodayScreen() {
                     <Pressable
                       style={[styles.splitButton, styles.editButtonRight, { backgroundColor: theme.backgroundSecondary, borderWidth: 1, borderColor: theme.primary }]}
                       onPress={() => handleEditPress(subtask)}
+                      accessibilityLabel="Edit task"
                     >
                       <Feather name="edit-2" size={18} color={theme.primary} />
                     </Pressable>

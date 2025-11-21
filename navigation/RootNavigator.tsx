@@ -18,10 +18,11 @@ export default function RootNavigator() {
       <Stack.Screen
         name="AddTaskModal"
         component={AddTaskScreen}
+        initialParams={{ editTask: undefined }}
         options={({ route }) => ({
           presentation: "modal",
           headerShown: true,
-          headerTitle: (route.params as any)?.editTask ? "Edit Task" : "New Task",
+          headerTitle: route.params?.editTask ? "Edit Task" : "New Task",
           headerLeft: () => null,
         })}
       />

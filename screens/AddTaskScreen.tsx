@@ -9,8 +9,11 @@ import {
   Alert,
 } from "react-native";
 import { useNavigation, useRoute } from "@react-navigation/native";
+import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import type { RouteProp } from "@react-navigation/native";
 import { Feather } from "@expo/vector-icons";
 import DateTimePicker from "@react-native-community/datetimepicker";
+import type { RootStackParamList } from "@/navigation/RootNavigator";
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 import { Button } from "@/components/Button";
@@ -33,11 +36,11 @@ const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
 
 export default function AddTaskScreen() {
   const { theme } = useTheme();
-  const navigation = useNavigation();
-  const route = useRoute();
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const route = useRoute<RouteProp<RootStackParamList, "AddTaskModal">>();
   const insets = useSafeAreaInsets();
 
-  const editTask = (route.params as any)?.editTask as Task | undefined;
+  const editTask = route.params?.editTask;
   const isEditMode = !!editTask;
 
   const [subjects, setSubjects] = useState<Subject[]>([]);
@@ -52,17 +55,18 @@ export default function AddTaskScreen() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
-    loadSubjects();
-    if (editTask) {
-      loadEditData();
-    }
+    loadData();
   }, []);
 
   useEffect(() => {
     if (isEditMode) {
-      (navigation as any).setOptions({
+      navigation.setOptions({
         headerRight: () => (
-          <Pressable onPress={handleDeleteTask} style={{ marginRight: Spacing.md }}>
+          <Pressable 
+            onPress={handleDeleteTask} 
+            style={{ marginRight: Spacing.md }}
+            accessibilityLabel="Delete task"
+          >
             <Feather name="trash-2" size={22} color={theme.error || "#FF3B30"} />
           </Pressable>
         ),
@@ -70,27 +74,24 @@ export default function AddTaskScreen() {
     }
   }, [isEditMode, navigation, theme]);
 
-  const loadSubjects = async () => {
+  const loadData = async () => {
     const loadedSubjects = await getSubjects();
     setSubjects(loadedSubjects);
-    if (loadedSubjects.length > 0 && !isEditMode) {
+    
+    if (editTask && loadedSubjects.length > 0) {
+      setSelectedSubjectId(editTask.subjectId);
+      setAmountType(editTask.amountType);
+      if (editTask.amountType === "quantity" && editTask.totalAmount) {
+        setAmount(String(editTask.totalAmount));
+      } else {
+        setAmount(String(editTask.totalMinutes));
+      }
+      setStartDate(new Date(editTask.startDate));
+      setEndDate(new Date(editTask.endDate));
+      setSelectedWeekdays(editTask.selectedWeekdays);
+    } else if (loadedSubjects.length > 0 && !isEditMode) {
       setSelectedSubjectId(loadedSubjects[0].id);
     }
-  };
-
-  const loadEditData = () => {
-    if (!editTask) return;
-    
-    setSelectedSubjectId(editTask.subjectId);
-    setAmountType(editTask.amountType);
-    if (editTask.amountType === "quantity" && editTask.totalAmount) {
-      setAmount(String(editTask.totalAmount));
-    } else {
-      setAmount(String(editTask.totalMinutes));
-    }
-    setStartDate(new Date(editTask.startDate));
-    setEndDate(new Date(editTask.endDate));
-    setSelectedWeekdays(editTask.selectedWeekdays);
   };
 
   const handleDeleteTask = async () => {
@@ -105,15 +106,19 @@ export default function AddTaskScreen() {
           text: "삭제",
           style: "destructive",
           onPress: async () => {
-            const tasks = await getTasks();
-            const updatedTasks = tasks.filter((t) => t.id !== editTask.id);
-            await saveTasks(updatedTasks);
+            try {
+              const tasks = await getTasks();
+              const updatedTasks = tasks.filter((t) => t.id !== editTask.id);
+              await saveTasks(updatedTasks);
 
-            const allSubtasks = await getSubtasks();
-            const updatedSubtasks = allSubtasks.filter((s) => s.taskId !== editTask.id);
-            await saveSubtasks(updatedSubtasks);
+              const allSubtasks = await getSubtasks();
+              const updatedSubtasks = allSubtasks.filter((s) => s.taskId !== editTask.id);
+              await saveSubtasks(updatedSubtasks);
 
-            navigation.goBack();
+              navigation.goBack();
+            } catch (error) {
+              Alert.alert("오류", "과제 삭제 중 문제가 발생했습니다. 다시 시도해 주세요.");
+            }
           },
         },
       ]
@@ -202,30 +207,39 @@ export default function AddTaskScreen() {
             {
               text: "저장",
               onPress: async () => {
-                const tasks = await getTasks();
-                const updatedTasks = isEditMode && editTask
-                  ? tasks.map((t) => (t.id === editTask.id ? newTask : t))
-                  : [...tasks, newTask];
-                await saveTasks(updatedTasks);
-                await saveSubtasks([...existingSubtasks, ...newSubtasks]);
-                navigation.goBack();
+                try {
+                  const tasks = await getTasks();
+                  const updatedTasks = isEditMode && editTask
+                    ? tasks.map((t) => (t.id === editTask.id ? newTask : t))
+                    : [...tasks, newTask];
+                  await saveTasks(updatedTasks);
+                  await saveSubtasks([...existingSubtasks, ...newSubtasks]);
+                  navigation.goBack();
+                } catch (error) {
+                  Alert.alert("오류", "과제 저장 중 문제가 발생했습니다. 다시 시도해 주세요.");
+                }
               },
             },
           ]
         );
       } else {
-        const tasks = await getTasks();
-        const updatedTasks = isEditMode && editTask
-          ? tasks.map((t) => (t.id === editTask.id ? newTask : t))
-          : [...tasks, newTask];
-        await saveTasks(updatedTasks);
-        await saveSubtasks([...existingSubtasks, ...newSubtasks]);
-        setIsSubmitting(false);
-        navigation.goBack();
+        try {
+          const tasks = await getTasks();
+          const updatedTasks = isEditMode && editTask
+            ? tasks.map((t) => (t.id === editTask.id ? newTask : t))
+            : [...tasks, newTask];
+          await saveTasks(updatedTasks);
+          await saveSubtasks([...existingSubtasks, ...newSubtasks]);
+          navigation.goBack();
+        } catch (error) {
+          Alert.alert("오류", "과제 저장 중 문제가 발생했습니다. 다시 시도해 주세요.");
+        } finally {
+          setIsSubmitting(false);
+        }
       }
     } catch (error) {
       setIsSubmitting(false);
-      throw error;
+      Alert.alert("오류", "과제 처리 중 문제가 발생했습니다. 다시 시도해 주세요.");
     }
   };
 
