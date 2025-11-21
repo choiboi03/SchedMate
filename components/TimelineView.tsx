@@ -154,7 +154,7 @@ export function TimelineView({ subtasks, subjects, fixedSchedules = [], selected
             const laneWidth = item.totalLanes > 0 ? 100 / item.totalLanes : 100;
             const leftOffset = item.lane * laneWidth;
 
-            const opacity = item.isCompleted ? 0.7 : 0.5;
+            const isCompleted = item.isCompleted;
 
             return (
               <View
@@ -166,8 +166,10 @@ export function TimelineView({ subtasks, subjects, fixedSchedules = [], selected
                     height: barHeight,
                     left: `${leftOffset}%`,
                     width: `${laneWidth}%`,
-                    backgroundColor: item.color,
-                    opacity,
+                    backgroundColor: isCompleted ? item.color : "transparent",
+                    opacity: isCompleted ? 0.7 : 1,
+                    borderWidth: isCompleted ? 0 : 2,
+                    borderColor: isCompleted ? "transparent" : item.color,
                     zIndex: 2,
                     paddingHorizontal: item.totalLanes > 2 ? Spacing.xs : Spacing.sm,
                   },
@@ -178,7 +180,7 @@ export function TimelineView({ subtasks, subjects, fixedSchedules = [], selected
                     style={[
                       Typography.caption,
                       {
-                        color: "#FFFFFF",
+                        color: isCompleted ? "#FFFFFF" : item.color,
                         fontSize: item.totalLanes > 2 ? 9 : 11,
                         fontWeight: "600",
                         textAlign: "center",
