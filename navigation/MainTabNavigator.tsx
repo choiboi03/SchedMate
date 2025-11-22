@@ -52,7 +52,7 @@ export default function MainTabNavigator() {
         name="TodayTab"
         component={TodayStackNavigator}
         options={{
-          title: "Home",
+          title: "홈",
           tabBarIcon: ({ color, size }) => (
             <Feather name="home" size={size} color={color} />
           ),
@@ -62,7 +62,7 @@ export default function MainTabNavigator() {
         name="PlannerTab"
         component={PlannerStackNavigator}
         options={{
-          title: "Planner",
+          title: "플래너",
           tabBarIcon: ({ color, size }) => (
             <Feather name="calendar" size={size} color={color} />
           ),
@@ -78,7 +78,7 @@ export default function MainTabNavigator() {
         })}
         component={() => null}
         options={{
-          title: "Add",
+          title: "추가",
           tabBarIcon: ({ color, size }) => (
             <Feather name="plus-circle" size={size} color={color} />
           ),
@@ -88,7 +88,7 @@ export default function MainTabNavigator() {
         name="ReportsTab"
         component={ReportsStackNavigator}
         options={{
-          title: "Reports",
+          title: "리포트",
           tabBarIcon: ({ color, size }) => (
             <Feather name="bar-chart-2" size={size} color={color} />
           ),
@@ -98,7 +98,7 @@ export default function MainTabNavigator() {
         name="SettingsTab"
         component={SettingsStackNavigator}
         options={{
-          title: "Settings",
+          title: "설정",
           tabBarIcon: ({ color, size }) => (
             <Feather name="settings" size={size} color={color} />
           ),

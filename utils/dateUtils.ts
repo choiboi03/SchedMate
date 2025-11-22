@@ -1,39 +1,23 @@
 export function formatDate(dateStr: string): string {
   const date = new Date(dateStr);
-  const options: Intl.DateTimeFormatOptions = {
-    month: "short",
-    day: "numeric",
-  };
-  return date.toLocaleDateString("en-US", options);
+  const month = date.getMonth() + 1;
+  const day = date.getDate();
+  return `${month}월 ${day}일`;
 }
 
 export function getGreeting(): string {
   const hour = new Date().getHours();
-  if (hour < 12) return "Good morning";
-  if (hour < 18) return "Good afternoon";
-  return "Good evening";
+  if (hour < 12) return "좋은 아침이에요";
+  if (hour < 18) return "좋은 오후에요";
+  return "좋은 저녁이에요";
 }
 
 export function getWeekDays(): string[] {
-  return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  return ["일", "월", "화", "수", "목", "금", "토"];
 }
 
 export function getMonthName(month: number): string {
-  const months = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
-  ];
-  return months[month];
+  return `${month + 1}월`;
 }
 
 export function getStartOfWeek(date: Date = new Date()): Date {
@@ -73,12 +57,12 @@ export function formatTime(minutes: number): string {
   const mins = minutes % 60;
 
   if (hours === 0) {
-    return `${mins}m`;
+    return `${mins}분`;
   }
 
   if (mins === 0) {
-    return `${hours}h`;
+    return `${hours}시간`;
   }
 
-  return `${hours}h ${mins}m`;
+  return `${hours}시간 ${mins}분`;
 }

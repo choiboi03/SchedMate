@@ -82,14 +82,14 @@ export const SUBJECT_COLORS = [
 ];
 
 export const DEFAULT_SUBJECTS: Subject[] = [
-  { id: "1", name: "Mathematics", color: "#B3D9FF" },
-  { id: "2", name: "Science", color: "#C1F0C1" },
-  { id: "3", name: "English", color: "#FFD6E8" },
-  { id: "4", name: "History", color: "#FFF4C1" },
+  { id: "1", name: "수학", color: "#B3D9FF" },
+  { id: "2", name: "과학", color: "#C1F0C1" },
+  { id: "3", name: "영어", color: "#FFD6E8" },
+  { id: "4", name: "역사", color: "#FFF4C1" },
 ];
 
 export const AVATAR_PRESETS = [
-  { id: "book", image: require("@/assets/avatars/book.png"), label: "Book" },
-  { id: "graduation", image: require("@/assets/avatars/graduation.png"), label: "Graduation" },
-  { id: "desk", image: require("@/assets/avatars/desk.png"), label: "Study Desk" },
+  { id: "book", image: require("@/assets/avatars/book.png"), label: "책" },
+  { id: "graduation", image: require("@/assets/avatars/graduation.png"), label: "학사모" },
+  { id: "desk", image: require("@/assets/avatars/desk.png"), label: "책상" },
 ];

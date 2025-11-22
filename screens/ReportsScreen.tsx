@@ -48,7 +48,7 @@ export default function ReportsScreen() {
     <ScreenScrollView>
       <View style={styles.header}>
         <ThemedText style={[Typography.largeTitle, { color: theme.text }]}>
-          Reports
+          리포트
         </ThemedText>
         <View style={styles.periodToggle}>
           <Pressable
@@ -61,7 +61,7 @@ export default function ReportsScreen() {
             <ThemedText
               style={[Typography.caption, { color: period === "week" ? "#FFFFFF" : theme.text }]}
             >
-              Week
+              주간
             </ThemedText>
           </Pressable>
           <Pressable
@@ -74,7 +74,7 @@ export default function ReportsScreen() {
             <ThemedText
               style={[Typography.caption, { color: period === "month" ? "#FFFFFF" : theme.text }]}
             >
-              Month
+              월간
             </ThemedText>
           </Pressable>
         </View>
@@ -87,7 +87,7 @@ export default function ReportsScreen() {
           </ThemedText>
         </View>
         <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginTop: Spacing.md }]}>
-          Completion Rate
+          완료율
         </ThemedText>
       </View>
 
@@ -95,7 +95,7 @@ export default function ReportsScreen() {
         <View style={styles.cardHeader}>
           <Feather name="clock" size={20} color={theme.primary} />
           <ThemedText style={[Typography.title, { color: theme.text, marginLeft: Spacing.sm }]}>
-            Study Time
+            학습 시간
           </ThemedText>
         </View>
         <View style={styles.statRow}>
@@ -104,7 +104,7 @@ export default function ReportsScreen() {
               {formatTime(report.totalMinutes)}
             </ThemedText>
             <ThemedText style={[Typography.caption, { color: theme.textSecondary }]}>
-              Total
+              총
             </ThemedText>
           </View>
           <View style={styles.stat}>
@@ -112,7 +112,7 @@ export default function ReportsScreen() {
               {formatTime(Math.round(report.averagePerDay))}
             </ThemedText>
             <ThemedText style={[Typography.caption, { color: theme.textSecondary }]}>
-              Per Day
+              하루 평균
             </ThemedText>
           </View>
         </View>
@@ -123,7 +123,7 @@ export default function ReportsScreen() {
           <View style={styles.cardHeader}>
             <Feather name="pie-chart" size={20} color={theme.primary} />
             <ThemedText style={[Typography.title, { color: theme.text, marginLeft: Spacing.sm }]}>
-              By Subject
+              과목별
             </ThemedText>
           </View>
           {report.subjectBreakdown.map((item) => {
@@ -137,7 +137,7 @@ export default function ReportsScreen() {
                 <View style={styles.subjectInfo}>
                   <View style={[styles.subjectDot, { backgroundColor: subject?.color }]} />
                   <ThemedText style={[Typography.body, { color: theme.text }]}>
-                    {subject?.name || "Unknown"}
+                    {subject?.name || "알 수 없음"}
                   </ThemedText>
                 </View>
                 <View style={styles.subjectStats}>
@@ -159,7 +159,7 @@ export default function ReportsScreen() {
           <View style={styles.cardHeader}>
             <Feather name="activity" size={20} color={theme.primary} />
             <ThemedText style={[Typography.title, { color: theme.text, marginLeft: Spacing.sm }]}>
-              Average Time Per Problem
+              문제당 평균 시간
             </ThemedText>
           </View>
           {Object.entries(userProfile.completionHistory)
@@ -173,15 +173,15 @@ export default function ReportsScreen() {
                   <View style={styles.subjectInfo}>
                     <View style={[styles.subjectDot, { backgroundColor: subject?.color }]} />
                     <ThemedText style={[Typography.body, { color: theme.text }]}>
-                      {subject?.name || "Unknown"}
+                      {subject?.name || "알 수 없음"}
                     </ThemedText>
                   </View>
                   <View style={styles.subjectStats}>
                     <ThemedText style={[Typography.body, { color: theme.text }]}>
-                      {avgMinutes.toFixed(1)} min/problem
+                      {avgMinutes.toFixed(1)} 분/문제
                     </ThemedText>
                     <ThemedText style={[Typography.caption, { color: theme.textSecondary }]}>
-                      {data.totalAmount} problems
+                      {data.totalAmount} 문제
                     </ThemedText>
                   </View>
                 </View>
@@ -195,15 +195,15 @@ export default function ReportsScreen() {
           <View style={styles.cardHeader}>
             <Feather name="award" size={20} color={theme.success} />
             <ThemedText style={[Typography.title, { color: theme.text, marginLeft: Spacing.sm }]}>
-              Insights
+              인사이트
             </ThemedText>
           </View>
           <ThemedText style={[Typography.body, { color: theme.text }]}>
-            Your best subject this {period} is{" "}
+            이번 {period === "week" ? "주간" : "월간"}의 최고 과목은{" "}
             <ThemedText style={[Typography.body, { color: theme.success, fontWeight: "600" }]}>
               {bestSubject.name}
             </ThemedText>
-            . Keep up the great work!
+            입니다. 계속 열심히 하세요!
           </ThemedText>
         </View>
       )}
@@ -211,8 +211,8 @@ export default function ReportsScreen() {
       {report.totalMinutes === 0 && (
         <View style={styles.emptyState}>
           <ThemedText style={[Typography.body, { color: theme.textSecondary, textAlign: "center" }]}>
-            No study data for this {period} yet.{"\n"}
-            Complete some tasks to see your analytics!
+            이번 {period === "week" ? "주간" : "월간"}의 학습 데이터가 없습니다.{"\n"}
+            과제를 완료하면 분석 결과를 볼 수 있습니다!
           </ThemedText>
         </View>
       )}

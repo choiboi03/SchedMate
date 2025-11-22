@@ -6,6 +6,15 @@ SchedMate is a React Native mobile application built with Expo that helps studen
 
 ## Recent Changes
 
+**November 22, 2025 - Full Korean Localization**
+- Renamed app from StudyFlow to SchedMate with new logo icon
+- Completed full Korean (한국어) localization of entire user interface
+- Localized all screens: Today, Planner, Add Task, Reports, Settings
+- Localized navigation tabs, buttons, labels, and messages
+- Localized date/time formats, greetings, and alert dialogs
+- Updated default subjects to Korean names (수학, 과학, 영어, 역사)
+- Changed weekday/month displays to Korean format
+
 **November 21, 2025 - 24-Hour Timeline & Task Editing**
 - Extended TimelineView to display full 24-hour day (05:00 → 04:00 next day) instead of limited 08:00-20:00 window
 - Implemented modulo-24 hour formatting (hour 25 → "01", hour 29 → "05") for seamless day boundary display

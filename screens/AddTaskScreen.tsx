@@ -32,7 +32,7 @@ import {
 import { distributeTask } from "@/utils/taskDistribution";
 import { Task, Subject } from "@/types";
 
-const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
+const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
 
 export default function AddTaskScreen() {
   const { theme } = useTheme();
@@ -254,7 +254,7 @@ export default function AddTaskScreen() {
       >
         <View style={styles.section}>
           <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
-            Subject
+            과목
           </ThemedText>
           <ScrollView horizontal showsHorizontalScrollIndicator={false}>
             <View style={styles.subjectList}>
@@ -290,7 +290,7 @@ export default function AddTaskScreen() {
 
         <View style={styles.section}>
           <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
-            Amount Type
+            분량 유형
           </ThemedText>
           <View style={styles.toggleRow}>
             <Pressable
@@ -309,7 +309,7 @@ export default function AddTaskScreen() {
                   { color: amountType === "time" ? "#FFFFFF" : theme.text },
                 ]}
               >
-                Time (minutes)
+                시간 (분)
               </ThemedText>
             </Pressable>
             <Pressable
@@ -328,7 +328,7 @@ export default function AddTaskScreen() {
                   { color: amountType === "quantity" ? "#FFFFFF" : theme.text },
                 ]}
               >
-                Quantity
+                개수
               </ThemedText>
             </Pressable>
           </View>
@@ -336,21 +336,21 @@ export default function AddTaskScreen() {
 
         <View style={styles.section}>
           <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
-            {amountType === "time" ? "Total Minutes" : "Total Problems/Pages"}
+            {amountType === "time" ? "총 시간 (분)" : "총 문제/페이지 수"}
           </ThemedText>
           <TextInput
             style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.text }]}
             value={amount}
             onChangeText={setAmount}
             keyboardType="numeric"
-            placeholder={amountType === "time" ? "e.g., 120" : "e.g., 50"}
+            placeholder={amountType === "time" ? "예: 120" : "예: 50"}
             placeholderTextColor={theme.textSecondary}
           />
         </View>
 
         <View style={styles.section}>
           <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
-            Start Date
+            시작일
           </ThemedText>
           {Platform.OS === "web" ? (
             <input
@@ -402,7 +402,7 @@ export default function AddTaskScreen() {
 
         <View style={styles.section}>
           <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
-            End Date
+            종료일
           </ThemedText>
           {Platform.OS === "web" ? (
             <input
@@ -454,7 +454,7 @@ export default function AddTaskScreen() {
 
         <View style={styles.section}>
           <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
-            Study Days
+            학습 요일
           </ThemedText>
           <View style={styles.weekdayRow}>
             {WEEKDAYS.map((day, index) => (
@@ -490,10 +490,10 @@ export default function AddTaskScreen() {
           disabled={!canAdd}
           style={styles.addButton}
         >
-          {isEditMode ? "Save Changes" : "Add Task"}
+          {isEditMode ? "변경사항 저장" : "과제 추가"}
         </Button>
         <Pressable style={styles.cancelButton} onPress={() => navigation.goBack()}>
-          <ThemedText style={[Typography.body, { color: theme.textSecondary }]}>Cancel</ThemedText>
+          <ThemedText style={[Typography.body, { color: theme.textSecondary }]}>취소</ThemedText>
         </Pressable>
       </ScrollView>
     </ThemedView>

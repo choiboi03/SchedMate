@@ -79,7 +79,7 @@ export default function SettingsScreen() {
 
   const handleSaveName = async () => {
     if (!editName.trim()) {
-      Alert.alert("Validation Error", "Please enter a name.");
+      Alert.alert("입력 오류", "이름을 입력해주세요.");
       return;
     }
 
@@ -89,7 +89,7 @@ export default function SettingsScreen() {
       setUserName(editName.trim());
       setNameModalVisible(false);
     } catch (error) {
-      Alert.alert("Save Error", "Failed to save your name. Please try again.");
+      Alert.alert("저장 오류", "이름 저장에 실패했습니다. 다시 시도해주세요.");
       console.error("Error saving name:", error);
     }
   };
@@ -101,14 +101,14 @@ export default function SettingsScreen() {
       setUserAvatar(avatarId);
       setAvatarModalVisible(false);
     } catch (error) {
-      Alert.alert("Save Error", "Failed to save your avatar. Please try again.");
+      Alert.alert("저장 오류", "아바타 저장에 실패했습니다. 다시 시도해주세요.");
       console.error("Error saving avatar:", error);
     }
   };
 
   const handleAddSubject = async () => {
     if (!newSubjectName.trim()) {
-      Alert.alert("Validation Error", "Please enter a subject name.");
+      Alert.alert("입력 오류", "과목명을 입력해주세요.");
       return;
     }
 
@@ -117,7 +117,7 @@ export default function SettingsScreen() {
     );
 
     if (hasDuplicate) {
-      Alert.alert("Duplicate Subject", "This subject already exists.");
+      Alert.alert("중복 과목", "이미 존재하는 과목입니다.");
       return;
     }
 
@@ -136,7 +136,7 @@ export default function SettingsScreen() {
       setSelectedColor(SUBJECT_COLORS[0]);
       setSubjectModalVisible(false);
     } catch (error) {
-      Alert.alert("Save Error", "Failed to add the subject. Please try again.");
+      Alert.alert("저장 오류", "과목 추가에 실패했습니다. 다시 시도해주세요.");
       console.error("Error adding subject:", error);
     }
   };
@@ -147,7 +147,7 @@ export default function SettingsScreen() {
       await saveSubjects(updatedSubjects);
       setSubjects(updatedSubjects);
     } catch (error) {
-      Alert.alert("Delete Error", "Failed to delete the subject. Please try again.");
+      Alert.alert("삭제 오류", "과목 삭제에 실패했습니다. 다시 시도해주세요.");
       console.error("Error deleting subject:", error);
     }
   };
@@ -164,22 +164,22 @@ export default function SettingsScreen() {
 
   const handleAddSchedule = async () => {
     if (!scheduleLabel.trim()) {
-      Alert.alert("Validation Error", "Please enter a label for the schedule.");
+      Alert.alert("입력 오류", "일정 레이블을 입력해주세요.");
       return;
     }
 
     if (selectedDays.length === 0) {
-      Alert.alert("Validation Error", "Please select at least one day.");
+      Alert.alert("입력 오류", "최소 하나의 요일을 선택해주세요.");
       return;
     }
 
     if (!validateTimeFormat(startTime)) {
-      Alert.alert("Invalid Time", "Start time must be in HH:MM format (e.g., 09:00).");
+      Alert.alert("잘못된 시간", "시작 시간은 HH:MM 형식이어야 합니다 (예: 09:00).");
       return;
     }
 
     if (!validateTimeFormat(endTime)) {
-      Alert.alert("Invalid Time", "End time must be in HH:MM format (e.g., 17:00).");
+      Alert.alert("잘못된 시간", "종료 시간은 HH:MM 형식이어야 합니다 (예: 17:00).");
       return;
     }
 
@@ -187,7 +187,7 @@ export default function SettingsScreen() {
     const endMinutes = timeToMinutes(endTime);
 
     if (endMinutes <= startMinutes) {
-      Alert.alert("Invalid Time Range", "End time must be after start time.");
+      Alert.alert("잘못된 시간 범위", "종료 시간은 시작 시간 이후여야 합니다.");
       return;
     }
 
@@ -209,7 +209,7 @@ export default function SettingsScreen() {
     );
 
     if (duplicates.length > 0) {
-      Alert.alert("Duplicate Schedule", "Some of these schedules already exist and will be skipped.");
+      Alert.alert("중복 일정", "일부 일정이 이미 존재하여 건너뜁니다.");
     }
 
     const uniqueSchedules = newSchedules.filter(
@@ -237,7 +237,7 @@ export default function SettingsScreen() {
       setEndTime("17:00");
       setScheduleModalVisible(false);
     } catch (error) {
-      Alert.alert("Save Error", "Failed to save the schedule. Please try again.");
+      Alert.alert("저장 오류", "일정 저장에 실패했습니다. 다시 시도해주세요.");
       console.error("Error saving schedule:", error);
     }
   };
@@ -248,24 +248,33 @@ export default function SettingsScreen() {
       await saveFixedSchedules(updatedSchedules);
       setSchedules(updatedSchedules);
     } catch (error) {
-      Alert.alert("Delete Error", "Failed to delete the schedule. Please try again.");
+      Alert.alert("삭제 오류", "일정 삭제에 실패했습니다. 다시 시도해주세요.");
       console.error("Error deleting schedule:", error);
     }
   };
 
   const handleSaveSleepSchedule = async () => {
     const days = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"] as const;
+    const dayNamesKorean = {
+      sunday: "일요일",
+      monday: "월요일",
+      tuesday: "화요일",
+      wednesday: "수요일",
+      thursday: "목요일",
+      friday: "금요일",
+      saturday: "토요일"
+    };
     
     for (const day of days) {
       const { wakeUp, sleep } = sleepSchedule[day];
       
       if (!validateTimeFormat(wakeUp)) {
-        Alert.alert("Invalid Time", `${day}: Wake up time must be in HH:MM format (e.g., 07:00).`);
+        Alert.alert("잘못된 시간", `${dayNamesKorean[day]}: 기상 시간은 HH:MM 형식이어야 합니다 (예: 07:00).`);
         return;
       }
       
       if (!validateTimeFormat(sleep)) {
-        Alert.alert("Invalid Time", `${day}: Sleep time must be in HH:MM format (e.g., 23:00).`);
+        Alert.alert("잘못된 시간", `${dayNamesKorean[day]}: 취침 시간은 HH:MM 형식이어야 합니다 (예: 23:00).`);
         return;
       }
       
@@ -273,7 +282,7 @@ export default function SettingsScreen() {
       const sleepMinutes = timeToMinutes(sleep);
       
       if (sleepMinutes <= wakeMinutes) {
-        Alert.alert("Invalid Time Range", `${day}: Sleep time must be after wake up time.`);
+        Alert.alert("잘못된 시간 범위", `${dayNamesKorean[day]}: 취침 시간은 기상 시간 이후여야 합니다.`);
         return;
       }
     }
@@ -283,7 +292,7 @@ export default function SettingsScreen() {
       await saveUserProfile({ ...profile, weeklySleepSchedule: sleepSchedule });
       setSleepScheduleModalVisible(false);
     } catch (error) {
-      Alert.alert("Save Error", "Failed to save sleep schedule. Please try again.");
+      Alert.alert("저장 오류", "수면 일정 저장에 실패했습니다. 다시 시도해주세요.");
       console.error("Error saving sleep schedule:", error);
     }
   };
@@ -295,7 +304,7 @@ export default function SettingsScreen() {
       <ScreenScrollView>
         <View style={[styles.section, { backgroundColor: theme.backgroundDefault }]}>
           <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.md }]}>
-            PROFILE
+            프로필
           </ThemedText>
 
           <View style={styles.profileRow}>
@@ -322,7 +331,7 @@ export default function SettingsScreen() {
                 }}
               >
                 <ThemedText style={[Typography.caption, { color: theme.primary }]}>
-                  Edit Name
+                  이름 수정
                 </ThemedText>
               </Pressable>
             </View>
@@ -332,7 +341,7 @@ export default function SettingsScreen() {
         <View style={[styles.section, { backgroundColor: theme.backgroundDefault }]}>
           <View style={styles.sectionHeader}>
             <ThemedText style={[Typography.caption, { color: theme.textSecondary }]}>
-              SUBJECTS
+              과목
             </ThemedText>
             <Pressable onPress={() => setSubjectModalVisible(true)}>
               <Feather name="plus" size={20} color={theme.primary} />
@@ -357,7 +366,7 @@ export default function SettingsScreen() {
         <View style={[styles.section, { backgroundColor: theme.backgroundDefault }]}>
           <View style={styles.sectionHeader}>
             <ThemedText style={[Typography.caption, { color: theme.textSecondary }]}>
-              FIXED SCHEDULE
+              고정 일정
             </ThemedText>
             <Pressable onPress={() => setScheduleModalVisible(true)}>
               <Feather name="plus" size={20} color={theme.primary} />
@@ -366,11 +375,11 @@ export default function SettingsScreen() {
 
           {schedules.length === 0 ? (
             <ThemedText style={[Typography.caption, { color: theme.textSecondary }]}>
-              No fixed schedule set
+              고정 일정이 없습니다
             </ThemedText>
           ) : (
             schedules.map((schedule) => {
-              const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+              const dayNames = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
               return (
                 <View key={schedule.id} style={styles.listRow}>
                   <View>
@@ -393,7 +402,7 @@ export default function SettingsScreen() {
         <View style={[styles.section, { backgroundColor: theme.backgroundDefault }]}>
           <View style={styles.sectionHeader}>
             <ThemedText style={[Typography.caption, { color: theme.textSecondary }]}>
-              SLEEP SCHEDULE
+              수면 일정
             </ThemedText>
             <Pressable onPress={() => setSleepScheduleModalVisible(true)}>
               <Feather name="edit-2" size={20} color={theme.primary} />
@@ -402,13 +411,13 @@ export default function SettingsScreen() {
 
           {Object.entries(sleepSchedule).map(([day, times]) => {
             const dayNames = {
-              sunday: "Sunday",
-              monday: "Monday",
-              tuesday: "Tuesday",
-              wednesday: "Wednesday",
-              thursday: "Thursday",
-              friday: "Friday",
-              saturday: "Saturday"
+              sunday: "일요일",
+              monday: "월요일",
+              tuesday: "화요일",
+              wednesday: "수요일",
+              thursday: "목요일",
+              friday: "금요일",
+              saturday: "토요일"
             };
             return (
               <View key={day} style={styles.listRow}>
@@ -425,14 +434,14 @@ export default function SettingsScreen() {
 
         <View style={[styles.section, { backgroundColor: theme.backgroundDefault }]}>
           <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.md }]}>
-            NOTIFICATIONS
+            알림
           </ThemedText>
           <View style={styles.listRow}>
             <ThemedText style={[Typography.body, { color: theme.text }]}>
-              Daily Reminders
+              일일 리마인더
             </ThemedText>
             <ThemedText style={[Typography.caption, { color: theme.textSecondary }]}>
-              Coming Soon
+              곧 출시 예정
             </ThemedText>
           </View>
         </View>
@@ -447,7 +456,7 @@ export default function SettingsScreen() {
         <View style={styles.modalOverlay}>
           <ThemedView style={[styles.modalContent, { backgroundColor: theme.backgroundDefault }]}>
             <ThemedText style={[Typography.title, { color: theme.text, marginBottom: Spacing.lg }]}>
-              Select Avatar
+              아바타 선택
             </ThemedText>
 
             <View style={styles.avatarGrid}>
@@ -471,7 +480,7 @@ export default function SettingsScreen() {
               ))}
             </View>
 
-            <Button onPress={() => setAvatarModalVisible(false)}>Done</Button>
+            <Button onPress={() => setAvatarModalVisible(false)}>완료</Button>
           </ThemedView>
         </View>
       </Modal>
@@ -485,14 +494,14 @@ export default function SettingsScreen() {
         <View style={styles.modalOverlay}>
           <ThemedView style={[styles.modalContent, { backgroundColor: theme.backgroundDefault }]}>
             <ThemedText style={[Typography.title, { color: theme.text, marginBottom: Spacing.lg }]}>
-              Edit Name
+              이름 수정
             </ThemedText>
 
             <TextInput
               style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.text }]}
               value={editName}
               onChangeText={setEditName}
-              placeholder="Enter your name"
+              placeholder="이름을 입력하세요"
               placeholderTextColor={theme.textSecondary}
             />
 
@@ -501,13 +510,13 @@ export default function SettingsScreen() {
                 style={[styles.modalButton, { backgroundColor: theme.backgroundSecondary }]}
                 onPress={() => setNameModalVisible(false)}
               >
-                <ThemedText style={[Typography.body, { color: theme.text }]}>Cancel</ThemedText>
+                <ThemedText style={[Typography.body, { color: theme.text }]}>취소</ThemedText>
               </Pressable>
               <Pressable
                 style={[styles.modalButton, { backgroundColor: theme.primary }]}
                 onPress={handleSaveName}
               >
-                <ThemedText style={[Typography.body, { color: "#FFFFFF" }]}>Save</ThemedText>
+                <ThemedText style={[Typography.body, { color: "#FFFFFF" }]}>저장</ThemedText>
               </Pressable>
             </View>
           </ThemedView>
@@ -523,22 +532,22 @@ export default function SettingsScreen() {
         <View style={styles.modalOverlay}>
           <ThemedView style={[styles.modalContent, { backgroundColor: theme.backgroundDefault }]}>
             <ThemedText style={[Typography.title, { color: theme.text, marginBottom: Spacing.lg }]}>
-              Add Subject
+              과목 추가
             </ThemedText>
 
             <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
-              Subject Name
+              과목명
             </ThemedText>
             <TextInput
               style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.text }]}
               value={newSubjectName}
               onChangeText={setNewSubjectName}
-              placeholder="e.g., Physics"
+              placeholder="예: 물리학"
               placeholderTextColor={theme.textSecondary}
             />
 
             <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
-              Color
+              색상
             </ThemedText>
             <View style={styles.colorGrid}>
               {SUBJECT_COLORS.map((color) => (
@@ -562,13 +571,13 @@ export default function SettingsScreen() {
                   setNewSubjectName("");
                 }}
               >
-                <ThemedText style={[Typography.body, { color: theme.text }]}>Cancel</ThemedText>
+                <ThemedText style={[Typography.body, { color: theme.text }]}>취소</ThemedText>
               </Pressable>
               <Pressable
                 style={[styles.modalButton, { backgroundColor: theme.primary }]}
                 onPress={handleAddSubject}
               >
-                <ThemedText style={[Typography.body, { color: "#FFFFFF" }]}>Add</ThemedText>
+                <ThemedText style={[Typography.body, { color: "#FFFFFF" }]}>추가</ThemedText>
               </Pressable>
             </View>
           </ThemedView>
@@ -590,26 +599,26 @@ export default function SettingsScreen() {
                 showsVerticalScrollIndicator={false}
               >
                 <ThemedText style={[Typography.title, { color: theme.text, marginBottom: Spacing.lg }]}>
-                  Add Fixed Schedule
+                  고정 일정 추가
                 </ThemedText>
 
                 <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
-                  Label (e.g., Work, Class, Sleep)
+                  레이블 (예: 아르바이트, 수업, 취미)
                 </ThemedText>
                 <TextInput
                   style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.text }]}
                   value={scheduleLabel}
                   onChangeText={setScheduleLabel}
-                  placeholder="e.g., Part-time Job"
+                  placeholder="예: 아르바이트"
                   placeholderTextColor={theme.textSecondary}
                 />
 
                 <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
-                  Days of Week (select multiple)
+                  요일 (복수 선택 가능)
                 </ThemedText>
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: Spacing.lg }}>
                   <View style={{ flexDirection: "row", gap: Spacing.sm }}>
-                    {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day, index) => {
+                    {["일", "월", "화", "수", "목", "금", "토"].map((day, index) => {
                       const isSelected = selectedDays.includes(index);
                       return (
                         <Pressable
@@ -645,7 +654,7 @@ export default function SettingsScreen() {
                 <View style={{ flexDirection: "row", gap: Spacing.md, marginBottom: Spacing.lg }}>
                   <View style={{ flex: 1 }}>
                     <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
-                      Start Time
+                      시작 시간
                     </ThemedText>
                     <TextInput
                       style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.text, marginBottom: 0 }]}
@@ -658,7 +667,7 @@ export default function SettingsScreen() {
                   </View>
                   <View style={{ flex: 1 }}>
                     <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
-                      End Time
+                      종료 시간
                     </ThemedText>
                     <TextInput
                       style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.text, marginBottom: 0 }]}
@@ -679,13 +688,13 @@ export default function SettingsScreen() {
                       setScheduleLabel("");
                     }}
                   >
-                    <ThemedText style={[Typography.body, { color: theme.text }]}>Cancel</ThemedText>
+                    <ThemedText style={[Typography.body, { color: theme.text }]}>취소</ThemedText>
                   </Pressable>
                   <Pressable
                     style={[styles.modalButton, { backgroundColor: theme.primary }]}
                     onPress={handleAddSchedule}
                   >
-                    <ThemedText style={[Typography.body, { color: "#FFFFFF" }]}>Add</ThemedText>
+                    <ThemedText style={[Typography.body, { color: "#FFFFFF" }]}>추가</ThemedText>
                   </Pressable>
                 </View>
               </KeyboardAwareScrollView>
@@ -708,18 +717,18 @@ export default function SettingsScreen() {
             <ThemedView style={[styles.modalContent, { backgroundColor: theme.backgroundDefault, maxHeight: "90%" }]}>
               <KeyboardAwareScrollView>
                 <ThemedText style={[Typography.title, { color: theme.text, marginBottom: Spacing.lg }]}>
-                  Edit Sleep Schedule
+                  수면 일정 수정
                 </ThemedText>
 
                 {Object.entries(sleepSchedule).map(([day, times]) => {
                   const dayNames = {
-                    sunday: "Sunday",
-                    monday: "Monday",
-                    tuesday: "Tuesday",
-                    wednesday: "Wednesday",
-                    thursday: "Thursday",
-                    friday: "Friday",
-                    saturday: "Saturday"
+                    sunday: "일요일",
+                    monday: "월요일",
+                    tuesday: "화요일",
+                    wednesday: "수요일",
+                    thursday: "목요일",
+                    friday: "금요일",
+                    saturday: "토요일"
                   };
                   
                   return (
@@ -731,7 +740,7 @@ export default function SettingsScreen() {
                       <View style={{ flexDirection: "row", gap: Spacing.md }}>
                         <View style={{ flex: 1 }}>
                           <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
-                            Wake Up
+                            기상
                           </ThemedText>
                           <TextInput
                             style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.text, marginBottom: 0 }]}
@@ -750,7 +759,7 @@ export default function SettingsScreen() {
                         
                         <View style={{ flex: 1 }}>
                           <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
-                            Sleep
+                            취침
                           </ThemedText>
                           <TextInput
                             style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.text, marginBottom: 0 }]}
@@ -779,13 +788,13 @@ export default function SettingsScreen() {
                       loadData();
                     }}
                   >
-                    <ThemedText style={[Typography.body, { color: theme.text }]}>Cancel</ThemedText>
+                    <ThemedText style={[Typography.body, { color: theme.text }]}>취소</ThemedText>
                   </Pressable>
                   <Pressable
                     style={[styles.modalButton, { backgroundColor: theme.primary }]}
                     onPress={handleSaveSleepSchedule}
                   >
-                    <ThemedText style={[Typography.body, { color: "#FFFFFF" }]}>Save</ThemedText>
+                    <ThemedText style={[Typography.body, { color: "#FFFFFF" }]}>저장</ThemedText>
                   </Pressable>
                 </View>
               </KeyboardAwareScrollView>

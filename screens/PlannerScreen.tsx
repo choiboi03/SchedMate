@@ -77,7 +77,6 @@ export default function PlannerScreen() {
   };
 
   const getDayOfWeek = (date: Date): string => {
-    const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
     const daysKorean = ["일", "월", "화", "수", "목", "금", "토"];
     return daysKorean[date.getDay()];
   };
@@ -145,7 +144,7 @@ export default function PlannerScreen() {
       return (
         <View style={styles.emptyState}>
           <ThemedText style={[Typography.body, { color: theme.textSecondary }]}>
-            No tasks scheduled for this day
+            이 날에 예정된 과제가 없습니다
           </ThemedText>
         </View>
       );
@@ -153,7 +152,7 @@ export default function PlannerScreen() {
 
     const subjectGroups = dailySubtasks.reduce((acc, subtask) => {
       const subject = getSubjectById(subtask.subjectId);
-      const subjectName = subject?.name || "Unknown";
+      const subjectName = subject?.name || "알 수 없음";
       if (!acc[subjectName]) {
         acc[subjectName] = { 
           color: subject?.color, 
@@ -167,7 +166,7 @@ export default function PlannerScreen() {
     dailySubtasks.forEach(subtask => {
       if (subtask.isCompleted && subtask.completedMinutes) {
         const subject = getSubjectById(subtask.subjectId);
-        const subjectName = subject?.name || "Unknown";
+        const subjectName = subject?.name || "알 수 없음";
         if (subjectGroups[subjectName]) {
           subjectGroups[subjectName].totalMinutes += subtask.completedMinutes;
         }
@@ -179,7 +178,7 @@ export default function PlannerScreen() {
         <View style={styles.dailyHeader}>
           <View style={{ flex: 1 }}>
             <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs, fontSize: 10 }]}>
-              YEAR/MONTH/DAY
+              년/월/일
             </ThemedText>
             <ThemedText style={[Typography.largeTitle, { color: theme.text, fontSize: 28, fontWeight: "600" }]}>
               {formatDate(selectedDate)}
@@ -187,7 +186,7 @@ export default function PlannerScreen() {
           </View>
           <View style={{ alignItems: "flex-end" }}>
             <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs, fontSize: 10 }]}>
-              TOTAL TIME
+              총 시간
             </ThemedText>
             <ThemedText style={[Typography.largeTitle, { color: theme.primary, fontSize: 28, fontWeight: "600" }]}>
               {formatTotalTime(totalMinutes)}
@@ -198,7 +197,7 @@ export default function PlannerScreen() {
         <View style={styles.dailyContent}>
           <View style={styles.timersSection}>
             <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.lg, fontSize: 11, fontWeight: "600", letterSpacing: 0.5 }]}>
-              TO DO
+              할 일
             </ThemedText>
             {Object.entries(subjectGroups).map(([name, data]) => {
               const handlePress = async () => {
@@ -235,7 +234,7 @@ export default function PlannerScreen() {
 
           <View style={styles.timetableSection}>
             <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.lg, fontSize: 11, fontWeight: "600", letterSpacing: 0.5 }]}>
-              TIMETABLE
+              시간표
             </ThemedText>
             <TimelineView subtasks={dailySubtasks} subjects={subjects} fixedSchedules={fixedSchedules} selectedDate={selectedDate} />
           </View>
@@ -258,7 +257,7 @@ export default function PlannerScreen() {
           const dayStr = formatDateToISO(day);
           const daySubtasks = subtasks.filter((s) => s.date === dayStr);
           const isSelected = dayStr === formatDateToISO(selectedDate);
-          const dayName = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][day.getDay()];
+          const dayName = ["일", "월", "화", "수", "목", "금", "토"][day.getDay()];
 
           return (
             <Pressable
@@ -417,7 +416,7 @@ export default function PlannerScreen() {
     <ThemedView style={{ flex: 1, backgroundColor: theme.backgroundRoot }}>
       <View style={[styles.header, { backgroundColor: theme.backgroundDefault }]}>
         <SegmentedControl
-          values={["Daily", "Weekly", "Monthly", "Yearly"]}
+          values={["일간", "주간", "월간", "연간"]}
           selectedIndex={["Daily", "Weekly", "Monthly", "Yearly"].indexOf(viewMode)}
           onChange={(event: any) => {
             const index = event.nativeEvent.selectedSegmentIndex;
@@ -442,7 +441,7 @@ export default function PlannerScreen() {
       >
         <ThemedView style={{ flex: 1, backgroundColor: theme.backgroundRoot }}>
           <View style={[styles.modalHeader, { backgroundColor: theme.backgroundDefault, borderBottomColor: theme.border }]}>
-            <ThemedText style={[Typography.title, { color: theme.text }]}>Completion Log</ThemedText>
+            <ThemedText style={[Typography.title, { color: theme.text }]}>완료 기록</ThemedText>
             <Pressable onPress={() => setLogModalVisible(false)} hitSlop={8}>
               <Feather name="x" size={24} color={theme.text} />
             </Pressable>
@@ -453,7 +452,7 @@ export default function PlannerScreen() {
               <View style={{ padding: Spacing.lg }}>
                 <View style={[styles.logSection, { backgroundColor: theme.backgroundSecondary, borderColor: theme.border }]}>
                   <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
-                    Date
+                    날짜
                   </ThemedText>
                   <ThemedText style={[Typography.body, { color: theme.text }]}>
                     {selectedCompletionLog.date}
@@ -462,7 +461,7 @@ export default function PlannerScreen() {
 
                 <View style={[styles.logSection, { backgroundColor: theme.backgroundSecondary, borderColor: theme.border }]}>
                   <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
-                    Time Period
+                    시간대
                   </ThemedText>
                   <ThemedText style={[Typography.body, { color: theme.text }]}>
                     {selectedCompletionLog.startTime} - {selectedCompletionLog.endTime}
@@ -471,16 +470,16 @@ export default function PlannerScreen() {
 
                 <View style={[styles.logSection, { backgroundColor: theme.backgroundSecondary, borderColor: theme.border }]}>
                   <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
-                    Time Spent
+                    소요 시간
                   </ThemedText>
                   <ThemedText style={[Typography.body, { color: theme.text }]}>
-                    {selectedCompletionLog.timeSpent} minutes
+                    {selectedCompletionLog.timeSpent}분
                   </ThemedText>
                 </View>
 
                 <View style={[styles.logSection, { backgroundColor: theme.backgroundSecondary, borderColor: theme.border }]}>
                   <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
-                    Amount Completed
+                    완료량
                   </ThemedText>
                   <ThemedText style={[Typography.body, { color: theme.text }]}>
                     {selectedCompletionLog.amountDone}
@@ -490,7 +489,7 @@ export default function PlannerScreen() {
                 {selectedCompletionLog.notes && (
                   <View style={[styles.logSection, { backgroundColor: theme.backgroundSecondary, borderColor: theme.border }]}>
                     <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
-                      Notes
+                      메모
                     </ThemedText>
                     <ThemedText style={[Typography.body, { color: theme.text }]}>
                       {selectedCompletionLog.notes}

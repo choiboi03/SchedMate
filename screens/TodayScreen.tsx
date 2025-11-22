@@ -43,7 +43,7 @@ export default function TodayScreen() {
   const [subtasks, setSubtasks] = useState<DailySubtask[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [tasks, setTasks] = useState<Task[]>([]);
-  const [userName, setUserName] = useState("Student");
+  const [userName, setUserName] = useState("학생");
   const [completionModalVisible, setCompletionModalVisible] = useState(false);
   const [selectedSubtask, setSelectedSubtask] = useState<DailySubtask | null>(null);
   const [startTime, setStartTime] = useState(new Date());
@@ -110,8 +110,8 @@ export default function TodayScreen() {
 
     if (status !== "granted") {
       Alert.alert(
-        "Permission Required",
-        "Please grant photo library access to upload planner photos."
+        "권한 필요",
+        "플래너 사진을 업로드하려면 사진 라이브러리 접근 권한이 필요합니다."
       );
       return;
     }
@@ -124,8 +124,8 @@ export default function TodayScreen() {
 
     if (!result.canceled) {
       Alert.alert(
-        "OCR Feature",
-        "OCR extraction is a placeholder feature. In a production app, this would extract time, amount, and notes from your planner photo."
+        "OCR 기능",
+        "OCR 추출은 플레이스홀더 기능입니다. 실제 앱에서는 플래너 사진에서 시간, 양, 메모를 자동으로 추출합니다."
       );
     }
   };
@@ -133,7 +133,7 @@ export default function TodayScreen() {
   const selectedTask = selectedSubtask ? tasks.find((t) => t.id === selectedSubtask.taskId) : null;
   const isQuantityTask = selectedTask?.amountType === "quantity";
   const maxAmountValue = isQuantityTask && selectedSubtask ? (selectedSubtask.assignedAmount || 0) : 100;
-  const amountLabel = isQuantityTask ? "Amount Done (problems/pages)" : "Amount Done (%)";
+  const amountLabel = isQuantityTask ? "완료한 양 (문제 수)" : "완료율 (%)";
 
   const performUndoCompletion = async (subtask: DailySubtask) => {
     try {
@@ -186,18 +186,18 @@ export default function TodayScreen() {
       await loadData();
     } catch (error) {
       console.error("Error undoing completion:", error);
-      Alert.alert("Error", "Failed to undo completion. Please try again.");
+      Alert.alert("오류", "완료 취소에 실패했습니다. 다시 시도해주세요.");
     }
   };
 
   const handleUndoCompletion = (subtask: DailySubtask) => {
     Alert.alert(
-      "Undo Completion",
-      "Are you sure you want to mark this task as incomplete? This will remove the completion record.",
+      "완료 취소",
+      "이 과제를 미완료로 표시하시겠습니까? 완료 기록이 삭제됩니다.",
       [
-        { text: "Cancel", style: "cancel" },
+        { text: "취소", style: "cancel" },
         {
-          text: "Undo",
+          text: "취소하기",
           style: "destructive",
           onPress: () => {
             performUndoCompletion(subtask);
@@ -211,7 +211,7 @@ export default function TodayScreen() {
     if (!selectedSubtask) return;
 
     if (endTime <= startTime) {
-      Alert.alert("Invalid Time", "End time must be after start time.");
+      Alert.alert("잘못된 시간", "종료 시간은 시작 시간보다 늦어야 합니다.");
       return;
     }
 
@@ -309,8 +309,8 @@ export default function TodayScreen() {
           </ThemedText>
           <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginTop: Spacing.xs }]}>
             {todaySubtasks.length === 0
-              ? "No tasks scheduled for today"
-              : `${completedCount} of ${todaySubtasks.length} tasks completed • ${formatTime(totalMinutes)} total`}
+              ? "오늘 예정된 과제가 없습니다"
+              : `${todaySubtasks.length}개 중 ${completedCount}개 완료 • 총 ${formatTime(totalMinutes)}`}
           </ThemedText>
         </View>
 
@@ -322,7 +322,7 @@ export default function TodayScreen() {
               resizeMode="contain"
             />
             <ThemedText style={[Typography.title, { color: theme.text, marginTop: Spacing.xl }]}>
-              No tasks for today
+              오늘 할 과제가 없습니다
             </ThemedText>
             <ThemedText
               style={[
@@ -330,7 +330,7 @@ export default function TodayScreen() {
                 { color: theme.textSecondary, marginTop: Spacing.sm, textAlign: "center" },
               ]}
             >
-              Add a new task to get started with your study planning
+              새로운 과제를 추가하여 학습 계획을 시작하세요
             </ThemedText>
           </View>
         ) : (
@@ -359,7 +359,7 @@ export default function TodayScreen() {
                     ]}
                   >
                     <ThemedText style={[Typography.small, { color: "#FFFFFF" }]}>
-                      {subject?.name || "Unknown"}
+                      {subject?.name || "알 수 없음"}
                     </ThemedText>
                   </View>
                   <ThemedText style={[Typography.body, { color: theme.text }]}>
@@ -384,17 +384,17 @@ export default function TodayScreen() {
                     <View style={[styles.completedBadge, { flex: 1 }]}>
                       <Feather name="check-circle" size={16} color={theme.success} />
                       <ThemedText style={[Typography.caption, { color: theme.success, marginLeft: Spacing.xs }]}>
-                        Completed
+                        완료됨
                       </ThemedText>
                     </View>
                     <Pressable
                       style={[styles.undoButton, { backgroundColor: theme.backgroundSecondary, borderWidth: 1, borderColor: theme.textSecondary }]}
                       onPress={() => handleUndoCompletion(subtask)}
-                      accessibilityLabel="Undo completion"
+                      accessibilityLabel="완료 취소"
                     >
                       <Feather name="rotate-ccw" size={16} color={theme.textSecondary} />
                       <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginLeft: Spacing.xs }]}>
-                        Undo
+                        취소
                       </ThemedText>
                     </Pressable>
                   </View>
@@ -403,16 +403,16 @@ export default function TodayScreen() {
                     <Pressable
                       style={[styles.splitButton, styles.completeButtonLeft, { backgroundColor: theme.primary }]}
                       onPress={() => handleCompletePress(subtask)}
-                      accessibilityLabel="Complete task"
+                      accessibilityLabel="과제 완료"
                     >
                       <ThemedText style={[Typography.body, { color: "#FFFFFF", fontWeight: "600" }]}>
-                        Complete
+                        완료
                       </ThemedText>
                     </Pressable>
                     <Pressable
                       style={[styles.splitButton, styles.editButtonRight, { backgroundColor: theme.backgroundSecondary, borderWidth: 1, borderColor: theme.primary }]}
                       onPress={() => handleEditPress(subtask)}
-                      accessibilityLabel="Edit task"
+                      accessibilityLabel="과제 수정"
                     >
                       <Feather name="edit-2" size={18} color={theme.primary} />
                     </Pressable>
@@ -438,13 +438,13 @@ export default function TodayScreen() {
           <ThemedView style={[styles.modalContent, { backgroundColor: theme.backgroundDefault }]}>
             <ScrollView showsVerticalScrollIndicator={false}>
               <ThemedText style={[Typography.title, { color: theme.text, marginBottom: Spacing.lg }]}>
-                Log Completion
+                완료 기록
               </ThemedText>
 
               <View style={{ flexDirection: "row", gap: Spacing.md, marginBottom: Spacing.lg }}>
                 <View style={{ flex: 1 }}>
                   <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
-                    Start Time
+                    시작 시간
                   </ThemedText>
                   {Platform.OS === "web" ? (
                     <input
@@ -495,7 +495,7 @@ export default function TodayScreen() {
                 </View>
                 <View style={{ flex: 1 }}>
                   <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
-                    End Time
+                    종료 시간
                   </ThemedText>
                   {Platform.OS === "web" ? (
                     <input
@@ -592,7 +592,7 @@ export default function TodayScreen() {
               )}
 
               <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.xs }]}>
-                Notes (Optional)
+                메모 (선택사항)
               </ThemedText>
               <TextInput
                 style={[
@@ -603,7 +603,7 @@ export default function TodayScreen() {
                 value={notes}
                 onChangeText={setNotes}
                 multiline
-                placeholder="Any reflections or notes..."
+                placeholder="소감이나 메모를 입력하세요..."
                 placeholderTextColor={theme.textSecondary}
               />
 
@@ -612,13 +612,13 @@ export default function TodayScreen() {
                   style={[styles.modalButton, { backgroundColor: theme.backgroundSecondary }]}
                   onPress={() => setCompletionModalVisible(false)}
                 >
-                  <ThemedText style={[Typography.body, { color: theme.text }]}>Cancel</ThemedText>
+                  <ThemedText style={[Typography.body, { color: theme.text }]}>취소</ThemedText>
                 </Pressable>
                 <Pressable
                   style={[styles.modalButton, { backgroundColor: theme.primary }]}
                   onPress={handleSaveCompletion}
                 >
-                  <ThemedText style={[Typography.body, { color: "#FFFFFF" }]}>Save</ThemedText>
+                  <ThemedText style={[Typography.body, { color: "#FFFFFF" }]}>저장</ThemedText>
                 </Pressable>
               </View>
             </ScrollView>
