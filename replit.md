@@ -6,6 +6,19 @@ SchedMate is a React Native mobile application built with Expo that helps studen
 
 ## Recent Changes
 
+**November 22, 2025 - Instagram Story-Style Daily Planner Sharing**
+- Implemented Instagram story-style shareable daily planner images
+- Created ShareableDailyView component (1080x1920px, 9:16 aspect ratio)
+  - Pastel gradient background (purple → pink → yellow)
+  - Displays date, total study time, and timeline visualization
+  - SchedMate branding watermark at bottom
+- Added share button to Planner Daily view header (circular blue button with share icon)
+- Integrated react-native-view-shot for high-quality image capture
+- Native sharing via expo-sharing (works with all social apps, including Instagram)
+- Loading state with ActivityIndicator during image generation
+- Try/finally error handling ensures UI remains responsive
+- Generated images match on-screen planner data exactly
+
 **November 22, 2025 - 3-Step Wizard Task Creation & Tutorial Feature**
 - Completely refactored AddTaskScreen into 3-step wizard UX pattern
   - Step 1: Subject + task name selection
