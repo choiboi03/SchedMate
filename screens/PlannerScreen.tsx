@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useMemo, useRef } from "react";
+import React, { useState, useCallback, useMemo } from "react";
 import {
   View,
   StyleSheet,
@@ -6,8 +6,6 @@ import {
   FlatList,
   ScrollView,
   Modal,
-  ActivityIndicator,
-  Alert,
 } from "react-native";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -16,7 +14,6 @@ import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { TimelineView } from "@/components/TimelineView";
-import { ShareableDailyView } from "@/components/ShareableDailyView";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius, Typography } from "@/constants/theme";
 import { getSubtasks, getSubjects, getFixedSchedules, getUserProfile, getTasks, getCompletionRecords } from "@/utils/storage";
@@ -33,8 +30,6 @@ import {
 } from "@/utils/dateUtils";
 import { getSubtasksForDateRange, assignTimeSlotsToSubtasks } from "@/utils/taskDistribution";
 import { Feather } from "@expo/vector-icons";
-import ViewShot from "react-native-view-shot";
-import * as Sharing from "expo-sharing";
 
 type ViewMode = "Daily" | "Weekly" | "Monthly" | "Yearly";
 
@@ -50,8 +45,6 @@ export default function PlannerScreen() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [selectedCompletionLog, setSelectedCompletionLog] = useState<CompletionRecord | null>(null);
   const [logModalVisible, setLogModalVisible] = useState(false);
-  const [isSharing, setIsSharing] = useState(false);
-  const shareableViewRef = useRef<any>(null);
 
   const loadData = async () => {
     const allSubtasks = await getSubtasks();
@@ -112,35 +105,6 @@ export default function PlannerScreen() {
     const normalizedDate = new Date(date.getFullYear(), date.getMonth(), date.getDate());
     setSelectedDate(normalizedDate);
     setViewMode(targetViewMode);
-  };
-
-  const handleShareDaily = async () => {
-    try {
-      setIsSharing(true);
-
-      if (!shareableViewRef.current) {
-        Alert.alert("오류", "공유 이미지를 생성할 수 없습니다.");
-        return;
-      }
-
-      const uri = await (shareableViewRef.current as any).capture();
-
-      const isAvailable = await Sharing.isAvailableAsync();
-      if (!isAvailable) {
-        Alert.alert("공유 불가", "이 기기에서는 공유 기능을 사용할 수 없습니다.");
-        return;
-      }
-
-      await Sharing.shareAsync(uri, {
-        mimeType: "image/png",
-        dialogTitle: "오늘의 학습 플랜 공유",
-      });
-    } catch (error) {
-      console.error("공유 중 오류:", error);
-      Alert.alert("공유 실패", "이미지를 공유하는 중 문제가 발생했습니다.");
-    } finally {
-      setIsSharing(false);
-    }
   };
 
   const dailyScheduledSubtasks = useMemo(() => {
@@ -231,17 +195,6 @@ export default function PlannerScreen() {
               {formatTotalTime(totalMinutes)}
             </ThemedText>
           </View>
-          <Pressable
-            style={[styles.shareButton, { backgroundColor: theme.primary }]}
-            onPress={handleShareDaily}
-            disabled={isSharing}
-          >
-            {isSharing ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
-            ) : (
-              <Feather name="share-2" size={20} color="#FFFFFF" />
-            )}
-          </Pressable>
         </View>
 
         <View style={styles.dailyContent}>
@@ -551,17 +504,6 @@ export default function PlannerScreen() {
           </ScreenScrollView>
         </ThemedView>
       </Modal>
-
-      <View style={styles.hiddenShareView}>
-        <ViewShot ref={shareableViewRef as any} options={{ format: "png", quality: 1.0 }}>
-          <ShareableDailyView
-            selectedDate={selectedDate}
-            subtasks={dailyScheduledSubtasks}
-            subjects={subjects}
-            totalMinutes={dailyScheduledSubtasks.reduce((sum, st) => sum + st.assignedMinutes, 0)}
-          />
-        </ViewShot>
-      </View>
     </ThemedView>
   );
 }
@@ -592,14 +534,6 @@ const styles = StyleSheet.create({
     marginBottom: 0,
     borderBottomWidth: 1,
     borderBottomColor: "#F1F5F9",
-  },
-  shareButton: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    justifyContent: "center",
-    alignItems: "center",
-    marginLeft: Spacing.md,
   },
   dailyContent: {
     flexDirection: "row",
@@ -710,10 +644,5 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.md,
     marginBottom: Spacing.lg,
     borderWidth: 1,
-  },
-  hiddenShareView: {
-    position: "absolute",
-    left: -10000,
-    top: -10000,
   },
 });
