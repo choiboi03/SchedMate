@@ -95,7 +95,7 @@ export async function getUserProfile(): Promise<UserProfile> {
     return {
       name: "Student",
       avatar: "book",
-      averageMinutesPerUnit: 10,
+      averageMinutesPerUnit: 5,
       completionHistory: {},
       weeklySleepSchedule: DEFAULT_SLEEP_SCHEDULE,
     };
@@ -104,7 +104,7 @@ export async function getUserProfile(): Promise<UserProfile> {
     return {
       name: "Student",
       avatar: "book",
-      averageMinutesPerUnit: 10,
+      averageMinutesPerUnit: 5,
       completionHistory: {},
       weeklySleepSchedule: DEFAULT_SLEEP_SCHEDULE,
     };
