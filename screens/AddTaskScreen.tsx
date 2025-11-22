@@ -513,7 +513,7 @@ export default function AddTaskScreen() {
                       { color: amountType === "quantity" ? "#FFFFFF" : theme.text },
                     ]}
                   >
-                    문제/페이지 수
+                    문제 수
                   </ThemedText>
                 </Pressable>
                 <Pressable
@@ -546,7 +546,7 @@ export default function AddTaskScreen() {
 
             <View style={styles.section}>
               <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.sm }]}>
-                {amountType === "time" ? "총 시간 (분)" : "총 문제/페이지 수"}
+                {amountType === "time" ? "총 시간 (분)" : "총 문제 수"}
               </ThemedText>
               <TextInput
                 style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.text }]}
@@ -578,9 +578,14 @@ export default function AddTaskScreen() {
                   {Math.floor(estimatedMinutes / 60)}시간 {estimatedMinutes % 60}분
                 </ThemedText>
                 {amountType === "quantity" && profile && (
-                  <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginTop: Spacing.xs }]}>
-                    문제당 평균 {profile.averageMinutesPerUnit}분 기준
-                  </ThemedText>
+                  <>
+                    <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginTop: Spacing.xs }]}>
+                      문제당 평균 {profile.averageMinutesPerUnit}분 기준
+                    </ThemedText>
+                    <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginTop: Spacing.xs, fontStyle: "italic" }]}>
+                      앱을 사용할수록 나에게 맞춰집니다
+                    </ThemedText>
+                  </>
                 )}
               </View>
             )}
