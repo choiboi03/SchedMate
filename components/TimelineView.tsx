@@ -20,6 +20,7 @@ interface TimeItem {
   color?: string;
   subject?: Subject;
   isCompleted?: boolean;
+  label?: string;
 }
 
 export function TimelineView({ subtasks, subjects, fixedSchedules = [], selectedDate }: TimelineViewProps) {
@@ -50,6 +51,7 @@ export function TimelineView({ subtasks, subjects, fixedSchedules = [], selected
         end: parseTime(schedule.endTime),
         type: "fixed",
         color: "#D1D5DB",
+        label: schedule.label,
       });
     });
 
@@ -146,9 +148,27 @@ export function TimelineView({ subtasks, subjects, fixedSchedules = [], selected
                     backgroundColor: item.color,
                     opacity: 0.3,
                     zIndex: 1,
+                    paddingHorizontal: Spacing.sm,
                   },
                 ]}
-              />
+              >
+                {barHeight >= 30 && item.label && (
+                  <ThemedText
+                    style={[
+                      Typography.caption,
+                      {
+                        color: theme.textSecondary,
+                        fontSize: 11,
+                        fontWeight: "600",
+                        textAlign: "center",
+                      },
+                    ]}
+                    numberOfLines={2}
+                  >
+                    {item.label}
+                  </ThemedText>
+                )}
+              </View>
             );
           })}
 
