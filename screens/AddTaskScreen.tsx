@@ -583,7 +583,7 @@ export default function AddTaskScreen() {
                       문제당 평균 {profile.averageMinutesPerUnit}분 기준
                     </ThemedText>
                     <ThemedText style={[Typography.caption, { color: theme.primary, marginTop: Spacing.xs }]}>
-                      사용할수록 점점 더 정확해져요
+                      기록할수록 점점 나에게 맞춰져요!
                     </ThemedText>
                   </>
                 )}
