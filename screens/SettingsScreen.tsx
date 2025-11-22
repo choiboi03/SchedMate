@@ -16,6 +16,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 import { ScreenScrollView } from "@/components/ScreenScrollView";
 import { Button } from "@/components/Button";
+import { TutorialModal } from "@/components/TutorialModal";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius, Typography } from "@/constants/theme";
 import {
@@ -49,6 +50,7 @@ export default function SettingsScreen() {
   const [subjectModalVisible, setSubjectModalVisible] = useState(false);
   const [scheduleModalVisible, setScheduleModalVisible] = useState(false);
   const [sleepScheduleModalVisible, setSleepScheduleModalVisible] = useState(false);
+  const [tutorialModalVisible, setTutorialModalVisible] = useState(false);
 
   const [editName, setEditName] = useState("");
   const [newSubjectName, setNewSubjectName] = useState("");
@@ -434,6 +436,24 @@ export default function SettingsScreen() {
 
         <View style={[styles.section, { backgroundColor: theme.backgroundDefault }]}>
           <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.md }]}>
+            도움말
+          </ThemedText>
+          <Pressable 
+            style={styles.helpRow}
+            onPress={() => setTutorialModalVisible(true)}
+          >
+            <View style={styles.menuItem}>
+              <Feather name="help-circle" size={20} color={theme.primary} style={{ marginRight: Spacing.md }} />
+              <ThemedText style={[Typography.body, { color: theme.text }]}>
+                앱 사용법
+              </ThemedText>
+            </View>
+            <Feather name="chevron-right" size={20} color={theme.textSecondary} />
+          </Pressable>
+        </View>
+
+        <View style={[styles.section, { backgroundColor: theme.backgroundDefault }]}>
+          <ThemedText style={[Typography.caption, { color: theme.textSecondary, marginBottom: Spacing.md }]}>
             알림
           </ThemedText>
           <View style={styles.listRow}>
@@ -802,6 +822,11 @@ export default function SettingsScreen() {
           </Pressable>
         </Pressable>
       </Modal>
+
+      <TutorialModal 
+        visible={tutorialModalVisible}
+        onClose={() => setTutorialModalVisible(false)}
+      />
     </>
   );
 }
@@ -838,6 +863,16 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.md,
     borderBottomWidth: 1,
     borderBottomColor: "rgba(0,0,0,0.05)",
+  },
+  menuItem: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  helpRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingVertical: Spacing.md,
   },
   subjectInfo: {
     flexDirection: "row",

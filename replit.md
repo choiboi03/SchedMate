@@ -6,7 +6,11 @@ SchedMate is a React Native mobile application built with Expo that helps studen
 
 ## Recent Changes
 
-**November 22, 2025 - Full Korean Localization**
+**November 22, 2025 - Tutorial Feature & Full Korean Localization**
+- Implemented interactive tutorial modal with 6 swipeable slides
+- Tutorial accessible from Settings > 도움말 > 앱 사용법
+- Covers complete app workflow: welcome, task creation, auto-distribution, completion tracking, analytics, and usage tips
+- Tutorial state properly resets when closed for consistent user experience
 - Renamed app from StudyFlow to SchedMate with new logo icon
 - Completed full Korean (한국어) localization of entire user interface
 - Localized all screens: Today, Planner, Add Task, Reports, Settings
