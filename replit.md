@@ -6,7 +6,16 @@ SchedMate is a React Native mobile application built with Expo that helps studen
 
 ## Recent Changes
 
-**November 22, 2025 - Tutorial Feature & Full Korean Localization**
+**November 22, 2025 - 3-Step Wizard Task Creation & Tutorial Feature**
+- Completely refactored AddTaskScreen into 3-step wizard UX pattern
+  - Step 1: Subject + task name selection
+  - Step 2: Amount input with real-time time conversion preview
+  - Step 3: Date range + weekday selection with accurate distribution preview
+- Real-time previews show estimated total time and date-by-date allocation
+- Distribution preview uses actual fixed schedules and existing tasks for accuracy
+- Added comprehensive validation with clear error messages
+- Progress indicator shows current step (1/3, 2/3, 3/3) with visual dots
+- Previous/Next navigation buttons for easy step navigation
 - Implemented interactive tutorial modal with 6 swipeable slides
 - Tutorial accessible from Settings > 도움말 > 앱 사용법
 - Covers complete app workflow: welcome, task creation, auto-distribution, completion tracking, analytics, and usage tips

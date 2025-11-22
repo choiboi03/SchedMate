@@ -7,6 +7,7 @@ export interface Subject {
 export interface Task {
   id: string;
   subjectId: string;
+  taskName?: string;
   totalMinutes: number;
   amountType: "time" | "quantity";
   totalAmount?: number;

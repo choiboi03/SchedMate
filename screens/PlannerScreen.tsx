@@ -152,23 +152,26 @@ export default function PlannerScreen() {
 
     const subjectGroups = dailySubtasks.reduce((acc, subtask) => {
       const subject = getSubjectById(subtask.subjectId);
-      const subjectName = subject?.name || "알 수 없음";
-      if (!acc[subjectName]) {
-        acc[subjectName] = { 
+      const task = tasks.find((t) => t.id === subtask.taskId);
+      const displayName = task?.taskName || subject?.name || "알 수 없음";
+      if (!acc[displayName]) {
+        acc[displayName] = { 
           color: subject?.color, 
           totalMinutes: 0,
-          firstSubtask: subtask
+          firstSubtask: subtask,
+          subjectName: subject?.name
         };
       }
       return acc;
-    }, {} as Record<string, { color?: string; totalMinutes: number; firstSubtask: DailySubtask }>);
+    }, {} as Record<string, { color?: string; totalMinutes: number; firstSubtask: DailySubtask; subjectName?: string }>);
 
     dailySubtasks.forEach(subtask => {
       if (subtask.isCompleted && subtask.completedMinutes) {
         const subject = getSubjectById(subtask.subjectId);
-        const subjectName = subject?.name || "알 수 없음";
-        if (subjectGroups[subjectName]) {
-          subjectGroups[subjectName].totalMinutes += subtask.completedMinutes;
+        const task = tasks.find((t) => t.id === subtask.taskId);
+        const displayName = task?.taskName || subject?.name || "알 수 없음";
+        if (subjectGroups[displayName]) {
+          subjectGroups[displayName].totalMinutes += subtask.completedMinutes;
         }
       }
     });
